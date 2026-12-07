@@ -15,6 +15,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101f48">
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <link rel="canonical" href="{{ $canonical }}">
@@ -50,7 +51,7 @@
         ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
     </script>
 </head>
-<body class="min-h-screen bg-surface-white font-sans text-ink">
+<body id="top" class="min-h-screen overflow-x-clip bg-surface-white font-sans text-ink">
     <a href="#main" class="skip-link">Lewati ke konten</a>
 
     <x-site-header :settings="$settings" />

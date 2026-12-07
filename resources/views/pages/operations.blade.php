@@ -12,61 +12,74 @@
     <x-page-hero
         :title="$hero['title'] ?? 'Operasional'"
         :intro="$hero['intro'] ?? null"
+        eyebrow="Tambak Membalong"
         current="Operasional"
     />
 
     @if (($overview['visible'] ?? true) && filled($overview['body'] ?? null))
-        <section class="bg-surface-white">
-            <div class="mx-auto grid max-w-[80rem] items-start gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20">
+        <section class="section">
+            <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
                 <div>
-                    <h2 class="font-display text-3xl font-bold leading-tight text-brand-navy">{{ $overview['heading'] ?? 'Tambak' }}</h2>
-                    <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $overview['body'] }}</p>
+                    <p class="eyebrow">Ringkasan</p>
+                    <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem]">{{ $overview['heading'] ?? 'Tambak' }}</h2>
+                    <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $overview['body'] }}</p>
                 </div>
-                <x-media-image :media="$overviewImage" alt="Tambak Terraqua" class="aspect-[4/3] w-full rounded-lg object-cover" />
+
+                <div class="reveal relative">
+                    <div class="absolute -inset-4 rounded-[2rem] bg-surface-mist" aria-hidden="true"></div>
+                    <x-media-image :media="$overviewImage" alt="Tambak Terraqua" class="relative aspect-[4/3] w-full rounded-2xl object-cover" />
+                </div>
             </div>
         </section>
     @endif
 
     @if (($blocksTable['visible'] ?? true) && ! empty($blocksTable['items']))
-        <section class="border-y border-line bg-surface-mist">
-            <div class="mx-auto max-w-[80rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-                <x-section-heading :title="$blocksTable['heading'] ?? 'Susunan blok'" :intro="$blocksTable['intro'] ?? null" />
+        <section class="relative overflow-hidden border-y border-line bg-surface-mist">
+            <div class="pattern-grid-dark absolute inset-0 opacity-50" aria-hidden="true"></div>
+            <div class="container-page relative py-16 sm:py-20 lg:py-24">
+                <x-section-heading eyebrow="Denah" :title="$blocksTable['heading'] ?? 'Susunan blok'" :intro="$blocksTable['intro'] ?? null" />
 
-                <div class="mt-8 overflow-x-auto rounded-lg border border-line bg-surface-white">
-                    <table class="w-full min-w-[28rem] text-left text-sm">
-                        <caption class="sr-only">Jumlah kolam per blok menurut company profile</caption>
-                        <thead class="bg-surface-mist">
-                            <tr>
-                                <th scope="col" class="px-5 py-3 font-semibold text-brand-navy">Blok</th>
-                                <th scope="col" class="px-5 py-3 font-semibold text-brand-navy">Kolam</th>
-                                <th scope="col" class="px-5 py-3 font-semibold text-brand-navy">Keterangan</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-line">
-                            @foreach ($blocksTable['items'] as $item)
-                                <tr>
-                                    <th scope="row" class="px-5 py-3 font-medium text-ink">{{ $item['name'] ?? '' }}</th>
-                                    <td class="px-5 py-3 text-ink-muted">{{ $item['ponds'] ?? '' }}</td>
-                                    <td class="px-5 py-3 text-ink-muted">{{ $item['note'] ?? '' }}</td>
+                <div class="mt-10 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[30rem] text-left text-sm">
+                            <caption class="sr-only">Jumlah kolam per blok menurut company profile</caption>
+                            <thead>
+                                <tr class="border-b border-line bg-surface-mist/70">
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Blok</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Kolam</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Keterangan</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody class="divide-y divide-line">
+                                @foreach ($blocksTable['items'] as $item)
+                                    <tr class="transition-colors hover:bg-surface-mist/60">
+                                        <th scope="row" class="px-6 py-4 font-display text-base font-semibold text-brand-navy">{{ $item['name'] ?? '' }}</th>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-semibold text-brand-teal">{{ $item['ponds'] ?? '' }}</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-ink-muted">{{ $item['note'] ?? '' }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </section>
     @endif
 
     @if (($facilities['visible'] ?? true) && ! empty($facilities['items']))
-        <section class="bg-surface-white">
-            <div class="mx-auto max-w-[80rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-                <x-section-heading :title="$facilities['heading'] ?? 'Fasilitas'" :intro="$facilities['intro'] ?? null" />
+        <section class="section">
+            <div class="container-page">
+                <x-section-heading eyebrow="Sarana" :title="$facilities['heading'] ?? 'Fasilitas'" :intro="$facilities['intro'] ?? null" />
 
-                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($facilities['items'] as $item)
                         @php($facilityImage = $media[$item['image_id'] ?? ''] ?? null)
-                        <article class="overflow-hidden rounded-lg border border-line bg-surface-white">
-                            <x-media-image :media="$facilityImage" :alt="$item['title'] ?? 'Fasilitas Terraqua'" class="aspect-[4/3] w-full object-cover" />
+                        <article class="group overflow-hidden rounded-2xl border border-line bg-white transition duration-300 hover:-translate-y-1.5 hover:border-brand-teal/30 hover:shadow-[0_30px_60px_-40px_rgba(16,31,72,0.5)]">
+                            <div class="overflow-hidden">
+                                <x-media-image :media="$facilityImage" :alt="$item['title'] ?? 'Fasilitas Terraqua'" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                            </div>
                             <div class="p-6">
                                 <h3 class="font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
                                 <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
@@ -79,14 +92,16 @@
     @endif
 
     @if (($cycle['visible'] ?? true) && ! empty($cycle['items']))
-        <section class="border-y border-line bg-surface-mist">
-            <div class="mx-auto max-w-[80rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-                <x-section-heading :title="$cycle['heading'] ?? 'Siklus budidaya'" :intro="$cycle['intro'] ?? null" />
+        <section class="relative overflow-hidden border-y border-line bg-surface-mist">
+            <div class="pattern-grid-dark absolute inset-0 opacity-50" aria-hidden="true"></div>
+            <div class="container-page relative py-16 sm:py-20 lg:py-24">
+                <x-section-heading eyebrow="Siklus" :title="$cycle['heading'] ?? 'Siklus budidaya'" :intro="$cycle['intro'] ?? null" />
 
-                <ol class="mt-10 grid gap-6 md:grid-cols-2">
+                <ol class="relative mt-12 space-y-4 border-l border-brand-teal/25 pl-6 sm:pl-8">
                     @foreach ($cycle['items'] as $item)
-                        <li class="rounded-lg border border-line bg-surface-white p-6">
-                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-brand-teal">{{ $item['week'] ?? '' }}</p>
+                        <li class="relative rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brand-teal/30 hover:shadow-card sm:p-7">
+                            <span class="absolute -left-[2.15rem] top-7 flex size-4 items-center justify-center rounded-full border-2 border-white bg-brand-teal shadow sm:-left-[2.65rem]" aria-hidden="true"></span>
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-teal">{{ $item['week'] ?? '' }}</p>
                             <h3 class="mt-2 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
                             <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
                         </li>
@@ -97,15 +112,22 @@
     @endif
 
     @if (($sales['visible'] ?? true) && ! empty($sales['items']))
-        <section class="bg-surface-white">
-            <div class="mx-auto max-w-[80rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-                <x-section-heading :title="$sales['heading'] ?? 'Jalur penjualan'" :intro="$sales['intro'] ?? null" />
+        <section class="section">
+            <div class="container-page">
+                <x-section-heading eyebrow="Distribusi" :title="$sales['heading'] ?? 'Jalur penjualan'" :intro="$sales['intro'] ?? null" />
 
-                <ol class="mt-10 grid gap-6 md:grid-cols-3">
-                    @foreach ($sales['items'] as $index => $item)
-                        <li class="rounded-lg border border-line bg-surface-mist p-6">
-                            <span class="inline-flex size-8 items-center justify-center rounded-full bg-brand-primary text-sm font-semibold text-white">{{ $index + 1 }}</span>
-                            <h3 class="mt-4 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
+                <ol class="mt-12 grid gap-5 md:grid-cols-3">
+                    @foreach ($sales['items'] as $item)
+                        <li class="group relative rounded-2xl border border-line bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-brand-teal/30 hover:shadow-[0_30px_60px_-40px_rgba(16,31,72,0.5)]">
+                            <div class="flex items-center justify-between">
+                                <span class="flex size-11 items-center justify-center rounded-full bg-brand-primary/5 font-display text-sm font-bold text-brand-primary">{{ $loop->iteration }}</span>
+                                @if (! $loop->last)
+                                    <svg class="hidden size-5 text-line md:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                                    </svg>
+                                @endif
+                            </div>
+                            <h3 class="mt-6 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
                             <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
                         </li>
                     @endforeach

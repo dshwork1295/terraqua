@@ -12,15 +12,22 @@
     >
 @elseif ($placeholder && ! app()->environment('production'))
     <div
-        class="flex flex-col items-center justify-center gap-2 bg-surface-mist text-ink-muted {{ $class }}"
+        class="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-line/80 bg-surface-mist text-ink-muted {{ $class }}"
         role="img"
         aria-label="{{ $alt ?: 'Foto asli belum tersedia' }}"
     >
-        <svg class="size-8 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <circle cx="8.5" cy="10" r="1.5" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l5-5 4 4 2-2 5 5" />
-        </svg>
-        <span class="text-xs font-medium">Foto asli belum tersedia</span>
+        <div class="pattern-grid-dark absolute inset-0 opacity-70" aria-hidden="true"></div>
+        <div class="glow-teal absolute -right-16 -top-16 size-48 rounded-full opacity-70" aria-hidden="true"></div>
+        <div class="glow-primary absolute -bottom-20 -left-10 size-56 rounded-full opacity-10" aria-hidden="true"></div>
+
+        <div class="relative flex flex-col items-center gap-3 px-6 text-center">
+            <span class="flex size-12 items-center justify-center rounded-full border border-line bg-white/80 shadow-sm backdrop-blur">
+                <svg class="size-5 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5l5.2-5.2a1.5 1.5 0 012.1 0l3.4 3.4 1.6-1.6a1.5 1.5 0 012.1 0L21 16.5M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+                </svg>
+            </span>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">Foto asli belum tersedia</span>
+            <span class="text-[10px] uppercase tracking-[0.24em] text-ink-muted/60">Terraqua · dokumentasi</span>
+        </div>
     </div>
 @endif
