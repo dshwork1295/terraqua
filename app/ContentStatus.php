@@ -1,0 +1,28 @@
+<?php
+
+namespace App;
+
+enum ContentStatus: string
+{
+    case Draft = 'draft';
+    case Published = 'published';
+    case Archived = 'archived';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Draft => 'Draf',
+            self::Published => 'Terbit',
+            self::Archived => 'Arsip',
+        };
+    }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::Draft => 'warning',
+            self::Published => 'success',
+            self::Archived => 'gray',
+        };
+    }
+}
