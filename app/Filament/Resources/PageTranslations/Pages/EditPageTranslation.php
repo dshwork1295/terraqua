@@ -13,6 +13,7 @@ class EditPageTranslation extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            PagePublishingActions::preview(),
             PagePublishingActions::publish(),
             PagePublishingActions::unpublish(),
         ];

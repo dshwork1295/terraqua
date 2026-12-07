@@ -7,9 +7,24 @@ use App\Models\PageTranslation;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\URL;
 
 final class PagePublishingActions
 {
+    public static function preview(): Action
+    {
+        return Action::make('preview')
+            ->label('Pratinjau')
+            ->icon(Heroicon::OutlinedEye)
+            ->color('gray')
+            ->authorize('view')
+            ->url(fn (PageTranslation $record): string => URL::temporarySignedRoute(
+                'preview.pages.show',
+                now()->addMinutes(30),
+                ['translation' => $record->id],
+            ), shouldOpenInNewTab: true);
+    }
+
     public static function publish(): Action
     {
         return Action::make('publish')

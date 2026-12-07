@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['disk', 'storage_key', 'mime', 'size_bytes', 'alt', 'caption', 'visibility', 'scan_status', 'checksum', 'uploaded_by'])]
+#[Fillable(['disk', 'storage_key', 'mime', 'width', 'height', 'size_bytes', 'alt', 'caption', 'visibility', 'scan_status', 'checksum', 'uploaded_by'])]
 class MediaAsset extends Model
 {
     /** @use HasFactory<MediaAssetFactory> */
@@ -48,6 +48,15 @@ class MediaAsset extends Model
             $asset->mime ??= $disk->mimeType($asset->storage_key) ?: null;
             $asset->size_bytes = $disk->size($asset->storage_key) ?: 0;
             $asset->checksum = hash_file('sha256', $disk->path($asset->storage_key)) ?: null;
+
+            if (in_array($asset->mime, ['image/jpeg', 'image/png', 'image/webp'], true)) {
+                $dimensions = @getimagesize($disk->path($asset->storage_key));
+
+                if (is_array($dimensions)) {
+                    $asset->width = $dimensions[0];
+                    $asset->height = $dimensions[1];
+                }
+            }
         });
     }
 

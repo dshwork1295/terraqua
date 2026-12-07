@@ -1,1 +1,108 @@
-//
+const menu = document.querySelector('[data-menu]');
+const menuToggle = document.querySelector('[data-menu-toggle]');
+const menuClose = document.querySelector('[data-menu-close]');
+
+if (menu && menuToggle && menuClose) {
+    let lastFocusedElement = null;
+
+    const focusableElements = () =>
+        Array.from(menu.querySelectorAll('a[href], button:not([disabled])')).filter(
+            (element) => element.offsetParent !== null,
+        );
+
+    const openMenu = () => {
+        lastFocusedElement = document.activeElement;
+        menu.hidden = false;
+        menuToggle.setAttribute('aria-expanded', 'true');
+        document.documentElement.classList.add('overflow-hidden');
+        menuClose.focus();
+    };
+
+    const closeMenu = ({ restoreFocus = true } = {}) => {
+        menu.hidden = true;
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('overflow-hidden');
+
+        if (restoreFocus) {
+            (lastFocusedElement ?? menuToggle).focus();
+        }
+    };
+
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', () => closeMenu());
+
+    menu.addEventListener('click', (event) => {
+        if (event.target === menu) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (menu.hidden) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeMenu();
+            return;
+        }
+
+        if (event.key !== 'Tab') {
+            return;
+        }
+
+        const elements = focusableElements();
+
+        if (elements.length === 0) {
+            return;
+        }
+
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024 && !menu.hidden) {
+            closeMenu({ restoreFocus: false });
+        }
+    });
+}
+
+const lightbox = document.querySelector('[data-lightbox-dialog]');
+
+if (lightbox) {
+    const lightboxImage = lightbox.querySelector('[data-lightbox-image]');
+    const lightboxCaption = lightbox.querySelector('[data-lightbox-caption]');
+    const lightboxClose = lightbox.querySelector('[data-lightbox-close]');
+
+    document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            const source = trigger.dataset.lightboxSrc || trigger.getAttribute('href');
+            const caption = trigger.dataset.lightboxCaption || '';
+
+            lightboxImage.src = source;
+            lightboxImage.alt = caption;
+            lightboxCaption.textContent = caption;
+            lightbox.showModal();
+        });
+    });
+
+    lightboxClose?.addEventListener('click', () => lightbox.close());
+
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            lightbox.close();
+        }
+    });
+}

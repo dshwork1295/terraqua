@@ -42,6 +42,7 @@ class PageTranslationsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                PagePublishingActions::preview(),
                 PagePublishingActions::publish(),
                 PagePublishingActions::unpublish(),
             ]);
