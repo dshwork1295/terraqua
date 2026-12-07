@@ -38,7 +38,7 @@ class ContentSeeder extends Seeder
             'social_links' => [],
             'footer' => [
                 'copyright' => null,
-                'note' => 'PT Terraqua Alam Nusantara — Membalong, Pulau Belitung.',
+                'note' => null,
             ],
             'seo_defaults' => [
                 'meta_title' => 'Terraqua — Budidaya Udang di Membalong, Belitung',
@@ -58,6 +58,29 @@ class ContentSeeder extends Seeder
 
             PageTranslation::updateOrCreate(
                 ['page_id' => $record->id, 'locale' => 'id'],
+                [
+                    'title' => $page['title'],
+                    'slug' => $page['slug'],
+                    'blocks' => $page['blocks'],
+                    'meta_title' => $page['meta_title'] ?? null,
+                    'meta_description' => $page['meta_description'] ?? null,
+                    'status' => ContentStatus::Published,
+                ],
+            );
+        }
+
+        foreach ($this->pagesEn() as $key => $page) {
+            $record = Page::updateOrCreate(
+                ['page_key' => $key],
+                [
+                    'template' => $key,
+                    'status' => ContentStatus::Published,
+                    'published_at' => now(),
+                ],
+            );
+
+            PageTranslation::updateOrCreate(
+                ['page_id' => $record->id, 'locale' => 'en'],
                 [
                     'title' => $page['title'],
                     'slug' => $page['slug'],
@@ -132,30 +155,28 @@ class ContentSeeder extends Seeder
         ];
 
         foreach ($map as $key => $sections) {
-            $translation = PageTranslation::query()
+            $translations = PageTranslation::query()
                 ->whereHas('page', fn ($query) => $query->where('page_key', $key))
-                ->first();
+                ->get();
 
-            if (! $translation) {
-                continue;
-            }
+            foreach ($translations as $translation) {
+                $blocks = $translation->blocks;
 
-            $blocks = $translation->blocks;
-
-            foreach ($sections as $section => $file) {
-                $blocks[$section]['image_id'] = $media[$file] ?? null;
-            }
-
-            if ($key === 'operations') {
-                foreach ($blocks['facilities']['items'] ?? [] as $index => $item) {
-                    $file = $facilityImages[$index] ?? null;
-                    $blocks['facilities']['items'][$index]['image_id'] = $file ? ($media[$file] ?? null) : null;
+                foreach ($sections as $section => $file) {
+                    $blocks[$section]['image_id'] = $media[$file] ?? null;
                 }
-            }
 
-            $translation->blocks = $blocks;
-            $translation->og_media_id = $key === 'home' ? ($media['hero-tambak.jpg'] ?? null) : null;
-            $translation->save();
+                if ($key === 'operations') {
+                    foreach ($blocks['facilities']['items'] ?? [] as $index => $item) {
+                        $file = $facilityImages[$index] ?? null;
+                        $blocks['facilities']['items'][$index]['image_id'] = $file ? ($media[$file] ?? null) : null;
+                    }
+                }
+
+                $translation->blocks = $blocks;
+                $translation->og_media_id = $key === 'home' ? ($media['hero-tambak.jpg'] ?? null) : null;
+                $translation->save();
+            }
         }
     }
 
@@ -175,11 +196,326 @@ class ContentSeeder extends Seeder
                 ['media_id' => $media[$file]],
                 [
                     'caption' => $this->photos()[$file][1],
+                    'caption_en' => $this->photoCaptionsEn()[$file] ?? null,
                     'sort_order' => ++$sort,
                     'status' => ContentStatus::Published,
                 ],
             );
         }
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function photoCaptionsEn(): array
+    {
+        return [
+            'hero-tambak.jpg' => 'Terraqua ponds from above',
+            'denah-tambak.jpg' => 'Layout of blocks A–F in Membalong',
+            'kolam-aerator.jpg' => 'Pond with aerators',
+            'kolam-reservoir.jpg' => 'Reservoir for seawater filtration',
+            'kolam-tandon.jpg' => 'Holding pond with the sea in the background',
+            'udang-closeup.jpg' => 'Shrimp underwater',
+            'udang-panen.jpg' => 'Harvested shrimp',
+            'kolam-hijau.jpg' => 'Ponds from above',
+        ];
+    }
+
+    /**
+     * English translations for the P1 locale. Copy marked [Sample] is pending
+     * approval; approved facts follow PRD §1.3.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function pagesEn(): array
+    {
+        return [
+            'home' => [
+                'title' => 'Home',
+                'slug' => 'home',
+                'meta_title' => 'Terraqua — Shrimp Farming in Membalong, Belitung',
+                'meta_description' => 'PT Terraqua Alam Nusantara operates shrimp ponds in Membalong, Belitung Island, since 2022.',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'Shrimp farming in Membalong, Belitung',
+                        'summary' => 'PT Terraqua Alam Nusantara has managed shrimp ponds on Belitung Island since 2022, supported by water management and on-site facilities.',
+                        'image_id' => null,
+                        'primary_cta_label' => 'Explore Operations',
+                        'primary_cta_url' => '/operations',
+                        'secondary_cta_label' => 'Contact Us',
+                        'secondary_cta_url' => '/contact',
+                    ],
+                    'facts' => [
+                        'visible' => true,
+                        'heading' => 'Terraqua at a glance',
+                        'note' => 'According to the 2026 company profile.',
+                        'items' => [
+                            ['value' => '2022', 'label' => 'Year founded'],
+                            ['value' => 'Membalong', 'label' => 'Pond location, Belitung Island'],
+                            ['value' => '42 ha', 'label' => 'Land area'],
+                            ['value' => '65', 'label' => 'Ponds operating when the profile was compiled'],
+                        ],
+                    ],
+                    'who_we_are' => [
+                        'visible' => true,
+                        'heading' => 'Shrimp farming with measured management',
+                        'body' => 'We operate shrimp ponds in Membalong with attention to water quality, shrimp health, and environmental stewardship. [Sample — pending approval]',
+                        'image_id' => null,
+                        'cta_label' => 'About Us',
+                        'cta_url' => '/about',
+                    ],
+                    'business' => [
+                        'visible' => true,
+                        'heading' => 'Operations, technology, and sustainability',
+                        'intro' => 'Three areas that explain how we work.',
+                        'items' => [
+                            ['title' => 'Operations', 'body' => 'Pond blocks, facilities, a farming-cycle overview, and the sales flow.', 'url' => '/operations'],
+                            ['title' => 'Technology & Quality', 'body' => 'Reservoir, water-quality monitoring, feed, biosecurity, and the laboratory.', 'url' => '/technology'],
+                            ['title' => 'Sustainability', 'body' => 'Wastewater treatment through the WWTP and operational principles.', 'url' => '/sustainability'],
+                        ],
+                    ],
+                    'sustainability' => [
+                        'visible' => true,
+                        'heading' => 'Water and environmental management',
+                        'body' => 'Seawater is stored and filtered through a central reservoir before flowing into the ponds. Pond wastewater is treated through the wastewater treatment plant (WWTP).',
+                        'image_id' => null,
+                        'cta_label' => 'Explore Sustainability',
+                        'cta_url' => '/sustainability',
+                    ],
+                    'gallery_teaser' => [
+                        'visible' => true,
+                        'heading' => 'Gallery',
+                        'body' => 'Documentation of ponds, facilities, and harvests at Terraqua.',
+                    ],
+                    'cta' => [
+                        'visible' => true,
+                        'heading' => "Let's grow together",
+                        'body' => 'Reach us through our official channels.',
+                        'button_label' => 'Contact Us',
+                        'button_url' => '/contact',
+                    ],
+                ],
+            ],
+
+            'about' => [
+                'title' => 'About Us',
+                'slug' => 'about',
+                'meta_title' => 'About Us — Terraqua',
+                'meta_description' => 'PT Terraqua Alam Nusantara was founded in 2022 and operates shrimp ponds in Membalong, Belitung Island.',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'About Us',
+                        'intro' => 'PT Terraqua Alam Nusantara was founded in 2022 and operates shrimp ponds in Membalong, Belitung Island.',
+                    ],
+                    'story' => [
+                        'visible' => true,
+                        'heading' => 'It started with a pond in Membalong',
+                        'body' => 'Since 2022, Terraqua has managed 42 hectares of ponds in Membalong, Belitung Island. The 2026 company profile records 65 production ponds operating when the profile was compiled, with a target of 100 ponds in 2026. [Sample — pending approval]',
+                        'image_id' => null,
+                    ],
+                    'values' => [
+                        'visible' => true,
+                        'heading' => 'Values we hold',
+                        'intro' => '[Sample — pending approval]',
+                        'items' => [
+                            ['title' => 'Integrity', 'body' => 'Operating according to procedures and keeping information clear.'],
+                            ['title' => 'Sustainability', 'body' => 'Managing water and the environment as part of daily operations.'],
+                            ['title' => 'Quality', 'body' => 'Monitoring water quality and shrimp health throughout the cycle.'],
+                        ],
+                    ],
+                    'expansion' => [
+                        'visible' => false,
+                        'heading' => 'Expansion plans',
+                        'body' => 'The company profile mentions acquisitions, new ponds, a hatchery, and long-term cold storage and processing plans. [Sample — pending approval]',
+                        'note' => 'Dated plan; status and realisation await management confirmation.',
+                    ],
+                    'download' => [
+                        'visible' => false,
+                        'heading' => 'Company profile',
+                        'body' => 'A public PDF version is being prepared.',
+                        'button_label' => null,
+                        'button_url' => null,
+                    ],
+                ],
+            ],
+
+            'operations' => [
+                'title' => 'Operations',
+                'slug' => 'operations',
+                'meta_title' => 'Operations — Terraqua',
+                'meta_description' => 'Pond operations in Membalong, Belitung: blocks, facilities, farming cycle, and sales flow.',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'Pond Operations',
+                        'intro' => 'Terraqua ponds are located in Membalong, Belitung Island, across 42 hectares.',
+                    ],
+                    'overview' => [
+                        'visible' => true,
+                        'heading' => 'Ponds in Membalong',
+                        'body' => 'When the 2026 company profile was compiled, 65 production ponds were operating: block A holds 5 ponds and blocks B to F hold 12 each. The 2026 target is 100 ponds. Supporting facilities include holding ponds, a reservoir, a wastewater treatment plant, a shrimp-health laboratory, and a 60-person staff mess.',
+                        'image_id' => null,
+                    ],
+                    'blocks' => [
+                        'visible' => true,
+                        'heading' => 'Block layout',
+                        'intro' => 'Pond counts according to the 2026 company profile. Figures may change as operations are updated.',
+                        'items' => [
+                            ['name' => 'Block A', 'ponds' => '5 ponds', 'note' => '2026 profile'],
+                            ['name' => 'Block B', 'ponds' => '12 ponds', 'note' => '2026 profile'],
+                            ['name' => 'Block C', 'ponds' => '12 ponds', 'note' => '2026 profile'],
+                            ['name' => 'Block D', 'ponds' => '12 ponds', 'note' => '2026 profile'],
+                            ['name' => 'Block E', 'ponds' => '12 ponds', 'note' => '2026 profile'],
+                            ['name' => 'Block F', 'ponds' => '12 ponds', 'note' => '2026 profile'],
+                        ],
+                    ],
+                    'facilities' => [
+                        'visible' => true,
+                        'heading' => 'Facilities',
+                        'intro' => 'Facilities recorded in the 2026 company profile.',
+                        'items' => [
+                            ['title' => 'Holding ponds', 'body' => 'Store water before it is treated and distributed to the grow-out ponds.', 'image_id' => null],
+                            ['title' => 'Central reservoir', 'body' => 'Stores and filters seawater for the farm.', 'image_id' => null],
+                            ['title' => 'Wastewater treatment', 'body' => 'Treats pond wastewater before release.', 'image_id' => null],
+                            ['title' => 'Shrimp-health laboratory', 'body' => 'Supports shrimp health monitoring during the cycle.', 'image_id' => null],
+                            ['title' => 'Staff mess', 'body' => 'Accommodation for up to 60 people.', 'image_id' => null],
+                        ],
+                    ],
+                    'cycle' => [
+                        'visible' => true,
+                        'heading' => 'Farming cycle overview',
+                        'intro' => 'A summary from the company profile. Details for weeks 4–10 and harvest size units await confirmation from the operations team.',
+                        'items' => [
+                            ['week' => 'Weeks 1–2', 'title' => 'Pond preparation', 'body' => 'Preparing ponds before stocking.'],
+                            ['week' => 'Week 3', 'title' => 'Post-larva stocking', 'body' => 'Post-larvae are stocked into the grow-out ponds.'],
+                            ['week' => 'Weeks 11–22', 'title' => 'Grow-out', 'body' => 'Rearing shrimp until harvest.'],
+                            ['week' => 'Weeks 14, 18, 22', 'title' => 'Harvest', 'body' => 'Partial and main harvests according to the profile schedule.'],
+                        ],
+                    ],
+                    'sales' => [
+                        'visible' => true,
+                        'heading' => 'Sales flow',
+                        'intro' => 'Harvests are channelled through traders. The number of active contracts awaits company confirmation.',
+                        'items' => [
+                            ['title' => 'Terraqua', 'body' => 'Harvests from the ponds in Membalong.'],
+                            ['title' => 'Trader', 'body' => 'Traders distribute the harvest to processors.'],
+                            ['title' => 'Cold storage and processing', 'body' => 'Final processing for the export market.'],
+                        ],
+                    ],
+                ],
+            ],
+
+            'technology' => [
+                'title' => 'Technology & Quality',
+                'slug' => 'technology',
+                'meta_title' => 'Technology & Quality — Terraqua',
+                'meta_description' => 'Water management, reservoir filtration, biosecurity, and shrimp-health monitoring.',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'Technology & Quality',
+                        'intro' => 'Water management and quality monitoring throughout the farming cycle.',
+                    ],
+                    'water' => [
+                        'visible' => true,
+                        'heading' => 'From sea to pond',
+                        'body' => 'A central reservoir stores and filters seawater before it flows into the ponds. This helps keep water conditions stable for farming.',
+                        'image_id' => null,
+                        'items' => [
+                            ['title' => 'Storage', 'body' => 'Seawater is stored in a central reservoir.'],
+                            ['title' => 'Filtration', 'body' => 'Water is filtered before entering the ponds.'],
+                            ['title' => 'Distribution', 'body' => 'Water flows to the ponds as operations require.'],
+                            ['title' => 'Monitoring', 'body' => 'Water quality is monitored throughout the cycle.'],
+                        ],
+                    ],
+                    'quality' => [
+                        'visible' => true,
+                        'heading' => 'Quality and biosecurity',
+                        'intro' => 'Operational practices recorded in the company profile.',
+                        'items' => [
+                            ['title' => 'Feed', 'body' => 'Feeding follows the needs of the crop.'],
+                            ['title' => 'Biosecurity', 'body' => 'Procedures protect shrimp health.'],
+                            ['title' => 'Shrimp-health laboratory', 'body' => 'Shrimp health monitoring is supported by the on-site laboratory.'],
+                        ],
+                    ],
+                ],
+            ],
+
+            'sustainability' => [
+                'title' => 'Sustainability',
+                'slug' => 'sustainability',
+                'meta_title' => 'Sustainability — Terraqua',
+                'meta_description' => 'Water and environmental management, including wastewater treatment at Terraqua.',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'Sustainability',
+                        'intro' => 'Water and environmental management as part of pond operations.',
+                    ],
+                    'ipal' => [
+                        'visible' => true,
+                        'heading' => 'Wastewater management',
+                        'body' => 'A wastewater treatment plant (WWTP) treats pond wastewater. The 2026 company profile records this as part of environmental management.',
+                        'image_id' => null,
+                    ],
+                    'principles' => [
+                        'visible' => true,
+                        'heading' => 'Operating principles',
+                        'intro' => 'Principles we can explain without certification claims.',
+                        'items' => [
+                            ['title' => 'Water management', 'body' => 'Water is stored, filtered, and treated before release.'],
+                            ['title' => 'Operational compliance', 'body' => 'Operations follow the applicable internal procedures.'],
+                            ['title' => 'Transparency', 'body' => 'Documents and monitoring evidence will be added once approved.'],
+                        ],
+                    ],
+                ],
+            ],
+
+            'gallery' => [
+                'title' => 'Gallery',
+                'slug' => 'gallery',
+                'meta_title' => 'Gallery — Terraqua',
+                'meta_description' => 'Photos of Terraqua ponds, facilities, and harvests.',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'Gallery',
+                        'intro' => 'Documentation of ponds, facilities, and harvest activities.',
+                    ],
+                    'note' => [
+                        'visible' => true,
+                        'body' => 'Photos of ponds and harvests from the 2026 Terraqua company profile.',
+                    ],
+                ],
+            ],
+
+            'contact' => [
+                'title' => 'Contact',
+                'slug' => 'contact',
+                'meta_title' => 'Contact — Terraqua',
+                'meta_description' => 'Contact PT Terraqua Alam Nusantara through official channels.',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'Contact',
+                        'intro' => 'Reach PT Terraqua Alam Nusantara through our official channels.',
+                    ],
+                    'location' => [
+                        'visible' => true,
+                        'heading' => 'Pond location',
+                        'body' => 'Terraqua ponds are located in Membalong, Belitung Island. The office address and map coordinates await company confirmation.',
+                        'map_note' => 'Map coordinates and links have not been approved yet.',
+                    ],
+                    'channels_note' => [
+                        'visible' => true,
+                        'heading' => 'Official channels',
+                        'body' => 'Official email, phone, and WhatsApp are being confirmed. Channels that are not approved are not shown on this site.',
+                    ],
+                ],
+            ],
+        ];
     }
 
     /**

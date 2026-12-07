@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false">
+<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []">
     @php
         $hero = $blocks['hero'] ?? [];
         $overview = $blocks['overview'] ?? [];
@@ -12,15 +12,15 @@
     <x-page-hero
         :title="$hero['title'] ?? 'Operasional'"
         :intro="$hero['intro'] ?? null"
-        eyebrow="Tambak Membalong"
-        current="Operasional"
+        :eyebrow="__('site.pond_membalong')"
+        :current="$hero['title'] ?? __('site.operations')"
     />
 
     @if (($overview['visible'] ?? true) && filled($overview['body'] ?? null))
         <section class="section">
             <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
                 <div data-reveal>
-                    <p class="eyebrow">Ringkasan</p>
+                    <p class="eyebrow">{{ __('site.summary') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $overview['heading'] ?? 'Tambak' }}</h2>
                     <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $overview['body'] }}</p>
                 </div>
@@ -34,7 +34,7 @@
         <section class="border-y border-line bg-surface-mist">
             <div class="container-page py-16 sm:py-20 lg:py-24">
                 <div class="max-w-2xl">
-                    <p class="eyebrow">Denah</p>
+                    <p class="eyebrow">{{ __('site.layout') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $blocksTable['heading'] ?? 'Susunan blok' }}</h2>
                     @if (filled($blocksTable['intro'] ?? null))
                         <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $blocksTable['intro'] }}</p>
@@ -47,9 +47,9 @@
                             <caption class="sr-only">Jumlah kolam per blok menurut company profile</caption>
                             <thead>
                                 <tr class="bg-brand-navy">
-                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Blok</th>
-                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Kolam</th>
-                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Keterangan</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">{{ __('site.block') }}</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">{{ __('site.ponds') }}</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">{{ __('site.note') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-line">
@@ -74,7 +74,7 @@
         <section class="section">
             <div class="container-page">
                 <div class="max-w-2xl">
-                    <p class="eyebrow">Sarana</p>
+                    <p class="eyebrow">{{ __('site.facilities') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $facilities['heading'] ?? 'Fasilitas' }}</h2>
                     @if (filled($facilities['intro'] ?? null))
                         <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $facilities['intro'] }}</p>
@@ -101,7 +101,7 @@
         <section class="border-y border-line bg-surface-mist">
             <div class="container-page py-16 sm:py-20 lg:py-24">
                 <div class="max-w-2xl">
-                    <p class="eyebrow">Siklus</p>
+                    <p class="eyebrow">{{ __('site.cycle') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $cycle['heading'] ?? 'Siklus budidaya' }}</h2>
                     @if (filled($cycle['intro'] ?? null))
                         <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $cycle['intro'] }}</p>
@@ -126,7 +126,7 @@
         <section class="section">
             <div class="container-page">
                 <div class="max-w-2xl">
-                    <p class="eyebrow">Distribusi</p>
+                    <p class="eyebrow">{{ __('site.distribution') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $sales['heading'] ?? 'Jalur penjualan' }}</h2>
                     @if (filled($sales['intro'] ?? null))
                         <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $sales['intro'] }}</p>
@@ -136,7 +136,7 @@
                 <ol class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
                     @foreach ($sales['items'] as $item)
                         <li class="border-t border-brand-navy/20 pt-5" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms">
-                            <span class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-brand-teal">Tahap {{ $loop->iteration }}</span>
+                            <span class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-brand-teal">{{ __('site.stage') }} {{ $loop->iteration }}</span>
                             <h3 class="mt-3 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
                             <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
                         </li>
@@ -149,7 +149,7 @@
     <x-cta-banner
         heading="Ingin mengetahui lebih lanjut?"
         body="Hubungi kami untuk informasi operasional dan kemitraan."
-        label="Hubungi Kami"
+        :label="__('site.contact_us')"
         :url="route('contact')"
     />
 </x-layouts.app>

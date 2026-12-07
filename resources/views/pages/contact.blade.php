@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false">
+<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []">
     @php
         $hero = $blocks['hero'] ?? [];
         $location = $blocks['location'] ?? [];
@@ -16,14 +16,14 @@
     <x-page-hero
         :title="$hero['title'] ?? 'Kontak'"
         :intro="$hero['intro'] ?? null"
-        eyebrow="Terhubung dengan kami"
-        current="Kontak"
+        :eyebrow="__('site.contact_eyebrow')"
+        :current="$hero['title'] ?? __('site.contact')"
     />
 
     <section class="section">
         <div class="container-page grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             <div data-reveal>
-                <p class="eyebrow">Lokasi</p>
+                <p class="eyebrow">{{ __('site.location') }}</p>
                 <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $location['heading'] ?? 'Lokasi tambak' }}</h2>
                 @if (filled($location['body'] ?? null))
                     <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $location['body'] }}</p>
@@ -31,7 +31,7 @@
 
                 @if ($address)
                     <div class="mt-8 rounded border border-line bg-surface-mist p-6">
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Alamat</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">{{ __('site.address') }}</p>
                         <p class="mt-2 text-sm leading-relaxed text-ink">{{ $address }}</p>
                     </div>
                 @endif
@@ -42,7 +42,7 @@
                             <circle cx="12" cy="12" r="9" />
                             <path stroke-linecap="round" d="M12 7v5l3 2" />
                         </svg>
-                        Jam layanan: {{ $officeHours }}
+                        {{ __('site.hours') }}: {{ $officeHours }}
                     </p>
                 @endif
 
@@ -58,7 +58,7 @@
                     </div>
                 @elseif ($mapUrl)
                     <a href="{{ $mapUrl }}" class="link-arrow mt-8" rel="noopener noreferrer" target="_blank">
-                        Buka lokasi di peta
+                        {{ __('site.open_map') }}
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
                         </svg>
@@ -77,8 +77,8 @@
             </div>
 
             <div data-reveal style="--reveal-delay: 90ms">
-                <p class="eyebrow">Kanal resmi</p>
-                <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $channelsNote['heading'] ?? 'Kanal resmi' }}</h2>
+                <p class="eyebrow">{{ __('site.official_channels') }}</p>
+                <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $channelsNote['heading'] ?? __('site.official_channels') }}</h2>
                 @if (filled($channelsNote['body'] ?? null))
                     <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $channelsNote['body'] }}</p>
                 @endif
@@ -112,7 +112,7 @@
                                     </svg>
                                 </span>
                                 <span class="min-w-0 flex-1">
-                                    <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">Telepon</span>
+                                    <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">{{ __('site.phone') }}</span>
                                     <span class="mt-0.5 block text-sm font-medium text-brand-navy">{{ $phone }}</span>
                                 </span>
                                 <svg class="size-4 text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -144,7 +144,7 @@
                 @if (! $email && ! $phone && ! $whatsapp)
                     <div class="mt-8 rounded border border-dashed border-line bg-surface-mist p-8">
                         <p class="text-sm leading-relaxed text-ink-muted">
-                            Kanal kontak resmi belum tersedia. Informasi akan diperbarui setelah dikonfirmasi perusahaan.
+                            {{ __('site.channels_pending') }}
                         </p>
                     </div>
                 @endif

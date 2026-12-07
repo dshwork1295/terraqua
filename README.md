@@ -128,6 +128,7 @@ resources/
 | T08 Galeri, kontak, utilitas | Selesai |
 | T09 Pratinjau, SEO, mutu teknis | Selesai — sitemap, robots, header keamanan, Lighthouse 100 |
 | T10 Konten final, UAT, deploy | Sebagian — UAT lokal lulus; deploy menunggu akses Hostinger |
+| T11 Konten ID/EN | Selesai — rute /id–/en, switcher, hreflang, sitemap |
 
 ## Konten yang ditahan
 

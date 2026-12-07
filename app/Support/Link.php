@@ -36,4 +36,30 @@ class Link
             ? $value
             : $fallback;
     }
+
+    /**
+     * Return a safe URL for editorial links, prefixed with the active locale.
+     */
+    public static function localized(?string $value, ?string $fallback = null): ?string
+    {
+        $url = self::url($value, $fallback);
+
+        if ($url === null) {
+            return null;
+        }
+
+        $isInternal = str_starts_with($url, '/') && ! str_starts_with($url, '//');
+
+        if (! $isInternal) {
+            return $url;
+        }
+
+        if (preg_match('#^/(id|en)(/|$)#', $url) === 1) {
+            return $url;
+        }
+
+        $locale = app()->getLocale();
+
+        return '/'.$locale.($url === '/' ? '' : $url);
+    }
 }

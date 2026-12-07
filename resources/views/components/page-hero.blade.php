@@ -5,7 +5,7 @@
         @if ($current)
             <nav aria-label="Breadcrumb" class="hero-in mb-8">
                 <ol class="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted">
-                    <li><a href="{{ route('home') }}" class="transition-colors hover:text-brand-primary">Beranda</a></li>
+                    <li><a href="{{ route('home') }}" class="transition-colors hover:text-brand-primary">{{ __('site.home') }}</a></li>
                     <li aria-hidden="true">/</li>
                     <li><span class="text-brand-navy" aria-current="page">{{ $current }}</span></li>
                 </ol>

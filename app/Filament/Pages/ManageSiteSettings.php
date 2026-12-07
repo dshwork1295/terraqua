@@ -58,7 +58,7 @@ class ManageSiteSettings extends Page
                             ->searchable(),
                         Select::make('default_locale')
                             ->label('Bahasa default')
-                            ->options(['id' => 'Indonesia'])
+                            ->options(['id' => 'Indonesia', 'en' => 'English'])
                             ->default('id')
                             ->required(),
                     ])

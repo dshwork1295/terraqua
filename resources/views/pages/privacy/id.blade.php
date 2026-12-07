@@ -1,9 +1,9 @@
-<x-layouts.app :settings="$settings" title="Kebijakan Privasi — {{ $settings->site_name }}">
+<x-layouts.app :settings="$settings" :alternates="$alternates" title="{{ __('site.privacy') }} — {{ $settings->site_name }}">
     <x-page-hero
-        title="Kebijakan Privasi"
-        intro="Bagaimana PT Terraqua Alam Nusantara menangani informasi yang Anda berikan melalui situs ini."
+        :title="__('site.privacy')"
+        :intro="__('site.privacy_intro')"
         eyebrow="Legal"
-        current="Kebijakan Privasi"
+        :current="__('site.privacy')"
     />
 
     <section class="section">
@@ -31,7 +31,7 @@
 
             <article class="rounded border border-line bg-white p-6 shadow-card sm:p-10">
                 <p class="rounded-xl border border-focus/30 bg-focus/10 p-4 text-sm text-ink">
-                    Draf — menunggu peninjauan hukum dan penetapan kebijakan retensi oleh perusahaan.
+                    {{ __('site.privacy_draft') }}
                 </p>
 
                 <div class="prose-id mt-8">

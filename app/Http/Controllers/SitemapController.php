@@ -25,24 +25,25 @@ class SitemapController extends Controller
     {
         $translations = PageTranslation::query()
             ->published()
-            ->where('locale', 'id')
             ->whereHas('page', function ($query): void {
                 $query->where('status', ContentStatus::Published)
                     ->whereIn('page_key', array_keys(self::ROUTES));
             })
             ->with('page')
             ->get()
-            ->sortBy(fn (PageTranslation $translation): string => (string) $translation->page?->page_key);
+            ->sortBy(fn (PageTranslation $translation): string => (string) $translation->page?->page_key.$translation->locale);
 
         $urls = $translations->map(fn (PageTranslation $translation): array => [
-            'loc' => route(self::ROUTES[$translation->page->page_key]),
+            'loc' => route(self::ROUTES[$translation->page->page_key], ['locale' => $translation->locale]),
             'lastmod' => $translation->updated_at?->toAtomString(),
         ])->values()->all();
 
-        $urls[] = [
-            'loc' => route('privacy'),
-            'lastmod' => now()->toAtomString(),
-        ];
+        foreach (array_keys(config('terraqua.locales')) as $locale) {
+            $urls[] = [
+                'loc' => route('privacy', ['locale' => $locale]),
+                'lastmod' => now()->toAtomString(),
+            ];
+        }
 
         return response()
             ->view('sitemap', ['urls' => $urls])

@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false">
+<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []">
     @php
         $hero = $blocks['hero'] ?? [];
         $ipal = $blocks['ipal'] ?? [];
@@ -7,10 +7,10 @@
     @endphp
 
     <x-page-hero
-        :title="$hero['title'] ?? 'Keberlanjutan'"
+        :title="$hero['title'] ?? __('site.sustainability')"
         :intro="$hero['intro'] ?? null"
-        eyebrow="Lingkungan"
-        current="Keberlanjutan"
+        :eyebrow="__('site.environment')"
+        :current="$hero['title'] ?? __('site.sustainability')"
     />
 
     @if (($ipal['visible'] ?? true) && filled($ipal['body'] ?? null))
@@ -19,7 +19,7 @@
                 <x-media-image :media="$ipalImage" alt="Kolam budidaya Terraqua dari udara" class="aspect-[16/9] w-full rounded object-cover" data-reveal />
 
                 <div data-reveal style="--reveal-delay: 90ms">
-                    <p class="eyebrow">Pengelolaan air</p>
+                    <p class="eyebrow">{{ __('site.water_management') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $ipal['heading'] ?? 'Pengelolaan air limbah' }}</h2>
                     <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $ipal['body'] }}</p>
 
@@ -46,7 +46,7 @@
         <section class="border-t border-line bg-surface-mist">
             <div class="container-page py-16 sm:py-20 lg:py-24">
                 <div class="max-w-2xl">
-                    <p class="eyebrow">Prinsip</p>
+                    <p class="eyebrow">{{ __('site.principles') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $principles['heading'] ?? 'Prinsip operasional' }}</h2>
                     @if (filled($principles['intro'] ?? null))
                         <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $principles['intro'] }}</p>
@@ -66,9 +66,9 @@
     @endif
 
     <x-cta-banner
-        heading="Transparansi lingkungan"
-        body="Dokumen dan bukti pemantauan akan ditambahkan setelah disetujui perusahaan."
-        label="Hubungi Kami"
+        :heading="__('site.cta_environment')"
+        :body="__('site.cta_environment_body')"
+        :label="__('site.contact_us')"
         :url="route('contact')"
     />
 </x-layouts.app>

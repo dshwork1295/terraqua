@@ -4,6 +4,7 @@ namespace App\Filament\Resources\PageTranslations\Schemas;
 
 use App\Filament\Support\MediaOptions;
 use App\Models\Page;
+use App\Models\PageTranslation;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -13,6 +14,7 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Illuminate\Validation\Rule;
 
 class PageTranslationForm
 {
@@ -36,7 +38,9 @@ class PageTranslationForm
                             ->required()
                             ->maxLength(150)
                             ->rules(['alpha_dash'])
-                            ->unique(ignoreRecord: true)
+                            ->rule(fn (?PageTranslation $record) => Rule::unique('page_translations', 'slug')
+                                ->ignore($record?->id)
+                                ->where('locale', $record?->locale ?? 'id'))
                             ->helperText('Huruf kecil, angka, dan tanda hubung.'),
                         TextInput::make('meta_title')
                             ->label('Meta title')

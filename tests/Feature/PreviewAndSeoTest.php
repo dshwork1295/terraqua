@@ -25,7 +25,7 @@ class PreviewAndSeoTest extends TestCase
         $translation->update(['status' => ContentStatus::Draft]);
 
         $this->get(route('preview.pages.show', $translation))->assertForbidden();
-        $this->get(route('about'))->assertNotFound();
+        $this->get(route('about', ['locale' => 'id']))->assertNotFound();
     }
 
     public function test_signed_preview_renders_draft_content_privately(): void
@@ -64,16 +64,16 @@ class PreviewAndSeoTest extends TestCase
         $this->get('/sitemap.xml')
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
-            ->assertSee(route('about'))
-            ->assertSee(route('contact'))
+            ->assertSee(route('about', ['locale' => 'id']))
+            ->assertSee(route('contact', ['locale' => 'id']))
             ->assertDontSee('/admin');
 
         $this->aboutTranslation()->update(['status' => ContentStatus::Draft]);
 
         $this->get('/sitemap.xml')
             ->assertOk()
-            ->assertDontSee(route('about'))
-            ->assertSee(route('contact'));
+            ->assertDontSee(route('about', ['locale' => 'id']))
+            ->assertSee(route('contact', ['locale' => 'id']));
     }
 
     public function test_robots_points_to_the_sitemap(): void
@@ -86,7 +86,7 @@ class PreviewAndSeoTest extends TestCase
 
     public function test_public_responses_include_security_headers(): void
     {
-        $this->get('/')
+        $this->get('/id')
             ->assertOk()
             ->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
@@ -96,6 +96,7 @@ class PreviewAndSeoTest extends TestCase
     private function aboutTranslation(): PageTranslation
     {
         return PageTranslation::query()
+            ->where('locale', 'id')
             ->whereHas('page', fn ($query) => $query->where('page_key', 'about'))
             ->firstOrFail();
     }

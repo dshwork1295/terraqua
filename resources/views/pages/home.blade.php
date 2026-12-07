@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false">
+<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []">
     @php
         $hero = $blocks['hero'] ?? [];
         $facts = $blocks['facts'] ?? [];
@@ -12,11 +12,11 @@
         $whoImage = $media[$who['image_id'] ?? ''] ?? null;
         $sustainabilityImage = $media[$sustainability['image_id'] ?? ''] ?? null;
 
-        $primaryUrl = \App\Support\Link::url($hero['primary_cta_url'] ?? null);
-        $secondaryUrl = \App\Support\Link::url($hero['secondary_cta_url'] ?? null);
-        $whoUrl = \App\Support\Link::url($who['cta_url'] ?? null);
-        $sustainabilityUrl = \App\Support\Link::url($sustainability['cta_url'] ?? null);
-        $ctaUrl = \App\Support\Link::url($cta['button_url'] ?? null);
+        $primaryUrl = \App\Support\Link::localized($hero['primary_cta_url'] ?? null);
+        $secondaryUrl = \App\Support\Link::localized($hero['secondary_cta_url'] ?? null);
+        $whoUrl = \App\Support\Link::localized($who['cta_url'] ?? null);
+        $sustainabilityUrl = \App\Support\Link::localized($sustainability['cta_url'] ?? null);
+        $ctaUrl = \App\Support\Link::localized($cta['button_url'] ?? null);
     @endphp
 
     <section class="relative overflow-hidden bg-brand-navy text-white">
@@ -61,11 +61,11 @@
             </div>
 
             <div class="hero-in hero-in-4 mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 pt-6 text-xs uppercase tracking-[0.16em] text-white/65">
-                <span>Berdiri <strong class="font-semibold text-white">2022</strong></span>
+                <span>{{ __('site.founded') }} <strong class="font-semibold text-white">2022</strong></span>
                 <span class="size-1 rounded-full bg-white/40" aria-hidden="true"></span>
-                <span>42 hektare</span>
+                <span>42 {{ __('site.hectares') }}</span>
                 <span class="size-1 rounded-full bg-white/40" aria-hidden="true"></span>
-                <span>Membalong, Pulau Belitung</span>
+                <span>{{ __('site.location_line') }}</span>
             </div>
         </div>
     </section>
@@ -97,7 +97,7 @@
                 </div>
 
                 <div class="lg:col-span-5">
-                    <p class="eyebrow">Tentang Terraqua</p>
+                    <p class="eyebrow">{{ __('site.about_terraqua') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl" data-reveal>{{ $who['heading'] }}</h2>
                     @if (filled($who['body'] ?? null))
                         <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg" data-reveal style="--reveal-delay: 80ms">{{ $who['body'] }}</p>
@@ -120,7 +120,7 @@
             <div class="container-page py-16 sm:py-20 lg:py-24">
                 <div class="flex flex-wrap items-end justify-between gap-6">
                     <div class="max-w-2xl" data-reveal>
-                        <p class="eyebrow eyebrow-light">Cara kami bekerja</p>
+                        <p class="eyebrow eyebrow-light">{{ __('site.how_we_work') }}</p>
                         <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl">{{ $business['heading'] }}</h2>
                         @if (filled($business['intro'] ?? null))
                             <p class="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{{ $business['intro'] }}</p>
@@ -130,14 +130,14 @@
 
                 <div class="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
                     @foreach ($business['items'] ?? [] as $item)
-                        @php($itemUrl = \App\Support\Link::url($item['url'] ?? null))
+                        @php($itemUrl = \App\Support\Link::localized($item['url'] ?? null))
                         <article class="border-t border-white/20 pt-5" data-reveal style="--reveal-delay: {{ $loop->index * 90 }}ms">
                             <span class="font-display text-xs font-semibold tracking-[0.16em] text-brand-cyan">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <h3 class="mt-3 font-display text-xl font-semibold text-white">{{ $item['title'] ?? '' }}</h3>
                             <p class="mt-3 text-sm leading-relaxed text-white/65">{{ $item['body'] ?? '' }}</p>
                             @if ($itemUrl)
                                 <a href="{{ $itemUrl }}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-cyan transition-colors hover:text-white">
-                                    Selengkapnya
+                                    {{ __('site.read_more') }}
                                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
                                     </svg>
@@ -154,7 +154,7 @@
         <section class="border-b border-line bg-surface-mist">
             <div class="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:py-24">
                 <div data-reveal>
-                    <p class="eyebrow">Keberlanjutan</p>
+                    <p class="eyebrow">{{ __('site.sustainability') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $sustainability['heading'] }}</h2>
                     @if (filled($sustainability['body'] ?? null))
                         <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $sustainability['body'] }}</p>
@@ -181,14 +181,14 @@
             <div class="container-page">
                 <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
                     <div class="max-w-2xl">
-                        <p class="eyebrow">Dokumentasi</p>
+                        <p class="eyebrow">{{ __('site.documentation') }}</p>
                         <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $galleryTeaser['heading'] ?? 'Galeri' }}</h2>
                         @if (filled($galleryTeaser['body'] ?? null))
                             <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $galleryTeaser['body'] }}</p>
                         @endif
                     </div>
                     <a href="{{ route('gallery') }}" class="link-arrow">
-                        Lihat semua
+                        {{ __('site.view_all') }}
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
                         </svg>

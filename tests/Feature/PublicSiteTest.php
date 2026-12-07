@@ -22,14 +22,18 @@ class PublicSiteTest extends TestCase
 
     public function test_all_public_pages_render(): void
     {
-        foreach (['/', '/about', '/operations', '/technology', '/sustainability', '/gallery', '/contact', '/privacy'] as $uri) {
+        foreach (['/id', '/id/about', '/id/operations', '/id/technology', '/id/sustainability', '/id/gallery', '/id/contact', '/id/privacy'] as $uri) {
+            $this->get($uri)->assertOk();
+        }
+
+        foreach (['/en', '/en/about', '/en/operations', '/en/technology', '/en/sustainability', '/en/gallery', '/en/contact', '/en/privacy'] as $uri) {
             $this->get($uri)->assertOk();
         }
     }
 
     public function test_home_shows_approved_profile_facts_only(): void
     {
-        $this->get('/')
+        $this->get('/id')
             ->assertOk()
             ->assertSee('Budidaya udang di Membalong, Belitung')
             ->assertSee('42 ha')
@@ -45,19 +49,19 @@ class PublicSiteTest extends TestCase
             ->whereHas('page', fn ($query) => $query->where('page_key', 'about'))
             ->update(['status' => ContentStatus::Draft]);
 
-        $this->get('/about')->assertNotFound();
+        $this->get('/id/about')->assertNotFound();
     }
 
     public function test_unknown_pages_use_the_custom_404(): void
     {
-        $this->get('/tidak-ada')
+        $this->get('/id/tidak-ada')
             ->assertNotFound()
             ->assertSee('Halaman tidak ditemukan');
     }
 
     public function test_contact_hides_channels_until_they_are_approved(): void
     {
-        $this->get('/contact')
+        $this->get('/id/contact')
             ->assertOk()
             ->assertSee('Kanal kontak resmi belum tersedia')
             ->assertDontSee('wa.me');
@@ -70,7 +74,7 @@ class PublicSiteTest extends TestCase
             ],
         ]);
 
-        $this->get('/contact')
+        $this->get('/id/contact')
             ->assertOk()
             ->assertSee('halo@terraqua.test')
             ->assertSee('wa.me')
@@ -79,7 +83,7 @@ class PublicSiteTest extends TestCase
 
     public function test_mobile_menu_is_keyboard_ready(): void
     {
-        $this->get('/')
+        $this->get('/id')
             ->assertOk()
             ->assertSee('aria-controls="mobile-menu"', false)
             ->assertSee('aria-expanded="false"', false)
@@ -90,19 +94,19 @@ class PublicSiteTest extends TestCase
     {
         GalleryItem::query()->delete();
 
-        $this->get('/gallery')
+        $this->get('/id/gallery')
             ->assertOk()
             ->assertSee('Belum ada foto terbit');
     }
 
     public function test_gallery_displays_seeded_company_photos(): void
     {
-        $this->get('/gallery')
+        $this->get('/id/gallery')
             ->assertOk()
             ->assertSee('Denah blok tambak A–F di Membalong')
             ->assertSee('data-lightbox', false);
 
-        $this->get('/')
+        $this->get('/id')
             ->assertOk()
             ->assertSee('/storage/media/hero-tambak', false);
     }

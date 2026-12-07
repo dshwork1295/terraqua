@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['media_id', 'video_url', 'caption', 'sort_order', 'status'])]
+#[Fillable(['media_id', 'video_url', 'caption', 'caption_en', 'sort_order', 'status'])]
 class GalleryItem extends Model
 {
     /** @use HasFactory<GalleryItemFactory> */
@@ -44,5 +44,12 @@ class GalleryItem extends Model
     public function scopePublished(Builder $query): void
     {
         $query->where('status', ContentStatus::Published)->orderBy('sort_order');
+    }
+
+    public function captionFor(string $locale): ?string
+    {
+        $caption = $locale === 'en' ? $this->caption_en : null;
+
+        return filled($caption) ? $caption : $this->caption;
     }
 }

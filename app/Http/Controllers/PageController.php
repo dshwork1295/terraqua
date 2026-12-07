@@ -13,6 +13,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 class PageController extends Controller
@@ -54,8 +56,14 @@ class PageController extends Controller
 
     public function privacy(): View
     {
-        return view('pages.privacy', [
+        $locale = app()->getLocale();
+
+        return view("pages.privacy.{$locale}", [
             'settings' => SiteSetting::current(),
+            'alternates' => [
+                'id' => route('privacy', ['locale' => 'id']),
+                'en' => route('privacy', ['locale' => 'en']),
+            ],
         ]);
     }
 
@@ -63,7 +71,8 @@ class PageController extends Controller
     {
         $translation->load(['page', 'ogMedia']);
 
-        abort_unless($translation->locale === 'id', 404);
+        App::setLocale($translation->locale);
+        URL::defaults(['locale' => $translation->locale]);
 
         return response()
             ->view("pages.{$translation->page->page_key}", $this->viewData($translation, preview: true))
@@ -74,7 +83,7 @@ class PageController extends Controller
     private function renderPage(string $key, ?int $galleryLimit = null): View
     {
         $translation = PageTranslation::query()
-            ->where('locale', 'id')
+            ->where('locale', app()->getLocale())
             ->where('status', ContentStatus::Published)
             ->whereHas('page', function (Builder $query) use ($key): void {
                 $query->where('page_key', $key)->where('status', ContentStatus::Published);
@@ -102,8 +111,24 @@ class PageController extends Controller
             'galleryItems' => in_array($key, ['home', 'gallery'], true)
                 ? $this->galleryItems($galleryLimit)
                 : collect(),
+            'alternates' => $this->alternates($translation, $key),
             'preview' => $preview,
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function alternates(PageTranslation $translation, string $key): array
+    {
+        return PageTranslation::query()
+            ->where('page_id', $translation->page_id)
+            ->where('status', ContentStatus::Published)
+            ->get()
+            ->mapWithKeys(fn (PageTranslation $alternate): array => [
+                $alternate->locale => route($key, ['locale' => $alternate->locale]),
+            ])
+            ->all();
     }
 
     /**

@@ -8,7 +8,7 @@ Hostinger belum tersedia.
 
 | Perintah | Hasil |
 |---|---|
-| `php artisan test --compact` | **37 tes lulus, 117 assertion** |
+| `php artisan test --compact` | **45 tes lulus, 153 assertion** |
 | `vendor/bin/pint --test` | Lulus |
 | `npm ci && npm run build` | Lulus |
 | `php artisan migrate:fresh --seed` | 7 halaman + 2 akun seed |

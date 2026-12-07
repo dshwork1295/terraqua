@@ -96,6 +96,7 @@ class CmsContentTest extends TestCase
 
         $user = $this->mfaUser();
         $translation = PageTranslation::query()
+            ->where('locale', 'id')
             ->whereHas('page', fn ($query) => $query->where('page_key', 'about'))
             ->firstOrFail();
 
@@ -209,6 +210,7 @@ class CmsContentTest extends TestCase
         $this->seed();
 
         $translation = PageTranslation::query()
+            ->where('locale', 'id')
             ->whereHas('page', fn ($query) => $query->where('page_key', 'about'))
             ->firstOrFail();
 
@@ -216,7 +218,7 @@ class CmsContentTest extends TestCase
         $blocks['story']['body'] = '<script>alert(1)</script>';
         $translation->update(['blocks' => $blocks]);
 
-        $this->get('/about')
+        $this->get('/id/about')
             ->assertOk()
             ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
             ->assertDontSee('<script>alert(1)</script>', false);

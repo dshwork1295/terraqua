@@ -24,6 +24,9 @@ class GalleryItemForm
                         TextInput::make('caption')
                             ->label('Keterangan')
                             ->maxLength(255),
+                        TextInput::make('caption_en')
+                            ->label('Caption (English)')
+                            ->maxLength(255),
                         TextInput::make('video_url')
                             ->label('URL video (opsional)')
                             ->url()

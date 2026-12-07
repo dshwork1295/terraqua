@@ -1,4 +1,4 @@
-@props(['settings', 'translation' => null, 'title' => null, 'preview' => false])
+@props(['settings', 'translation' => null, 'title' => null, 'preview' => false, 'alternates' => []])
 
 @php
     $metaTitle = $title ?? $translation?->meta_title
@@ -11,7 +11,7 @@
     $address = $settings->contact('address');
 @endphp
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,6 +20,12 @@
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <link rel="canonical" href="{{ $canonical }}">
+    @foreach ($alternates as $alternateLocale => $alternateUrl)
+        <link rel="alternate" hreflang="{{ $alternateLocale }}" href="{{ $alternateUrl }}">
+    @endforeach
+    @isset($alternates['id'])
+        <link rel="alternate" hreflang="x-default" href="{{ $alternates['id'] }}">
+    @endisset
     @if ($translation?->ogMedia?->webpUrl())
         <link
             rel="preload"
@@ -63,9 +69,9 @@
     </script>
 </head>
 <body id="top" class="min-h-screen overflow-x-clip bg-surface-white font-sans text-ink">
-    <a href="#main" class="skip-link">Lewati ke konten</a>
+    <a href="#main" class="skip-link">{{ __('site.skip') }}</a>
 
-    <x-site-header :settings="$settings" />
+    <x-site-header :settings="$settings" :alternates="$alternates" />
 
     <main id="main">
         {{ $slot }}

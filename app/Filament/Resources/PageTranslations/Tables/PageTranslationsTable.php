@@ -15,6 +15,12 @@ class PageTranslationsTable
     {
         return $table
             ->columns([
+                TextColumn::make('locale')
+                    ->label('Bahasa')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => strtoupper($state))
+                    ->color(fn (string $state): string => $state === 'id' ? 'primary' : 'gray')
+                    ->sortable(),
                 TextColumn::make('page.page_key')
                     ->label('Halaman')
                     ->formatStateUsing(fn (?string $state): string => config("page-blocks.{$state}.label", (string) $state))
@@ -34,6 +40,9 @@ class PageTranslationsTable
                     ->sortable(),
             ])
             ->filters([
+                SelectFilter::make('locale')
+                    ->label('Bahasa')
+                    ->options(['id' => 'Indonesia', 'en' => 'English']),
                 SelectFilter::make('status')
                     ->label('Status')
                     ->options(collect(ContentStatus::cases())

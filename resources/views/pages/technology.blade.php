@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false">
+<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []">
     @php
         $hero = $blocks['hero'] ?? [];
         $water = $blocks['water'] ?? [];
@@ -9,15 +9,15 @@
     <x-page-hero
         :title="$hero['title'] ?? 'Teknologi & Kualitas'"
         :intro="$hero['intro'] ?? null"
-        eyebrow="Air, mutu, biosekuriti"
-        current="Teknologi & Kualitas"
+        :eyebrow="__('site.technology_eyebrow')"
+        :current="$hero['title'] ?? __('site.technology')"
     />
 
     @if (($water['visible'] ?? true) && filled($water['body'] ?? null))
         <section class="section">
             <div class="container-page grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
                 <div data-reveal>
-                    <p class="eyebrow">Alur air</p>
+                    <p class="eyebrow">{{ __('site.water_flow') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $water['heading'] ?? 'Pengelolaan air' }}</h2>
                     <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $water['body'] }}</p>
 
@@ -46,7 +46,7 @@
         <section class="bg-brand-navy text-white">
             <div class="container-page py-16 sm:py-20 lg:py-24">
                 <div class="max-w-2xl" data-reveal>
-                    <p class="eyebrow eyebrow-light">Mutu</p>
+                    <p class="eyebrow eyebrow-light">{{ __('site.quality') }}</p>
                     <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">{{ $quality['heading'] ?? 'Mutu dan biosekuriti' }}</h2>
                     @if (filled($quality['intro'] ?? null))
                         <p class="mt-4 text-base leading-relaxed text-white/70">{{ $quality['intro'] }}</p>
@@ -66,9 +66,9 @@
     @endif
 
     <x-cta-banner
-        heading="Ingin berdiskusi tentang mutu produk?"
-        body="Sampaikan pertanyaan Anda melalui kanal resmi Terraqua."
-        label="Hubungi Kami"
+        :heading="__('site.cta_quality')"
+        :body="__('site.cta_quality_body')"
+        :label="__('site.contact_us')"
         :url="route('contact')"
     />
 </x-layouts.app>

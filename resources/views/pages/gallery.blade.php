@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false">
+<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []">
     @php
         $hero = $blocks['hero'] ?? [];
         $note = $blocks['note'] ?? [];
@@ -7,8 +7,8 @@
     <x-page-hero
         :title="$hero['title'] ?? 'Galeri'"
         :intro="$hero['intro'] ?? null"
-        eyebrow="Dokumentasi"
-        current="Galeri"
+        :eyebrow="__('site.documentation')"
+        :current="$hero['title'] ?? __('site.gallery')"
     />
 
     <section class="section">
@@ -26,7 +26,7 @@
                                         data-lightbox-src="{{ $imageUrl }}"
                                         data-lightbox-caption="{{ $item->caption ?: ($item->media?->alt ?? '') }}"
                                         class="relative block overflow-hidden rounded"
-                                        aria-label="Perbesar foto: {{ $item->caption ?: ($item->media?->alt ?? 'Galeri Terraqua') }}"
+                                        aria-label="{{ __('site.enlarge_photo') }}: {{ $item->caption ?: ($item->media?->alt ?? 'Galeri Terraqua') }}"
                                     >
                                         <x-media-image
                                             :media="$item->media"
@@ -57,7 +57,7 @@
                             <circle cx="8.5" cy="10" r="1.5" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l5-5 4 4 2-2 5 5" />
                         </svg>
-                        <h2 class="mt-6 font-display text-2xl font-bold text-brand-navy">Belum ada foto terbit</h2>
+                        <h2 class="mt-6 font-display text-2xl font-bold text-brand-navy">{{ __('site.no_photos') }}</h2>
                         <p class="mt-3 text-sm leading-relaxed text-ink-muted">
                             {{ $note['body'] ?? 'Dokumentasi tambak akan ditampilkan setelah foto asli tersedia dan disetujui.' }}
                         </p>
@@ -70,14 +70,14 @@
     <dialog
         data-lightbox-dialog
         class="w-[min(94vw,70rem)] overflow-hidden rounded border border-white/10 bg-brand-navy p-0 text-white backdrop:bg-brand-navy/85"
-        aria-label="Pratinjau foto"
+        aria-label="{{ __('site.preview_photo') }}"
     >
         <div class="relative">
             <button
                 type="button"
                 data-lightbox-close
                 class="absolute right-4 top-4 z-10 inline-flex size-11 items-center justify-center rounded-md border border-white/20 bg-brand-navy/70 text-white transition-colors hover:bg-white/10"
-                aria-label="Tutup pratinjau"
+                aria-label="{{ __('site.close_preview') }}"
             >
                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
@@ -89,9 +89,9 @@
     </dialog>
 
     <x-cta-banner
-        heading="Ingin melihat fasilitas secara langsung?"
-        body="Hubungi kami untuk informasi kunjungan dan kemitraan."
-        label="Hubungi Kami"
+        :heading="__('site.cta_visit')"
+        :body="__('site.cta_visit_body')"
+        :label="__('site.contact_us')"
         :url="route('contact')"
     />
 </x-layouts.app>
