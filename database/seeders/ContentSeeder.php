@@ -3,10 +3,13 @@
 namespace Database\Seeders;
 
 use App\ContentStatus;
+use App\Models\GalleryItem;
+use App\Models\MediaAsset;
 use App\Models\Page;
 use App\Models\PageTranslation;
 use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class ContentSeeder extends Seeder
 {
@@ -65,6 +68,134 @@ class ContentSeeder extends Seeder
                 ],
             );
         }
+
+        $media = $this->seedMedia();
+        $this->assignImages($media);
+        $this->seedGallery($media);
+    }
+
+    /**
+     * Register the real photos extracted from the company profile PDF.
+     *
+     * Files are only used when present on disk, so tests and fresh installs
+     * without the photos still work. Photos are real company documentation,
+     * not stock imagery.
+     *
+     * @return array<string, string>
+     */
+    private function seedMedia(): array
+    {
+        $media = [];
+
+        foreach ($this->photos() as $file => $info) {
+            if (! Storage::disk('public')->exists("media/{$file}")) {
+                continue;
+            }
+
+            $asset = MediaAsset::updateOrCreate(
+                ['storage_key' => "media/{$file}"],
+                [
+                    'disk' => 'public',
+                    'alt' => $info[0],
+                    'caption' => $info[1],
+                    'visibility' => 'public',
+                    'scan_status' => 'clean',
+                    'uploaded_by' => null,
+                ],
+            );
+
+            $media[$file] = $asset->id;
+        }
+
+        return $media;
+    }
+
+    /**
+     * @param  array<string, string>  $media
+     */
+    private function assignImages(array $media): void
+    {
+        $map = [
+            'home' => ['hero' => 'hero-tambak.jpg', 'who_we_are' => 'udang-panen.jpg', 'sustainability' => 'kolam-hijau.jpg'],
+            'about' => ['story' => 'udang-closeup.jpg'],
+            'operations' => ['overview' => 'kolam-aerator.jpg'],
+            'technology' => ['water' => 'kolam-reservoir.jpg'],
+            'sustainability' => ['ipal' => 'kolam-hijau.jpg'],
+        ];
+
+        $facilityImages = [
+            'kolam-tandon.jpg',
+            'kolam-reservoir.jpg',
+            'kolam-aerator.jpg',
+            'udang-closeup.jpg',
+            null,
+        ];
+
+        foreach ($map as $key => $sections) {
+            $translation = PageTranslation::query()
+                ->whereHas('page', fn ($query) => $query->where('page_key', $key))
+                ->first();
+
+            if (! $translation) {
+                continue;
+            }
+
+            $blocks = $translation->blocks;
+
+            foreach ($sections as $section => $file) {
+                $blocks[$section]['image_id'] = $media[$file] ?? null;
+            }
+
+            if ($key === 'operations') {
+                foreach ($blocks['facilities']['items'] ?? [] as $index => $item) {
+                    $file = $facilityImages[$index] ?? null;
+                    $blocks['facilities']['items'][$index]['image_id'] = $file ? ($media[$file] ?? null) : null;
+                }
+            }
+
+            $translation->blocks = $blocks;
+            $translation->og_media_id = $key === 'home' ? ($media['hero-tambak.jpg'] ?? null) : null;
+            $translation->save();
+        }
+    }
+
+    /**
+     * @param  array<string, string>  $media
+     */
+    private function seedGallery(array $media): void
+    {
+        $sort = 0;
+
+        foreach (array_keys($this->photos()) as $file) {
+            if (! isset($media[$file])) {
+                continue;
+            }
+
+            GalleryItem::updateOrCreate(
+                ['media_id' => $media[$file]],
+                [
+                    'caption' => $this->photos()[$file][1],
+                    'sort_order' => ++$sort,
+                    'status' => ContentStatus::Published,
+                ],
+            );
+        }
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string}>
+     */
+    private function photos(): array
+    {
+        return [
+            'hero-tambak.jpg' => ['Denah blok tambak A–F di Membalong', 'Denah blok tambak A–F di Membalong'],
+            'kolam-aerator.jpg' => ['Kolam budidaya dengan aerator', 'Kolam budidaya dengan aerator'],
+            'kolam-reservoir.jpg' => ['Reservoir dan aerator tambak', 'Reservoir penyaringan air laut'],
+            'kolam-tandon.jpg' => ['Kolam tandon dengan latar laut', 'Kolam tandon dengan latar laut'],
+            'udang-closeup.jpg' => ['Udang di dalam air', 'Udang hasil budidaya Terraqua'],
+            'udang-panen.jpg' => ['Udang hasil panen di tangan', 'Hasil panen udang'],
+            'kolam-hijau.jpg' => ['Kolam budidaya dari udara', 'Kolam budidaya dari udara'],
+        ];
     }
 
     /**
@@ -129,7 +260,7 @@ class ContentSeeder extends Seeder
                     'gallery_teaser' => [
                         'visible' => true,
                         'heading' => 'Galeri',
-                        'body' => 'Dokumentasi tambak dan fasilitas akan ditampilkan setelah foto asli tersedia.',
+                        'body' => 'Dokumentasi tambak, fasilitas, dan hasil panen Terraqua.',
                     ],
                     'cta' => [
                         'visible' => true,
@@ -319,7 +450,7 @@ class ContentSeeder extends Seeder
                     ],
                     'note' => [
                         'visible' => true,
-                        'body' => 'Foto asli belum tersedia. Placeholder hanya ditampilkan di lingkungan pengembangan.',
+                        'body' => 'Foto tambak dan hasil panen dari company profile Terraqua 2026.',
                     ],
                 ],
             ],

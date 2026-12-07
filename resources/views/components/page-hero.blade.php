@@ -1,15 +1,12 @@
 @props(['title', 'intro' => null, 'eyebrow' => null, 'current' => null])
 
-<section class="relative overflow-hidden border-b border-line bg-surface-mist">
-    <div class="pattern-grid-dark absolute inset-0 opacity-60" aria-hidden="true"></div>
-    <div class="glow-teal absolute -right-24 -top-32 size-[26rem] rounded-full opacity-70" aria-hidden="true"></div>
-
-    <div class="container-page relative py-12 sm:py-16 lg:py-20">
+<section class="border-b border-line bg-surface-mist">
+    <div class="container-page py-12 sm:py-16 lg:py-20">
         @if ($current)
             <nav aria-label="Breadcrumb" class="hero-in mb-8">
-                <ol class="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-2 text-xs font-medium text-ink-muted shadow-sm backdrop-blur">
+                <ol class="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted">
                     <li><a href="{{ route('home') }}" class="transition-colors hover:text-brand-primary">Beranda</a></li>
-                    <li aria-hidden="true" class="text-line">/</li>
+                    <li aria-hidden="true">/</li>
                     <li><span class="text-brand-navy" aria-current="page">{{ $current }}</span></li>
                 </ol>
             </nav>

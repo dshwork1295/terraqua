@@ -29,7 +29,7 @@
                 </ol>
             </aside>
 
-            <article class="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-10">
+            <article class="rounded-lg border border-line bg-white p-6 shadow-card sm:p-10">
                 <p class="rounded-xl border border-focus/30 bg-focus/10 p-4 text-sm text-ink">
                     Draf — menunggu peninjauan hukum dan penetapan kebijakan retensi oleh perusahaan.
                 </p>

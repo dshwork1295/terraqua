@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\ContentStatus;
+use App\Models\GalleryItem;
 use App\Models\PageTranslation;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -87,8 +88,22 @@ class PublicSiteTest extends TestCase
 
     public function test_gallery_shows_an_empty_state_without_published_media(): void
     {
+        GalleryItem::query()->delete();
+
         $this->get('/gallery')
             ->assertOk()
             ->assertSee('Belum ada foto terbit');
+    }
+
+    public function test_gallery_displays_seeded_company_photos(): void
+    {
+        $this->get('/gallery')
+            ->assertOk()
+            ->assertSee('Denah blok tambak A–F di Membalong')
+            ->assertSee('data-lightbox', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('/storage/media/hero-tambak.jpg', false);
     }
 }

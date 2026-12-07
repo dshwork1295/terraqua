@@ -30,7 +30,7 @@
                 @endif
 
                 @if ($address)
-                    <div class="mt-8 rounded-2xl border border-line bg-surface-mist p-6">
+                    <div class="mt-8 rounded-lg border border-line bg-surface-mist p-6">
                         <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Alamat</p>
                         <p class="mt-2 text-sm leading-relaxed text-ink">{{ $address }}</p>
                     </div>
@@ -47,7 +47,7 @@
                 @endif
 
                 @if ($mapEmbedUrl)
-                    <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-surface-mist">
+                    <div class="mt-8 overflow-hidden rounded-lg border border-line bg-surface-mist">
                         <iframe
                             src="{{ $mapEmbedUrl }}"
                             title="Peta lokasi Terraqua"
@@ -64,17 +64,14 @@
                         </svg>
                     </a>
                 @else
-                    <div class="relative mt-8 overflow-hidden rounded-2xl border border-line bg-surface-mist p-8 text-center">
-                        <div class="pattern-grid-dark absolute inset-0 opacity-60" aria-hidden="true"></div>
-                        <div class="relative">
-                            <span class="mx-auto flex size-12 items-center justify-center rounded-full border border-line bg-white shadow-sm">
-                                <svg class="size-5 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" />
-                                    <circle cx="12" cy="10" r="2.5" />
-                                </svg>
-                            </span>
-                            <p class="mt-4 text-sm text-ink-muted">{{ $location['map_note'] ?? 'Koordinat dan tautan peta belum disahkan.' }}</p>
-                        </div>
+                    <div class="relative mt-8 rounded-lg border border-line bg-surface-mist p-8 text-center">
+                        <span class="mx-auto flex size-12 items-center justify-center rounded-full border border-line bg-white">
+                            <svg class="size-5 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" />
+                                <circle cx="12" cy="10" r="2.5" />
+                            </svg>
+                        </span>
+                        <p class="mt-4 text-sm text-ink-muted">{{ $location['map_note'] ?? 'Koordinat dan tautan peta belum disahkan.' }}</p>
                     </div>
                 @endif
             </div>
@@ -89,7 +86,7 @@
                 <ul class="mt-8 space-y-3">
                     @if ($email)
                         <li>
-                            <a href="mailto:{{ $email }}" class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-teal/30 hover:shadow-card">
+                            <a href="mailto:{{ $email }}" class="group flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-teal/30 hover:shadow-card">
                                 <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-teal/10 text-brand-teal">
                                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                         <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -108,7 +105,7 @@
                     @endif
                     @if ($phone)
                         <li>
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-teal/30 hover:shadow-card">
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" class="group flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-teal/30 hover:shadow-card">
                                 <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-primary/5 text-brand-primary">
                                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5C4 5.1 5.1 4 6.5 4h1.2c.6 0 1.1.4 1.3 1l.8 2.7c.1.5 0 1-.4 1.3l-1.1.9a12 12 0 005.8 5.8l.9-1.1c.3-.4.8-.5 1.3-.4l2.7.8c.6.2 1 .7 1 1.3v1.2c0 1.4-1.1 2.5-2.5 2.5A15.5 15.5 0 014 6.5z" />
@@ -126,7 +123,7 @@
                     @endif
                     @if ($whatsapp)
                         <li>
-                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $whatsapp) }}" class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-teal/30 hover:shadow-card" rel="noopener noreferrer" target="_blank">
+                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $whatsapp) }}" class="group flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-teal/30 hover:shadow-card" rel="noopener noreferrer" target="_blank">
                                 <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
                                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M12 21a9 9 0 10-7.8-4.5L3 21l4.5-1.2A9 9 0 0012 21z" />
@@ -145,9 +142,8 @@
                 </ul>
 
                 @if (! $email && ! $phone && ! $whatsapp)
-                    <div class="relative mt-8 overflow-hidden rounded-2xl border border-dashed border-line bg-surface-mist p-8">
-                        <div class="pattern-grid-dark absolute inset-0 opacity-60" aria-hidden="true"></div>
-                        <p class="relative text-sm leading-relaxed text-ink-muted">
+                    <div class="mt-8 rounded-lg border border-dashed border-line bg-surface-mist p-8">
+                        <p class="text-sm leading-relaxed text-ink-muted">
                             Kanal kontak resmi belum tersedia. Informasi akan diperbarui setelah dikonfirmasi perusahaan.
                         </p>
                     </div>
