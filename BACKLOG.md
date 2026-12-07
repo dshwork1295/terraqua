@@ -54,7 +54,7 @@ Jalankan fase lanjutan bila termasuk dalam penugasan. Untuk pengujian lokal, gun
 
 ## P3 · Studi fitur opsional
 
-- [ ] **T21 · Nilai kelayakan fitur yang dipilih.** Bergantung pada pilihan perusahaan, sumber data dan anggaran. Untuk penelusuran batch/QR, tur 360°, ketersediaan panen, atau pemantauan lingkungan baca-saja, identifikasi sumber, pemilik, frekuensi pembaruan, izin publikasi, perilaku saat data kedaluwarsa dan skenario uji. **Selesai jika** setiap opsi yang ditugaskan memiliki keputusan kelayakan, prasyarat yang belum terpenuhi, dan rancangan yang dapat diestimasi. Portal mitra berakun serta sistem manajemen tambak memerlukan proyek tersendiri. Rujukan ADV-01–06, UAT-16.
+- [x] **T21 · Nilai kelayakan fitur yang dipilih.** Bergantung pada pilihan perusahaan, sumber data dan anggaran. Untuk penelusuran batch/QR, tur 360°, ketersediaan panen, atau pemantauan lingkungan baca-saja, identifikasi sumber, pemilik, frekuensi pembaruan, izin publikasi, perilaku saat data kedaluwarsa dan skenario uji. **Selesai jika** setiap opsi yang ditugaskan memiliki keputusan kelayakan, prasyarat yang belum terpenuhi, dan rancangan yang dapat diestimasi. Portal mitra berakun serta sistem manajemen tambak memerlukan proyek tersendiri. Rujukan ADV-01–06, UAT-16.
 
 ## Serah terima antaragen
 

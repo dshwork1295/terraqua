@@ -138,6 +138,9 @@ resources/
 | T18 Pengaduan & tracking | Selesai — tiket/kode, SLA, tanggapan disetujui |
 | T19 Karier & rekrutmen | Selesai — lowongan, lamaran, CV privat, status |
 | T20 Analytics & verifikasi P2 | Selesai — dashboard agregat, audit, uji akses |
+| T21 Kajian P3 | Selesai — `docs/05-p3-assessment.md` (belum ada opsi dipilih) |
+
+T10 (produksi) dan verifikasi pemindai T16 menunggu akses hosting.
 
 ## Konten yang ditahan
 
