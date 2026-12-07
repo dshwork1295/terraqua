@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-primary: #173394;
+    --color-brand-navy: #101f48;
+    --color-brand-teal: #117c85;
+    --color-surface-mist: #f3f6fb;
+    --color-surface-white: #ffffff;
+    --color-ink: #0f172a;
+    --color-ink-muted: #475569;
+    --color-line: #e2e8f0;
+    --color-focus: #f59e0b;
+    --color-success: #15803d;
+    --color-danger: #b91c1c;
+
+    --container-content: 80rem;
+
+    --spacing-section: 5rem;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-surface-white font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display text-brand-navy;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-focus;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .skip-link {
+        @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-navy focus:px-4 focus:py-3 focus:text-white;
+    }
+
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost-light {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors;
+    }
+
+    .btn-primary {
+        @apply bg-brand-primary text-white hover:bg-brand-navy;
+    }
+
+    .btn-secondary {
+        @apply border border-brand-navy/20 bg-white text-brand-navy hover:border-brand-navy/40 hover:bg-surface-mist;
+    }
+
+    .btn-ghost-light {
+        @apply border border-white/40 text-white hover:bg-white/10;
+    }
+}
