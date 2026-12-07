@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['media_id', 'video_url', 'caption', 'caption_en', 'sort_order', 'status'])]
+#[Fillable(['album_id', 'media_id', 'video_url', 'caption', 'caption_en', 'sort_order', 'status'])]
 class GalleryItem extends Model
 {
     /** @use HasFactory<GalleryItemFactory> */
@@ -28,6 +28,14 @@ class GalleryItem extends Model
             'sort_order' => 'integer',
             'status' => ContentStatus::class,
         ];
+    }
+
+    /**
+     * @return BelongsTo<GalleryAlbum, $this>
+     */
+    public function album(): BelongsTo
+    {
+        return $this->belongsTo(GalleryAlbum::class, 'album_id');
     }
 
     /**

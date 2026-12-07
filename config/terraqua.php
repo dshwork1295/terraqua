@@ -17,4 +17,8 @@ return [
     ],
 
     'default_locale' => 'id',
+
+    'privacy_version' => 'v1',
+
+    'inquiry_email' => env('TERRAQUA_INQUIRY_EMAIL'),
 ];

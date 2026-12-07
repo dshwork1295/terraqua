@@ -176,6 +176,65 @@
         </section>
     @endif
 
+    @if ($products->isNotEmpty())
+        <section class="border-t border-line bg-surface-white">
+            <div class="container-page py-16 sm:py-20">
+                <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+                    <div class="max-w-2xl">
+                        <p class="eyebrow">{{ __('site.products') }}</p>
+                        <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ __('site.products') }}</h2>
+                        <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ __('site.products_intro') }}</p>
+                    </div>
+                    <a href="{{ route('products.index') }}" class="link-arrow">{{ __('site.products_all') }}</a>
+                </div>
+
+                <div class="mt-10 grid gap-5 md:grid-cols-3">
+                    @foreach ($products as $product)
+                        <a href="{{ route('products.show', ['product' => $product->translation?->slug]) }}" class="rounded border border-line bg-white p-6 transition-colors hover:border-brand-teal/40" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal">{{ $product->translation?->size_note ?: __('site.products') }}</p>
+                            <h3 class="mt-2 font-display text-lg font-semibold text-brand-navy">{{ $product->translation?->name }}</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ \Illuminate\Support\Str::limit($product->translation?->description, 120) }}</p>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($latestNews->isNotEmpty())
+        <section class="border-t border-line bg-surface-mist">
+            <div class="container-page py-16 sm:py-20">
+                <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+                    <div class="max-w-2xl">
+                        <p class="eyebrow">{{ __('site.news') }}</p>
+                        <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ __('site.news') }}</h2>
+                        <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ __('site.news_intro') }}</p>
+                    </div>
+                    <a href="{{ route('news.index') }}" class="link-arrow">{{ __('site.news_all') }}</a>
+                </div>
+
+                <div class="mt-10 grid gap-6 md:grid-cols-3">
+                    @foreach ($latestNews as $item)
+                        <article data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                            <a href="{{ route('news.show', ['article' => $item->slug]) }}" class="block overflow-hidden rounded">
+                                <x-media-image :media="$item->article?->cover" :alt="$item->title" class="aspect-[16/10] w-full object-cover" />
+                            </a>
+                            <div class="mt-3 flex items-center gap-3 text-xs text-ink-muted">
+                                @if ($item->article?->category)
+                                    <span class="font-semibold text-brand-teal">{{ $item->article->category->nameFor(app()->getLocale()) }}</span>
+                                @endif
+                                <time datetime="{{ $item->article?->published_at?->toAtomString() }}">{{ $item->article?->published_at?->translatedFormat('d M Y') }}</time>
+                            </div>
+                            <h3 class="mt-1 font-display text-lg font-semibold leading-snug text-brand-navy">
+                                <a href="{{ route('news.show', ['article' => $item->slug]) }}" class="transition-colors hover:text-brand-primary">{{ $item->title }}</a>
+                            </h3>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     @if (($galleryTeaser['visible'] ?? true) && $galleryItems->isNotEmpty())
         <section class="section">
             <div class="container-page">

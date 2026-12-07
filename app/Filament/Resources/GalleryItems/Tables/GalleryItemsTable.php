@@ -21,6 +21,11 @@ class GalleryItemsTable
                     ->label('Pratinjau')
                     ->disk('public')
                     ->height(48),
+                TextColumn::make('album.translations.title')
+                    ->label('Album')
+                    ->listWithLineBreaks()
+                    ->limitList(1)
+                    ->placeholder('—'),
                 TextColumn::make('caption')
                     ->label('Keterangan')
                     ->searchable()

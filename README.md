@@ -129,6 +129,9 @@ resources/
 | T09 Pratinjau, SEO, mutu teknis | Selesai — sitemap, robots, header keamanan, Lighthouse 100 |
 | T10 Konten final, UAT, deploy | Sebagian — UAT lokal lulus; deploy menunggu akses Hostinger |
 | T11 Konten ID/EN | Selesai — rute /id–/en, switcher, hreflang, sitemap |
+| T12 Produk, berita, album, tahapan | Selesai — katalog, berita + filter, album, farming steps |
+| T13 Inquiry/kemitraan | Selesai — form, referensi, idempotency, CMS Admin |
+| T14 Peta & verifikasi P1 | Selesai — peta + fallback, regresi ID/EN, alur produk→inquiry |
 
 ## Konten yang ditahan
 

@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PartnershipController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
@@ -20,6 +23,16 @@ Route::prefix('{locale}')
         Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
         Route::get('/contact', [PageController::class, 'contact'])->name('contact');
         Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
+
+        Route::get('/business/products', [ProductController::class, 'index'])->name('products.index');
+        Route::get('/business/products/{product}', [ProductController::class, 'show'])->name('products.show');
+
+        Route::get('/partnership', [PartnershipController::class, 'show'])->name('partnership');
+        Route::post('/partnership', [PartnershipController::class, 'store'])->middleware('throttle:10,1')->name('partnership.store');
+        Route::get('/partnership/received/{reference}', [PartnershipController::class, 'received'])->name('partnership.success');
+
+        Route::get('/media/news', [NewsController::class, 'index'])->name('news.index');
+        Route::get('/media/news/{article}', [NewsController::class, 'show'])->name('news.show');
     });
 
 Route::get('/preview/pages/{translation}', [PageController::class, 'preview'])

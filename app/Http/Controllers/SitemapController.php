@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\ContentStatus;
+use App\Models\NewsTranslation;
 use App\Models\PageTranslation;
+use App\Models\ProductTranslation;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
@@ -42,6 +44,30 @@ class SitemapController extends Controller
             $urls[] = [
                 'loc' => route('privacy', ['locale' => $locale]),
                 'lastmod' => now()->toAtomString(),
+            ];
+        }
+
+        $products = ProductTranslation::query()
+            ->published()
+            ->whereHas('product', fn ($query) => $query->where('status', ContentStatus::Published))
+            ->get();
+
+        foreach ($products as $product) {
+            $urls[] = [
+                'loc' => route('products.show', ['locale' => $product->locale, 'product' => $product->slug]),
+                'lastmod' => $product->updated_at?->toAtomString(),
+            ];
+        }
+
+        $articles = NewsTranslation::query()
+            ->published()
+            ->whereHas('article', fn ($query) => $query->published())
+            ->get();
+
+        foreach ($articles as $article) {
+            $urls[] = [
+                'loc' => route('news.show', ['locale' => $article->locale, 'article' => $article->slug]),
+                'lastmod' => $article->updated_at?->toAtomString(),
             ];
         }
 

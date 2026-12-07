@@ -56,6 +56,14 @@
                             referrerpolicy="no-referrer-when-downgrade"
                         ></iframe>
                     </div>
+                    @if ($mapUrl)
+                        <a href="{{ $mapUrl }}" class="link-arrow mt-4" rel="noopener noreferrer" target="_blank">
+                            {{ __('site.open_map') }}
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                            </svg>
+                        </a>
+                    @endif
                 @elseif ($mapUrl)
                     <a href="{{ $mapUrl }}" class="link-arrow mt-8" rel="noopener noreferrer" target="_blank">
                         {{ __('site.open_map') }}

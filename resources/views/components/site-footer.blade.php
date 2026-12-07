@@ -9,7 +9,10 @@
         ['route' => 'operations', 'label' => $isEnglish ? 'Operations' : 'Operasional'],
         ['route' => 'technology', 'label' => $isEnglish ? 'Technology & Quality' : 'Teknologi & Kualitas'],
         ['route' => 'sustainability', 'label' => $isEnglish ? 'Sustainability' : 'Keberlanjutan'],
+        ['route' => 'products.index', 'label' => $isEnglish ? 'Products' : 'Produk'],
+        ['route' => 'news.index', 'label' => $isEnglish ? 'News' : 'Berita'],
         ['route' => 'gallery', 'label' => $isEnglish ? 'Gallery' : 'Galeri'],
+        ['route' => 'partnership', 'label' => $isEnglish ? 'Partnership' : 'Kemitraan'],
         ['route' => 'contact', 'label' => $isEnglish ? 'Contact' : 'Kontak'],
     ];
     $address = $settings->contact('address');

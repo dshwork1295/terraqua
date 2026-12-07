@@ -1,9 +1,9 @@
-@props(['settings', 'translation' => null, 'title' => null, 'preview' => false, 'alternates' => []])
+@props(['settings', 'translation' => null, 'title' => null, 'preview' => false, 'alternates' => [], 'metaTitle' => null, 'metaDescription' => null])
 
 @php
-    $metaTitle = $title ?? $translation?->meta_title
+    $metaTitle = $metaTitle ?? $title ?? $translation?->meta_title
         ?? (isset($translation) ? $translation->title.' — '.$settings->site_name : $settings->site_name);
-    $metaDescription = $translation?->meta_description
+    $metaDescription = $metaDescription ?? $translation?->meta_description
         ?? $settings->seoDefault('meta_description')
         ?? 'PT Terraqua Alam Nusantara — budidaya udang di Membalong, Pulau Belitung.';
     $canonical = url()->current();

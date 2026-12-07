@@ -3,10 +3,19 @@
 namespace Database\Seeders;
 
 use App\ContentStatus;
+use App\Models\FarmingStep;
+use App\Models\GalleryAlbum;
+use App\Models\GalleryAlbumTranslation;
 use App\Models\GalleryItem;
 use App\Models\MediaAsset;
+use App\Models\NewsArticle;
+use App\Models\NewsCategory;
+use App\Models\NewsTag;
+use App\Models\NewsTranslation;
 use App\Models\Page;
 use App\Models\PageTranslation;
+use App\Models\Product;
+use App\Models\ProductTranslation;
 use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -95,6 +104,298 @@ class ContentSeeder extends Seeder
         $media = $this->seedMedia();
         $this->assignImages($media);
         $this->seedGallery($media);
+        $this->seedP1Content($media);
+    }
+
+    /**
+     * @param  array<string, string>  $media
+     */
+    private function seedP1Content(array $media): void
+    {
+        $categories = [
+            'company' => ['Perusahaan', 'Company'],
+            'operations' => ['Operasional', 'Operations'],
+            'environment' => ['Lingkungan', 'Environment'],
+        ];
+
+        foreach ($categories as $slug => [$nameId, $nameEn]) {
+            NewsCategory::updateOrCreate(['slug' => $slug], ['name_id' => $nameId, 'name_en' => $nameEn]);
+        }
+
+        $tags = [
+            'water' => ['Air', 'Water'],
+            'harvest' => ['Panen', 'Harvest'],
+        ];
+
+        foreach ($tags as $slug => [$nameId, $nameEn]) {
+            NewsTag::updateOrCreate(['slug' => $slug], ['name_id' => $nameId, 'name_en' => $nameEn]);
+        }
+
+        $this->seedProducts();
+        $this->seedNews($media);
+        $this->seedAlbums($media);
+        $this->seedFarmingSteps();
+    }
+
+    private function seedProducts(): void
+    {
+        $products = [
+            [
+                'sort' => 1,
+                'slug_id' => 'udang-size-50',
+                'slug_en' => 'shrimp-size-50',
+                'size' => 'Size 50',
+                'name_id' => 'Udang Budidaya — Size 50',
+                'name_en' => 'Farmed Shrimp — Size 50',
+                'description_id' => 'Udang budidaya dari tambak Membalong dengan ukuran panen 50. Spesifikasi dan ketersediaan menunggu konfirmasi tim operasional. [Contoh — menunggu persetujuan]',
+                'description_en' => 'Farmed shrimp from the Membalong ponds at harvest size 50. Specifications and availability await confirmation from the operations team. [Sample — pending approval]',
+                'specs' => [
+                    ['label' => 'Size', 'value' => '50'],
+                    ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
+                    ['label' => 'Pengemasan', 'value' => 'Menunggu konfirmasi'],
+                ],
+            ],
+            [
+                'sort' => 2,
+                'slug_id' => 'udang-size-30',
+                'slug_en' => 'shrimp-size-30',
+                'size' => 'Size 30',
+                'name_id' => 'Udang Budidaya — Size 30',
+                'name_en' => 'Farmed Shrimp — Size 30',
+                'description_id' => 'Hasil panen raya dengan ukuran 30. Volume dan jadwal pasokan menunggu konfirmasi. [Contoh — menunggu persetujuan]',
+                'description_en' => 'Main harvest at size 30. Volume and supply schedule await confirmation. [Sample — pending approval]',
+                'specs' => [
+                    ['label' => 'Size', 'value' => '30'],
+                    ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
+                ],
+            ],
+            [
+                'sort' => 3,
+                'slug_id' => 'udang-size-20',
+                'slug_en' => 'shrimp-size-20',
+                'size' => 'Size 20',
+                'name_id' => 'Udang Budidaya — Size 20',
+                'name_en' => 'Farmed Shrimp — Size 20',
+                'description_id' => 'Ukuran panen 20 untuk kebutuhan pengolahan. Ketersediaan mengikuti siklus budidaya. [Contoh — menunggu persetujuan]',
+                'description_en' => 'Harvest size 20 for processing requirements. Availability follows the farming cycle. [Sample — pending approval]',
+                'specs' => [
+                    ['label' => 'Size', 'value' => '20'],
+                    ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
+                ],
+            ],
+        ];
+
+        foreach ($products as $item) {
+            $existing = ProductTranslation::query()->where('locale', 'id')->where('slug', $item['slug_id'])->first();
+            $product = $existing?->product ?? Product::create([
+                'origin' => 'Membalong, Pulau Belitung',
+                'status' => ContentStatus::Published,
+                'sort_order' => $item['sort'],
+            ]);
+
+            $product->update([
+                'origin' => 'Membalong, Pulau Belitung',
+                'status' => ContentStatus::Published,
+                'sort_order' => $item['sort'],
+            ]);
+
+            $product->translations()->updateOrCreate(['locale' => 'id'], [
+                'name' => $item['name_id'],
+                'slug' => $item['slug_id'],
+                'description' => $item['description_id'],
+                'specifications' => $item['specs'],
+                'size_note' => $item['size'],
+                'status' => ContentStatus::Published,
+            ]);
+
+            $product->translations()->updateOrCreate(['locale' => 'en'], [
+                'name' => $item['name_en'],
+                'slug' => $item['slug_en'],
+                'description' => $item['description_en'],
+                'specifications' => $item['specs'],
+                'size_note' => $item['size'],
+                'status' => ContentStatus::Published,
+            ]);
+        }
+    }
+
+    /**
+     * @param  array<string, string>  $media
+     */
+    private function seedNews(array $media): void
+    {
+        $articles = [
+            [
+                'slug_id' => 'profil-perusahaan-2026',
+                'slug_en' => '2026-company-profile',
+                'title_id' => 'Profil perusahaan 2026 diterbitkan',
+                'title_en' => '2026 company profile published',
+                'excerpt_id' => 'Ringkasan fasilitas, siklus budidaya, dan rencana pengembangan Terraqua.',
+                'excerpt_en' => 'A summary of Terraqua facilities, farming cycle, and expansion plans.',
+                'content_id' => "Company profile 2026 mencatat 42 hektare lahan dan 65 kolam produksi yang beroperasi saat profil disusun, dengan target 100 kolam pada 2026.\n\nDokumen ini menjadi acuan konten situs. Angka yang belum disahkan tetap ditahan sampai ada pembaruan dari tim operasional.",
+                'content_en' => "The 2026 company profile records 42 hectares of land and 65 production ponds operating when the profile was compiled, with a target of 100 ponds in 2026.\n\nThis document is the reference for site content. Figures that are not yet approved remain withheld until the operations team provides an update.",
+                'category' => 'company',
+                'featured' => true,
+                'official' => true,
+                'days_ago' => 2,
+                'cover' => 'hero-tambak.jpg',
+                'tags' => [],
+            ],
+            [
+                'slug_id' => 'pengelolaan-air-tambak',
+                'slug_en' => 'pond-water-management',
+                'title_id' => 'Pengelolaan air di tambak Membalong',
+                'title_en' => 'Water management at the Membalong ponds',
+                'excerpt_id' => 'Reservoir terpusat menampung dan menyaring air laut sebelum dialirkan ke kolam.',
+                'excerpt_en' => 'A central reservoir stores and filters seawater before it flows into the ponds.',
+                'content_id' => "Air laut ditampung di reservoir terpusat, disaring, lalu dialirkan ke kolam sesuai kebutuhan operasional.\n\nPemantauan kualitas air dilakukan selama siklus budidaya untuk menjaga kondisi kolam.",
+                'content_en' => "Seawater is stored in a central reservoir, filtered, and then distributed to the ponds as operations require.\n\nWater quality is monitored throughout the farming cycle to keep pond conditions stable.",
+                'category' => 'operations',
+                'featured' => false,
+                'official' => false,
+                'days_ago' => 9,
+                'cover' => 'kolam-reservoir.jpg',
+                'tags' => ['water'],
+            ],
+            [
+                'slug_id' => 'jadwal-panen-parsial',
+                'slug_en' => 'partial-harvest-schedule',
+                'title_id' => 'Panen parsial dan jadwal siklus',
+                'title_en' => 'Partial harvests and the cycle schedule',
+                'excerpt_id' => 'Ringkasan panen pada minggu 14, 18, dan 22 mengikuti profil perusahaan.',
+                'excerpt_en' => 'A summary of harvests in weeks 14, 18, and 22 according to the company profile.',
+                'content_id' => "Profil perusahaan menyebut panen parsial dan panen raya pada minggu 14, 18, dan 22. Rincian minggu 4–10 serta satuan ukuran masih menunggu konfirmasi tim operasional.\n\nInformasi ini bukan janji ketersediaan stok.",
+                'content_en' => "The company profile mentions partial and main harvests in weeks 14, 18, and 22. Details for weeks 4–10 and size units await confirmation from the operations team.\n\nThis information is not a stock availability guarantee.",
+                'category' => 'operations',
+                'featured' => false,
+                'official' => false,
+                'days_ago' => 18,
+                'cover' => 'udang-closeup.jpg',
+                'tags' => ['harvest'],
+            ],
+        ];
+
+        foreach ($articles as $item) {
+            $existing = NewsTranslation::query()->where('locale', 'id')->where('slug', $item['slug_id'])->first();
+            $article = $existing?->article ?? NewsArticle::create(['status' => ContentStatus::Published]);
+
+            $article->update([
+                'category_id' => NewsCategory::where('slug', $item['category'])->value('id'),
+                'cover_id' => $media[$item['cover']] ?? null,
+                'featured' => $item['featured'],
+                'is_official' => $item['official'],
+                'published_at' => now()->subDays($item['days_ago']),
+                'status' => ContentStatus::Published,
+            ]);
+
+            $tagIds = NewsTag::query()->whereIn('slug', $item['tags'])->pluck('id');
+            $article->tags()->sync($tagIds);
+
+            $article->translations()->updateOrCreate(['locale' => 'id'], [
+                'slug' => $item['slug_id'],
+                'title' => $item['title_id'],
+                'excerpt' => $item['excerpt_id'],
+                'content' => $item['content_id'],
+                'status' => ContentStatus::Published,
+            ]);
+
+            $article->translations()->updateOrCreate(['locale' => 'en'], [
+                'slug' => $item['slug_en'],
+                'title' => $item['title_en'],
+                'excerpt' => $item['excerpt_en'],
+                'content' => $item['content_en'],
+                'status' => ContentStatus::Published,
+            ]);
+        }
+    }
+
+    /**
+     * @param  array<string, string>  $media
+     */
+    private function seedAlbums(array $media): void
+    {
+        $albums = [
+            [
+                'slug_id' => 'tambak',
+                'slug_en' => 'ponds',
+                'title_id' => 'Tambak',
+                'title_en' => 'Ponds',
+                'description_id' => 'Kolam, blok, dan fasilitas tambak di Membalong.',
+                'description_en' => 'Ponds, blocks, and facilities in Membalong.',
+                'cover' => 'hero-tambak.jpg',
+                'sort' => 1,
+                'files' => ['hero-tambak.jpg', 'denah-tambak.jpg', 'kolam-aerator.jpg', 'kolam-reservoir.jpg', 'kolam-tandon.jpg', 'kolam-hijau.jpg'],
+            ],
+            [
+                'slug_id' => 'panen',
+                'slug_en' => 'harvest',
+                'title_id' => 'Panen',
+                'title_en' => 'Harvest',
+                'description_id' => 'Dokumentasi udang dan hasil panen.',
+                'description_en' => 'Shrimp and harvest documentation.',
+                'cover' => 'udang-closeup.jpg',
+                'sort' => 2,
+                'files' => ['udang-closeup.jpg'],
+            ],
+        ];
+
+        foreach ($albums as $item) {
+            $existing = GalleryAlbumTranslation::query()->where('locale', 'id')->where('slug', $item['slug_id'])->first();
+            $album = $existing?->album ?? GalleryAlbum::create(['status' => ContentStatus::Published]);
+
+            $album->update([
+                'cover_id' => $media[$item['cover']] ?? null,
+                'sort_order' => $item['sort'],
+                'status' => ContentStatus::Published,
+            ]);
+
+            $album->translations()->updateOrCreate(['locale' => 'id'], [
+                'title' => $item['title_id'],
+                'slug' => $item['slug_id'],
+                'description' => $item['description_id'],
+                'status' => ContentStatus::Published,
+            ]);
+
+            $album->translations()->updateOrCreate(['locale' => 'en'], [
+                'title' => $item['title_en'],
+                'slug' => $item['slug_en'],
+                'description' => $item['description_en'],
+                'status' => ContentStatus::Published,
+            ]);
+
+            GalleryItem::query()
+                ->whereIn('media_id', array_values(array_intersect_key($media, array_flip($item['files']))))
+                ->update(['album_id' => $album->id]);
+        }
+    }
+
+    private function seedFarmingSteps(): void
+    {
+        $steps = [
+            ['title_id' => 'Persiapan kolam', 'title_en' => 'Pond preparation', 'description_id' => 'Persiapan kolam pada minggu 1–2 sebelum penebaran benur.', 'description_en' => 'Pond preparation in weeks 1–2 before stocking post-larvae.'],
+            ['title_id' => 'Penebaran benur', 'title_en' => 'Post-larva stocking', 'description_id' => 'Benur ditebar pada minggu 3 sesuai prosedur operasional.', 'description_en' => 'Post-larvae are stocked in week 3 according to operational procedures.'],
+            ['title_id' => 'Pemeliharaan', 'title_en' => 'Grow-out', 'description_id' => 'Pemeliharaan pada minggu 11–22 dengan pemantauan kualitas air.', 'description_en' => 'Grow-out in weeks 11–22 with water-quality monitoring.'],
+            ['title_id' => 'Panen', 'title_en' => 'Harvest', 'description_id' => 'Panen parsial dan panen raya pada minggu 14, 18, dan 22.', 'description_en' => 'Partial and main harvests in weeks 14, 18, and 22.'],
+        ];
+
+        foreach ($steps as $index => $step) {
+            $record = FarmingStep::updateOrCreate(
+                ['sort_order' => $index + 1],
+                ['status' => ContentStatus::Published],
+            );
+
+            $record->translations()->updateOrCreate(['locale' => 'id'], [
+                'title' => $step['title_id'],
+                'description' => $step['description_id'],
+                'status' => ContentStatus::Published,
+            ]);
+
+            $record->translations()->updateOrCreate(['locale' => 'en'], [
+                'title' => $step['title_en'],
+                'description' => $step['description_en'],
+                'status' => ContentStatus::Published,
+            ]);
+        }
     }
 
     /**
@@ -216,7 +517,6 @@ class ContentSeeder extends Seeder
             'kolam-reservoir.jpg' => 'Reservoir for seawater filtration',
             'kolam-tandon.jpg' => 'Holding pond with the sea in the background',
             'udang-closeup.jpg' => 'Shrimp underwater',
-            'udang-panen.jpg' => 'Harvested shrimp',
             'kolam-hijau.jpg' => 'Ponds from above',
         ];
     }
@@ -293,7 +593,7 @@ class ContentSeeder extends Seeder
                         'heading' => "Let's grow together",
                         'body' => 'Reach us through our official channels.',
                         'button_label' => 'Contact Us',
-                        'button_url' => '/contact',
+                        'button_url' => '/partnership',
                     ],
                 ],
             ],
@@ -530,7 +830,6 @@ class ContentSeeder extends Seeder
             'kolam-reservoir.jpg' => ['Reservoir dan aerator tambak', 'Reservoir penyaringan air laut'],
             'kolam-tandon.jpg' => ['Kolam tandon dengan latar laut', 'Kolam tandon dengan latar laut'],
             'udang-closeup.jpg' => ['Udang di dalam air', 'Udang hasil budidaya Terraqua'],
-            'udang-panen.jpg' => ['Udang hasil panen di tangan', 'Hasil panen udang'],
             'kolam-hijau.jpg' => ['Kolam budidaya dari udara', 'Kolam budidaya dari udara'],
         ];
     }
@@ -604,7 +903,7 @@ class ContentSeeder extends Seeder
                         'heading' => 'Mari tumbuh bersama',
                         'body' => 'Sampaikan kebutuhan Anda melalui kanal resmi yang tersedia.',
                         'button_label' => 'Hubungi Kami',
-                        'button_url' => '/contact',
+                        'button_url' => '/partnership',
                     ],
                 ],
             ],

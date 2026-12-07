@@ -17,12 +17,12 @@
 
 <header class="sticky top-0 z-40 border-b border-line bg-white">
     <div class="container-page flex h-[4.5rem] items-center justify-between gap-6">
-        <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="{{ $settings->site_name }} — {{ $isEnglish ? 'home' : 'beranda' }}">
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3" aria-label="{{ $settings->site_name }} — {{ $isEnglish ? 'home' : 'beranda' }}">
             @if ($logo?->url())
                 <img src="{{ $logo->url() }}" alt="{{ $logo->alt ?: $settings->site_name }}" class="h-8 w-auto" width="{{ $logo->width ?? 160 }}" height="{{ $logo->height ?? 32 }}">
             @else
                 <span class="font-display text-lg font-extrabold tracking-[0.22em] text-brand-navy">TERRAQUA</span>
-                <span class="hidden text-[10px] font-semibold uppercase tracking-[0.28em] text-ink-muted xl:block">Alam Nusantara</span>
+                <span class="hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.28em] text-ink-muted 2xl:block">Alam Nusantara</span>
             @endif
         </a>
 

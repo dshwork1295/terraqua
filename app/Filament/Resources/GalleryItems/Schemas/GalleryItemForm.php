@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\GalleryItems\Schemas;
 
 use App\Filament\Support\MediaOptions;
+use App\Models\GalleryAlbum;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -16,6 +17,16 @@ class GalleryItemForm
             ->components([
                 Section::make('Item galeri')
                     ->schema([
+                        Select::make('album_id')
+                            ->label('Album')
+                            ->options(fn (): array => GalleryAlbum::query()
+                                ->with('translations')
+                                ->get()
+                                ->mapWithKeys(fn (GalleryAlbum $album): array => [
+                                    $album->id => $album->translations->firstWhere('locale', 'id')?->title ?? 'Album',
+                                ])
+                                ->all())
+                            ->searchable(),
                         Select::make('media_id')
                             ->label('Media')
                             ->options(fn (): array => MediaOptions::public())

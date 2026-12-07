@@ -4,9 +4,13 @@ namespace App\Http\Controllers;
 
 use App\ContentStatus;
 use App\MediaVisibility;
+use App\Models\FarmingStep;
+use App\Models\GalleryAlbum;
 use App\Models\GalleryItem;
 use App\Models\MediaAsset;
+use App\Models\NewsTranslation;
 use App\Models\PageTranslation;
+use App\Models\Product;
 use App\Models\SiteSetting;
 use App\ScanStatus;
 use Illuminate\Contracts\View\View;
@@ -101,6 +105,7 @@ class PageController extends Controller
     {
         $blocks = $translation->blocks ?? [];
         $key = $translation->page->page_key;
+        $selectedAlbum = $key === 'gallery' ? $this->selectedAlbum() : null;
 
         return [
             'settings' => SiteSetting::current(),
@@ -108,12 +113,97 @@ class PageController extends Controller
             'page' => $translation->page,
             'blocks' => $blocks,
             'media' => $this->mediaIn($blocks),
-            'galleryItems' => in_array($key, ['home', 'gallery'], true)
-                ? $this->galleryItems($galleryLimit)
-                : collect(),
+            'galleryItems' => match ($key) {
+                'home' => $this->galleryItems($galleryLimit),
+                'gallery' => $this->galleryItems(albumId: $selectedAlbum?->id),
+                default => collect(),
+            },
+            'albums' => $key === 'gallery' ? $this->albums() : collect(),
+            'selectedAlbum' => $selectedAlbum,
+            'farmingSteps' => $key === 'operations' ? $this->farmingSteps() : collect(),
+            'products' => $key === 'home' ? $this->featuredProducts() : collect(),
+            'latestNews' => $key === 'home' ? $this->latestNews() : collect(),
             'alternates' => $this->alternates($translation, $key),
             'preview' => $preview,
         ];
+    }
+
+    /**
+     * @return Collection<int, FarmingStep>
+     */
+    private function farmingSteps(): Collection
+    {
+        return FarmingStep::query()
+            ->published()
+            ->whereHas('translations', fn (Builder $query) => $query
+                ->where('locale', app()->getLocale())
+                ->where('status', ContentStatus::Published))
+            ->with(['translation', 'media'])
+            ->get();
+    }
+
+    /**
+     * @return Collection<int, Product>
+     */
+    private function featuredProducts(): Collection
+    {
+        return Product::query()
+            ->published()
+            ->whereHas('translations', fn (Builder $query) => $query
+                ->where('locale', app()->getLocale())
+                ->where('status', ContentStatus::Published))
+            ->with('translation')
+            ->orderBy('sort_order')
+            ->limit(3)
+            ->get();
+    }
+
+    /**
+     * @return Collection<int, NewsTranslation>
+     */
+    private function latestNews(): Collection
+    {
+        return NewsTranslation::query()
+            ->published()
+            ->where('locale', app()->getLocale())
+            ->whereHas('article', fn (Builder $query) => $query->published())
+            ->with(['article.category', 'article.cover'])
+            ->get()
+            ->sortByDesc(fn (NewsTranslation $translation) => $translation->article?->published_at)
+            ->take(3)
+            ->values();
+    }
+
+    /**
+     * @return Collection<int, GalleryAlbum>
+     */
+    private function albums(): Collection
+    {
+        return GalleryAlbum::query()
+            ->published()
+            ->whereHas('translations', fn (Builder $query) => $query
+                ->where('locale', app()->getLocale())
+                ->where('status', ContentStatus::Published))
+            ->with(['translation', 'cover'])
+            ->withCount('items')
+            ->orderBy('sort_order')
+            ->get();
+    }
+
+    private function selectedAlbum(): ?GalleryAlbum
+    {
+        $slug = (string) request()->query('album');
+
+        if ($slug === '') {
+            return null;
+        }
+
+        return GalleryAlbum::query()
+            ->published()
+            ->whereHas('translations', fn (Builder $query) => $query
+                ->where('locale', app()->getLocale())
+                ->where('slug', $slug))
+            ->first();
     }
 
     /**
@@ -134,7 +224,7 @@ class PageController extends Controller
     /**
      * @return Collection<int, GalleryItem>
      */
-    private function galleryItems(?int $limit = null): Collection
+    private function galleryItems(?int $limit = null, ?string $albumId = null): Collection
     {
         return GalleryItem::query()
             ->published()
@@ -142,6 +232,7 @@ class PageController extends Controller
                 $query->where('visibility', MediaVisibility::Public)
                     ->where('scan_status', '!=', ScanStatus::Quarantined);
             })
+            ->when($albumId, fn (Builder $query) => $query->where('album_id', $albumId))
             ->with('media')
             ->when($limit, fn (Builder $query) => $query->limit($limit))
             ->get();

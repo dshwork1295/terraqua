@@ -97,7 +97,7 @@
         </section>
     @endif
 
-    @if (($cycle['visible'] ?? true) && ! empty($cycle['items']))
+    @if (($cycle['visible'] ?? true) && ($farmingSteps->isNotEmpty() || ! empty($cycle['items'])))
         <section class="border-y border-line bg-surface-mist">
             <div class="container-page py-16 sm:py-20 lg:py-24">
                 <div class="max-w-2xl">
@@ -109,14 +109,24 @@
                 </div>
 
                 <ol class="relative mt-12 space-y-4 border-l border-brand-teal/30 pl-6">
-                    @foreach ($cycle['items'] as $item)
-                        <li class="relative rounded border border-line bg-white p-6" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
-                            <span class="absolute -left-[1.85rem] top-7 block size-2.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
-                            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-teal">{{ $item['week'] ?? '' }}</p>
-                            <h3 class="mt-2 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
-                        </li>
-                    @endforeach
+                    @if ($farmingSteps->isNotEmpty())
+                        @foreach ($farmingSteps as $step)
+                            <li class="relative rounded border border-line bg-white p-6" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                                <span class="absolute -left-[1.85rem] top-7 block size-2.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
+                                <h3 class="font-display text-lg font-semibold text-brand-navy">{{ $step->translation?->title }}</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $step->translation?->description }}</p>
+                            </li>
+                        @endforeach
+                    @else
+                        @foreach ($cycle['items'] as $item)
+                            <li class="relative rounded border border-line bg-white p-6" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                                <span class="absolute -left-[1.85rem] top-7 block size-2.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-teal">{{ $item['week'] ?? '' }}</p>
+                                <h3 class="mt-2 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
+                            </li>
+                        @endforeach
+                    @endif
                 </ol>
             </div>
         </section>

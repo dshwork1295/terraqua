@@ -13,6 +13,23 @@
 
     <section class="section">
         <div class="container-page">
+            @if ($albums->isNotEmpty())
+                <div class="mb-8 flex flex-wrap gap-2">
+                    <a href="{{ route('gallery') }}" @class(['rounded border px-4 py-2 text-sm font-medium transition-colors', 'border-brand-navy bg-brand-navy text-white' => ! $selectedAlbum, 'border-line text-ink-muted hover:border-brand-teal/40 hover:text-brand-navy' => (bool) $selectedAlbum])>
+                        {{ __('site.all') }}
+                    </a>
+                    @foreach ($albums as $album)
+                        <a href="{{ route('gallery', ['album' => $album->translation?->slug]) }}" @class(['rounded border px-4 py-2 text-sm font-medium transition-colors', 'border-brand-navy bg-brand-navy text-white' => $selectedAlbum?->id === $album->id, 'border-line text-ink-muted hover:border-brand-teal/40 hover:text-brand-navy' => $selectedAlbum?->id !== $album->id])>
+                            {{ $album->translation?->title }} ({{ $album->items_count }})
+                        </a>
+                    @endforeach
+                </div>
+
+                @if ($selectedAlbum?->translation?->description)
+                    <p class="mb-8 max-w-2xl text-sm leading-relaxed text-ink-muted">{{ $selectedAlbum->translation->description }}</p>
+                @endif
+            @endif
+
             @if ($galleryItems->isNotEmpty())
                 <ul class="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($galleryItems as $item)
