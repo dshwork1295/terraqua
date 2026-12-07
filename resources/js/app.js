@@ -11,7 +11,10 @@ if (menu && menuToggle && menuClose) {
         );
 
     const openMenu = () => {
-        lastFocusedElement = document.activeElement;
+        lastFocusedElement =
+            document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+                ? document.activeElement
+                : menuToggle;
         menu.hidden = false;
         menuToggle.setAttribute('aria-expanded', 'true');
         document.documentElement.classList.add('overflow-hidden');

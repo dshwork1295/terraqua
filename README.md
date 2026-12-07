@@ -121,7 +121,13 @@ resources/
 | T01 Lingkup & inventaris konten | Selesai — `docs/01-scope-inventaris.md` |
 | T02 Desain desktop/seluler | Selesai — `docs/02-desain.md` |
 | T03 Aplikasi, basis data, login CMS | Selesai — scaffold, MySQL, Filament, MFA, CI |
-| T04–T10 | Terbuka |
+| T04 Model konten, media, hak akses | Selesai — resource, policy, dashboard |
+| T05 Kerangka situs | Selesai — layout, header/footer, menu seluler |
+| T06 Beranda | Selesai |
+| T07 Empat halaman profil dan tambak | Selesai |
+| T08 Galeri, kontak, utilitas | Selesai |
+| T09 Pratinjau, SEO, mutu teknis | Selesai — sitemap, robots, header keamanan, Lighthouse 100 |
+| T10 Konten final, UAT, deploy | Sebagian — UAT lokal lulus; deploy menunggu akses Hostinger |
 
 ## Konten yang ditahan
 

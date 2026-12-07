@@ -23,7 +23,7 @@
         <div class="mx-auto grid max-w-[80rem] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-24">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">PT Terraqua Alam Nusantara</p>
-                <h1 class="mt-4 font-display text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
+                <h1 class="mt-4 font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
                     {{ $hero['title'] ?? 'Budidaya udang di Membalong, Belitung' }}
                 </h1>
                 @if (filled($hero['summary'] ?? null))

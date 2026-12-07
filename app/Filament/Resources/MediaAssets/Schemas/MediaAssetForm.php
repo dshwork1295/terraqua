@@ -42,13 +42,11 @@ class MediaAssetForm
                     ->schema([
                         Select::make('visibility')
                             ->label('Visibilitas')
-                            ->options(fn (): array => auth()->user()?->isAdmin()
-                                ? collect(MediaVisibility::cases())
-                                    ->mapWithKeys(fn (MediaVisibility $case): array => [$case->value => $case->label()])
-                                    ->all()
-                                : [MediaVisibility::Public->value => MediaVisibility::Public->label()])
+                            ->options([MediaVisibility::Public->value => MediaVisibility::Public->label()])
                             ->default(MediaVisibility::Public->value)
-                            ->required(),
+                            ->disabled()
+                            ->dehydrated()
+                            ->helperText('Paket L hanya menyimpan media editorial publik.'),
                         Select::make('scan_status')
                             ->label('Pemeriksaan berkas')
                             ->options(collect(ScanStatus::cases())

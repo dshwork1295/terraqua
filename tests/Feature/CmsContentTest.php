@@ -3,15 +3,21 @@
 namespace Tests\Feature;
 
 use App\ContentStatus;
+use App\Filament\Pages\ManageSiteSettings;
+use App\Filament\Resources\PageTranslations\Pages\EditPageTranslation;
 use App\Filament\Resources\PageTranslations\Pages\ListPageTranslations;
+use App\MediaVisibility;
 use App\Models\GalleryItem;
 use App\Models\MediaAsset;
 use App\Models\Page;
 use App\Models\PageTranslation;
 use App\Models\SiteSetting;
 use App\Models\User;
+use App\ScanStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -61,6 +67,55 @@ class CmsContentTest extends TestCase
 
         $this->actingAs($user)->get('/admin/users')->assertOk();
         $this->actingAs($user)->get('/admin/manage-site-settings')->assertOk();
+    }
+
+    public function test_admin_can_save_site_settings(): void
+    {
+        $user = $this->mfaUser(admin: true);
+
+        Livewire::actingAs($user)
+            ->test(ManageSiteSettings::class)
+            ->fillForm([
+                'site_name' => 'Terraqua',
+                'default_locale' => 'id',
+                'contacts' => [
+                    'email' => 'halo@terraqua.test',
+                    'phone' => '+62 812 0000 0000',
+                ],
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('halo@terraqua.test', SiteSetting::current()->contact('email'));
+        $this->assertSame('+62 812 0000 0000', SiteSetting::current()->contact('phone'));
+    }
+
+    public function test_publikasi_can_save_page_blocks(): void
+    {
+        $this->seed();
+
+        $user = $this->mfaUser();
+        $translation = PageTranslation::query()
+            ->whereHas('page', fn ($query) => $query->where('page_key', 'about'))
+            ->firstOrFail();
+
+        Livewire::actingAs($user)
+            ->test(EditPageTranslation::class, ['record' => $translation->getRouteKey()])
+            ->fillForm([
+                'title' => 'Tentang Kami',
+                'slug' => 'about',
+                'blocks' => [
+                    'hero' => [
+                        'visible' => true,
+                        'title' => 'Tentang Kami',
+                        'intro' => 'Pengantar baru dari Publikasi.',
+                    ],
+                ],
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('Pengantar baru dari Publikasi.', $translation->fresh()->block('hero', 'intro'));
     }
 
     public function test_publikasi_only_lists_public_media(): void
@@ -119,5 +174,51 @@ class CmsContentTest extends TestCase
 
         $this->assertInstanceOf(MediaAsset::class, $item->media);
         $this->assertSame(ContentStatus::Published, $item->status);
+    }
+
+    public function test_media_metadata_is_recorded_when_a_file_is_uploaded(): void
+    {
+        Storage::fake('public');
+
+        $path = UploadedFile::fake()->image('tambak.jpg', 800, 600)->store('media', 'public');
+
+        $asset = MediaAsset::create([
+            'disk' => 'public',
+            'storage_key' => $path,
+            'alt' => 'Tambak udang',
+            'visibility' => MediaVisibility::Public,
+            'scan_status' => ScanStatus::Clean,
+        ]);
+
+        $this->assertSame(800, $asset->width);
+        $this->assertSame(600, $asset->height);
+        $this->assertSame('image/jpeg', $asset->mime);
+        $this->assertGreaterThan(0, $asset->size_bytes);
+        $this->assertNotNull($asset->checksum);
+    }
+
+    public function test_private_media_has_no_public_url(): void
+    {
+        $asset = MediaAsset::factory()->private()->create();
+
+        $this->assertNull($asset->url());
+    }
+
+    public function test_block_content_is_escaped_on_public_pages(): void
+    {
+        $this->seed();
+
+        $translation = PageTranslation::query()
+            ->whereHas('page', fn ($query) => $query->where('page_key', 'about'))
+            ->firstOrFail();
+
+        $blocks = $translation->blocks;
+        $blocks['story']['body'] = '<script>alert(1)</script>';
+        $translation->update(['blocks' => $blocks]);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
     }
 }
