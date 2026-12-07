@@ -132,6 +132,12 @@ resources/
 | T12 Produk, berita, album, tahapan | Selesai — katalog, berita + filter, album, farming steps |
 | T13 Inquiry/kemitraan | Selesai — form, referensi, idempotency, CMS Admin |
 | T14 Peta & verifikasi P1 | Selesai — peta + fallback, regresi ID/EN, alur produk→inquiry |
+| T15 Revisi, persetujuan, audit | Selesai — revisi versi live, approval Admin, audit log |
+| T16 Private storage & retensi | Selesai — disk privat, unduhan ber-policy, prune terjadwal |
+| T17 Kemitraan lanjutan & unduhan | Selesai — event, ekspor, proposal privat, pusat dokumen |
+| T18 Pengaduan & tracking | Selesai — tiket/kode, SLA, tanggapan disetujui |
+| T19 Karier & rekrutmen | Selesai — lowongan, lamaran, CV privat, status |
+| T20 Analytics & verifikasi P2 | Selesai — dashboard agregat, audit, uji akses |
 
 ## Konten yang ditahan
 

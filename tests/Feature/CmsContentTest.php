@@ -7,12 +7,14 @@ use App\Filament\Pages\ManageSiteSettings;
 use App\Filament\Resources\PageTranslations\Pages\EditPageTranslation;
 use App\Filament\Resources\PageTranslations\Pages\ListPageTranslations;
 use App\MediaVisibility;
+use App\Models\ContentRevision;
 use App\Models\GalleryItem;
 use App\Models\MediaAsset;
 use App\Models\Page;
 use App\Models\PageTranslation;
 use App\Models\SiteSetting;
 use App\Models\User;
+use App\RevisionStatus;
 use App\ScanStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -116,7 +118,15 @@ class CmsContentTest extends TestCase
             ->call('save')
             ->assertHasNoFormErrors();
 
-        $this->assertSame('Pengantar baru dari Publikasi.', $translation->fresh()->block('hero', 'intro'));
+        $this->assertSame(
+            'PT Terraqua Alam Nusantara berdiri pada 2022 dan menjalankan budidaya udang di Membalong, Pulau Belitung.',
+            $translation->fresh()->block('hero', 'intro'),
+        );
+
+        $revision = ContentRevision::query()->firstOrFail();
+
+        $this->assertSame(RevisionStatus::Review, $revision->status);
+        $this->assertSame('Pengantar baru dari Publikasi.', $revision->content_snapshot['blocks']['hero']['intro']);
     }
 
     public function test_publikasi_only_lists_public_media(): void

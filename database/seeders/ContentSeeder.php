@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\ContentStatus;
+use App\DocumentStatus;
+use App\Models\Document;
 use App\Models\FarmingStep;
 use App\Models\GalleryAlbum;
 use App\Models\GalleryAlbumTranslation;
@@ -17,6 +19,8 @@ use App\Models\PageTranslation;
 use App\Models\Product;
 use App\Models\ProductTranslation;
 use App\Models\SiteSetting;
+use App\Models\SlaPolicy;
+use App\Models\Vacancy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -105,6 +109,8 @@ class ContentSeeder extends Seeder
         $this->assignImages($media);
         $this->seedGallery($media);
         $this->seedP1Content($media);
+        $this->seedDocuments();
+        $this->seedP2Content();
     }
 
     /**
@@ -503,6 +509,83 @@ class ContentSeeder extends Seeder
                 ],
             );
         }
+    }
+
+    private function seedP2Content(): void
+    {
+        foreach (['lingkungan', 'operasional', 'sosial', 'lainnya'] as $category) {
+            SlaPolicy::updateOrCreate(
+                ['category' => $category, 'version' => 1],
+                [
+                    'response_hours' => 24,
+                    'resolution_hours' => 168,
+                    'calendar' => 'service',
+                    'active' => true,
+                ],
+            );
+        }
+
+        $vacancy = Vacancy::updateOrCreate(
+            ['department' => 'Operasional', 'location' => 'Membalong, Pulau Belitung'],
+            [
+                'employment_type' => 'Full-time',
+                'open_at' => now()->subDays(3)->toDateString(),
+                'close_at' => now()->addDays(27)->toDateString(),
+                'status' => 'published',
+            ],
+        );
+
+        $vacancy->translations()->updateOrCreate(['locale' => 'id'], [
+            'slug' => 'staff-operasional-tambak',
+            'title' => 'Staff Operasional Tambak',
+            'summary' => 'Mendukung operasional harian tambak di Membalong. [Contoh — menunggu persetujuan HRD]',
+            'responsibilities' => 'Memantau kondisi kolam dan fasilitas.
+Membantu pencatatan operasional harian.
+Menjalankan prosedur biosekuriti.',
+            'qualifications' => 'Pengalaman di budidaya udang menjadi nilai tambah.
+Bersedia ditempatkan di Membalong.
+Teliti dan mampu bekerja dalam tim.',
+            'instructions' => 'Kirim CV melalui formulir lamaran di halaman ini.',
+            'meta_title' => 'Staff Operasional Tambak — Terraqua',
+            'status' => 'published',
+        ]);
+
+        $vacancy->translations()->updateOrCreate(['locale' => 'en'], [
+            'slug' => 'pond-operations-staff',
+            'title' => 'Pond Operations Staff',
+            'summary' => 'Support daily pond operations in Membalong. [Sample — pending HR approval]',
+            'responsibilities' => 'Monitor pond and facility conditions.
+Support daily operations records.
+Follow biosecurity procedures.',
+            'qualifications' => 'Shrimp-farming experience is an advantage.
+Willing to be based in Membalong.
+Detail-oriented and a team player.',
+            'instructions' => 'Submit your CV through the application form on this page.',
+            'meta_title' => 'Pond Operations Staff — Terraqua',
+            'status' => 'published',
+        ]);
+    }
+
+    private function seedDocuments(): void
+    {
+        if (! Storage::disk('local')->exists('documents/profil-ringkas.pdf')) {
+            return;
+        }
+
+        Document::updateOrCreate(
+            ['title' => 'Ringkasan profil perusahaan 2026'],
+            [
+                'category' => 'Profil perusahaan',
+                'file_path' => 'documents/profil-ringkas.pdf',
+                'original_name' => 'profil-ringkas.pdf',
+                'version' => '1.0',
+                'effective_date' => now()->toDateString(),
+                'status' => DocumentStatus::Published,
+                'approved_by' => null,
+                'approved_at' => now(),
+                'published_at' => now(),
+            ],
+        );
     }
 
     /**

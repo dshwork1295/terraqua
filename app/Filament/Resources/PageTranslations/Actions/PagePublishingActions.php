@@ -4,6 +4,7 @@ namespace App\Filament\Resources\PageTranslations\Actions;
 
 use App\ContentStatus;
 use App\Models\PageTranslation;
+use App\Support\Audit;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
@@ -43,6 +44,8 @@ final class PagePublishingActions
                 ]);
                 $record->page()->increment('version');
 
+                Audit::log('page.published', $record, 'Halaman diterbitkan');
+
                 Notification::make()
                     ->success()
                     ->title('Halaman diterbitkan')
@@ -67,6 +70,8 @@ final class PagePublishingActions
                     'published_at' => null,
                 ]);
                 $record->page()->increment('version');
+
+                Audit::log('page.unpublished', $record, 'Halaman ditarik dari publik');
 
                 Notification::make()
                     ->warning()

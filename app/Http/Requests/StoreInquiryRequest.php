@@ -39,6 +39,7 @@ class StoreInquiryRequest extends FormRequest
             'requirements' => ['nullable', 'string', 'max:300'],
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'privacy' => ['accepted'],
+            'proposal' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
             'idempotency_key' => ['nullable', 'uuid'],
         ];
     }

@@ -8,7 +8,7 @@ Hostinger belum tersedia.
 
 | Perintah | Hasil |
 |---|---|
-| `php artisan test --compact` | **45 tes lulus, 153 assertion** |
+| `php artisan test --compact` | **80 tes lulus, 324 assertion** |
 | `vendor/bin/pint --test` | Lulus |
 | `npm ci && npm run build` | Lulus |
 | `php artisan migrate:fresh --seed` | 7 halaman + 2 akun seed |
@@ -61,3 +61,19 @@ ada; placeholder berlabel hanya muncul saat `APP_ENV` bukan `production`.
 | Pemindaian file | Media editorial L dianggap tepercaya; pemindaian privat masuk T16 |
 | Deploy staging/produksi | Menunggu akses Hostinger (T10 terbuka) |
 | UAT tanda tangan PIC | Menunggu jadwal perusahaan |
+
+
+## 5. Verifikasi P2 (lokal)
+
+| Area | Hasil |
+|---|---|
+| Revisi & persetujuan | Publikasi mengajukan revisi; versi live tidak berubah; Admin menyetujui/menerbitkan; audit tercatat |
+| Audit | Login, publish, revisi, inquiry, dokumen, ekspor, retensi tercatat |
+| Private storage | Proposal/CV/bukti di disk `local`; unduhan hanya Admin; Publikasi ditolak |
+| Retensi | `app:prune-service-data` menghapus record dan berkas lama; terjadwal harian |
+| Ekspor | CSV inquiry/lamaran, Admin saja, formula dinetralkan |
+| Pengaduan | Tiket + kode akses, tracking privat, tanggapan hanya setelah disetujui, SLA |
+| Karier | Lowongan ID/EN, lamaran + CV privat, lowongan tertutup menolak lamaran |
+| Analytics | Dashboard agregat tanpa PII; akses Publikasi ditolak |
+
+Catatan: pemindai antivirus produksi belum diverifikasi karena hosting belum tersedia.

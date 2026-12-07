@@ -8,7 +8,7 @@
 
     <section class="section">
         <div class="container-page grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
-            <form method="POST" action="{{ route('partnership.store') }}" class="max-w-2xl space-y-5">
+            <form method="POST" action="{{ route('partnership.store') }}" enctype="multipart/form-data" class="max-w-2xl space-y-5">
                 @csrf
                 <input type="hidden" name="idempotency_key" value="{{ old('idempotency_key', $idempotencyKey) }}">
                 <input type="text" name="website" value="" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -79,6 +79,11 @@
                 <div>
                     <label for="message" class="mb-1 block text-sm font-medium text-ink">{{ __('site.form_message') }}</label>
                     <textarea id="message" name="message" required minlength="10" maxlength="3000" rows="6" class="w-full rounded border border-line px-3 py-2 text-sm focus:border-brand-teal focus:outline-none">{{ old('message') }}</textarea>
+                </div>
+
+                <div>
+                    <label for="proposal" class="mb-1 block text-sm font-medium text-ink">{{ __('site.form_proposal') }} ({{ __('site.optional') }})</label>
+                    <input id="proposal" name="proposal" type="file" accept=".pdf" class="block w-full text-sm text-ink-muted">
                 </div>
 
                 <label class="flex items-start gap-3 text-sm text-ink-muted">

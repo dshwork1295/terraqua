@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 #[Fillable(['name', 'email', 'password', 'role', 'active', 'last_login_at'])]
 #[Hidden(['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'])]
@@ -48,6 +49,15 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
                 DB::table(config('session.table', 'sessions'))
                     ->where('user_id', $user->getKey())
                     ->delete();
+
+                AuditLog::create([
+                    'actor_id' => auth()->id(),
+                    'action' => 'user.updated',
+                    'entity_type' => self::class,
+                    'entity_id' => $user->getKey(),
+                    'summary' => 'Perubahan peran atau status akun',
+                    'request_id' => (string) Str::uuid(),
+                ]);
             }
         });
     }

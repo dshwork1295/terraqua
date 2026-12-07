@@ -10,6 +10,7 @@ use App\Models\Inquiry;
 use App\Models\ProductTranslation;
 use App\Models\SiteSetting;
 use App\PartnershipType;
+use App\Services\PrivateUploadService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,7 +57,7 @@ class PartnershipController extends Controller
         ]);
     }
 
-    public function store(StoreInquiryRequest $request): RedirectResponse
+    public function store(StoreInquiryRequest $request, PrivateUploadService $uploads): RedirectResponse
     {
         $data = $request->validated();
 
@@ -85,6 +86,14 @@ class PartnershipController extends Controller
                 'idempotency_key' => $data['idempotency_key'] ?? null,
             ]);
         });
+
+        if ($request->hasFile('proposal')) {
+            try {
+                $uploads->store($request->file('proposal'), $inquiry, 'Proposal kemitraan '.$inquiry->reference);
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
 
         $this->notify($inquiry);
 

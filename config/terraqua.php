@@ -21,4 +21,11 @@ return [
     'privacy_version' => 'v1',
 
     'inquiry_email' => env('TERRAQUA_INQUIRY_EMAIL'),
+
+    'sla_defaults' => [
+        'response_hours' => 24,
+        'resolution_hours' => 168,
+    ],
+
+    'retention_days' => 365,
 ];

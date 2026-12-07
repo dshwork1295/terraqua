@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\AuditLog;
 use App\Models\FarmingStep;
 use App\Models\GalleryAlbum;
 use App\Models\NewsArticle;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
@@ -48,6 +50,13 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Login::class, function (Login $event): void {
             if ($event->user instanceof User) {
                 $event->user->forceFill(['last_login_at' => now()])->saveQuietly();
+
+                AuditLog::create([
+                    'actor_id' => $event->user->getKey(),
+                    'action' => 'auth.login',
+                    'summary' => 'Login berhasil',
+                    'request_id' => (string) Str::uuid(),
+                ]);
             }
         });
     }

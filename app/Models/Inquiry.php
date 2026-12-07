@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 #[Fillable([
     'reference', 'name', 'company', 'email', 'phone', 'partnership_type', 'product_id',
@@ -41,5 +42,13 @@ class Inquiry extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    /**
+     * @return MorphMany<ServiceAttachment, $this>
+     */
+    public function attachments(): MorphMany
+    {
+        return $this->morphMany(ServiceAttachment::class, 'entity');
     }
 }

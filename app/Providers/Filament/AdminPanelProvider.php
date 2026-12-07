@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Widgets\ContentOverview;
+use App\Filament\Widgets\OperationsOverview;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -48,6 +49,7 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 AccountWidget::class,
                 ContentOverview::class,
+                OperationsOverview::class,
             ])
             ->middleware([
                 DisableBladeIconComponents::class,
