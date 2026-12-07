@@ -19,13 +19,13 @@
     @if (($overview['visible'] ?? true) && filled($overview['body'] ?? null))
         <section class="section">
             <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-                <div>
+                <div data-reveal>
                     <p class="eyebrow">Ringkasan</p>
                     <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $overview['heading'] ?? 'Tambak' }}</h2>
                     <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $overview['body'] }}</p>
                 </div>
 
-                <x-media-image :media="$overviewImage" alt="Kolam tambak dengan aerator" class="aspect-[3/2] w-full rounded-lg object-cover" />
+                <x-media-image :media="$overviewImage" alt="Kolam tambak dengan aerator" class="aspect-[3/2] w-full rounded object-cover" data-reveal style="--reveal-delay: 100ms" />
             </div>
         </section>
     @endif
@@ -41,15 +41,15 @@
                     @endif
                 </div>
 
-                <div class="mt-10 overflow-hidden rounded-lg border border-line bg-white">
+                <div class="mt-10 overflow-hidden rounded border border-line bg-white" data-reveal>
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[30rem] text-left text-sm">
                             <caption class="sr-only">Jumlah kolam per blok menurut company profile</caption>
                             <thead>
-                                <tr class="border-b border-line bg-surface-mist/70">
-                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Blok</th>
-                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Kolam</th>
-                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Keterangan</th>
+                                <tr class="bg-brand-navy">
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Blok</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Kolam</th>
+                                    <th scope="col" class="px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Keterangan</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-line">
@@ -84,7 +84,7 @@
                 <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($facilities['items'] as $item)
                         @php($facilityImage = $media[$item['image_id'] ?? ''] ?? null)
-                        <article class="overflow-hidden rounded-lg border border-line bg-white">
+                        <article class="overflow-hidden rounded border border-line bg-white" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms">
                             <x-media-image :media="$facilityImage" :alt="$item['title'] ?? 'Fasilitas Terraqua'" class="aspect-[4/3] w-full object-cover" />
                             <div class="p-6">
                                 <h3 class="font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
@@ -110,7 +110,7 @@
 
                 <ol class="relative mt-12 space-y-4 border-l border-brand-teal/30 pl-6">
                     @foreach ($cycle['items'] as $item)
-                        <li class="relative rounded-lg border border-line bg-white p-6">
+                        <li class="relative rounded border border-line bg-white p-6" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
                             <span class="absolute -left-[1.85rem] top-7 block size-2.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
                             <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-teal">{{ $item['week'] ?? '' }}</p>
                             <h3 class="mt-2 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
@@ -135,7 +135,7 @@
 
                 <ol class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
                     @foreach ($sales['items'] as $item)
-                        <li class="border-t border-brand-navy/20 pt-5">
+                        <li class="border-t border-brand-navy/20 pt-5" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms">
                             <span class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-brand-teal">Tahap {{ $loop->iteration }}</span>
                             <h3 class="mt-3 font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
                             <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>

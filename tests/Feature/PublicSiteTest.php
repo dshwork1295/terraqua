@@ -104,6 +104,6 @@ class PublicSiteTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('/storage/media/hero-tambak.jpg', false);
+            ->assertSee('/storage/media/hero-tambak', false);
     }
 }

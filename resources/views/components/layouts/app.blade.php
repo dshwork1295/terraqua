@@ -16,9 +16,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101f48">
+    <script @if (isset($cspNonce)) nonce="{{ $cspNonce }}" @endif>document.documentElement.classList.add('js');</script>
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <link rel="canonical" href="{{ $canonical }}">
+    @if ($translation?->ogMedia?->webpUrl())
+        <link
+            rel="preload"
+            as="image"
+            href="{{ $translation->ogMedia->webpUrl() }}"
+            @if ($translation->ogMedia->webpSrcset()) imagesrcset="{{ $translation->ogMedia->webpSrcset() }}" imagesizes="100vw" @endif
+            type="image/webp"
+            fetchpriority="high"
+        >
+    @endif
     @if ($preview ?? false)
         <meta name="robots" content="noindex, nofollow">
     @endif

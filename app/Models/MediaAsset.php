@@ -82,4 +82,43 @@ class MediaAsset extends Model
 
         return Storage::disk($this->disk)->url($this->storage_key);
     }
+
+    public function webpUrl(): ?string
+    {
+        if (blank($this->storage_key) || ! $this->isPublic()) {
+            return null;
+        }
+
+        $path = preg_replace('/\.[^.]+$/', '.webp', $this->storage_key);
+
+        return Storage::disk($this->disk)->exists($path)
+            ? Storage::disk($this->disk)->url($path)
+            : null;
+    }
+
+    public function imageUrl(): ?string
+    {
+        return $this->webpUrl() ?? $this->url();
+    }
+
+    /**
+     * Responsive source set when a 900px WebP variant exists.
+     */
+    public function webpSrcset(): ?string
+    {
+        $large = $this->webpUrl();
+
+        if (blank($large) || blank($this->width)) {
+            return null;
+        }
+
+        $webpPath = preg_replace('/\.[^.]+$/', '.webp', $this->storage_key);
+        $smallPath = preg_replace('/\.webp$/', '-900.webp', $webpPath);
+
+        if (! Storage::disk($this->disk)->exists($smallPath)) {
+            return null;
+        }
+
+        return Storage::disk($this->disk)->url($smallPath)." 900w, {$large} {$this->width}w";
+    }
 }

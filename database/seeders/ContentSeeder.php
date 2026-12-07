@@ -116,9 +116,9 @@ class ContentSeeder extends Seeder
     private function assignImages(array $media): void
     {
         $map = [
-            'home' => ['hero' => 'hero-tambak.jpg', 'who_we_are' => 'udang-panen.jpg', 'sustainability' => 'kolam-hijau.jpg'],
-            'about' => ['story' => 'udang-closeup.jpg'],
-            'operations' => ['overview' => 'kolam-aerator.jpg'],
+            'home' => ['hero' => 'hero-tambak.jpg', 'who_we_are' => 'udang-closeup.jpg', 'sustainability' => 'kolam-reservoir.jpg'],
+            'about' => ['story' => 'kolam-hijau.jpg'],
+            'operations' => ['overview' => 'denah-tambak.jpg'],
             'technology' => ['water' => 'kolam-reservoir.jpg'],
             'sustainability' => ['ipal' => 'kolam-hijau.jpg'],
         ];
@@ -188,7 +188,8 @@ class ContentSeeder extends Seeder
     private function photos(): array
     {
         return [
-            'hero-tambak.jpg' => ['Denah blok tambak A–F di Membalong', 'Denah blok tambak A–F di Membalong'],
+            'hero-tambak.jpg' => ['Tambak Terraqua dari udara', 'Tambak Terraqua dari udara'],
+            'denah-tambak.jpg' => ['Denah blok tambak A–F di Membalong', 'Denah blok tambak A–F di Membalong'],
             'kolam-aerator.jpg' => ['Kolam budidaya dengan aerator', 'Kolam budidaya dengan aerator'],
             'kolam-reservoir.jpg' => ['Reservoir dan aerator tambak', 'Reservoir penyaringan air laut'],
             'kolam-tandon.jpg' => ['Kolam tandon dengan latar laut', 'Kolam tandon dengan latar laut'],

@@ -18,9 +18,9 @@
 
     <section class="section">
         <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <x-media-image :media="$storyImage" alt="Udang hasil budidaya Terraqua" class="aspect-[4/3] w-full rounded-lg object-cover" />
+            <x-media-image :media="$storyImage" alt="Udang hasil budidaya Terraqua" class="aspect-[4/3] w-full rounded object-cover" data-reveal />
 
-            <div>
+            <div data-reveal style="--reveal-delay: 90ms">
                 <p class="eyebrow">Sejak 2022</p>
                 <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $story['heading'] ?? 'Tentang Terraqua' }}</h2>
                 @if (filled($story['body'] ?? null))
@@ -58,7 +58,7 @@
 
                 <div class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
                     @foreach ($values['items'] as $item)
-                        <article class="border-t border-brand-navy/20 pt-5">
+                        <article class="border-t border-brand-navy/20 pt-5" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms">
                             <h3 class="font-display text-xl font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
                             <p class="mt-3 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
                         </article>
@@ -71,7 +71,7 @@
     @if (($expansion['visible'] ?? false) && filled($expansion['body'] ?? null))
         <section class="section">
             <div class="container-page">
-                <div class="mx-auto max-w-3xl rounded-lg border border-line bg-white p-8 shadow-card sm:p-10">
+                <div class="mx-auto max-w-3xl rounded border border-line bg-white p-8 shadow-card sm:p-10" data-reveal>
                     <p class="eyebrow">Rencana</p>
                     <h2 class="mt-4 font-display text-2xl font-bold text-brand-navy sm:text-3xl">{{ $expansion['heading'] ?? 'Rencana pengembangan' }}</h2>
                     <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $expansion['body'] }}</p>

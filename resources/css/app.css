@@ -193,6 +193,25 @@
     }
 }
 
+/* Scroll reveal: only hidden when JavaScript is available. */
+.js [data-reveal] {
+    transform: translateY(24px);
+    transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal],
+    .js [data-reveal].is-visible {
+        transform: none;
+        transition: none;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .hero-in {
         animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;

@@ -17,7 +17,7 @@
                 <ul class="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($galleryItems as $item)
                         @php($imageUrl = $item->media?->url())
-                        <li>
+                        <li data-reveal style="--reveal-delay: {{ $loop->index * 60 }}ms">
                             <figure class="group">
                                 @if ($imageUrl)
                                     <a
@@ -25,7 +25,7 @@
                                         data-lightbox
                                         data-lightbox-src="{{ $imageUrl }}"
                                         data-lightbox-caption="{{ $item->caption ?: ($item->media?->alt ?? '') }}"
-                                        class="relative block overflow-hidden rounded-lg"
+                                        class="relative block overflow-hidden rounded"
                                         aria-label="Perbesar foto: {{ $item->caption ?: ($item->media?->alt ?? 'Galeri Terraqua') }}"
                                     >
                                         <x-media-image
@@ -40,7 +40,7 @@
                                         </span>
                                     </a>
                                 @else
-                                    <x-media-image :media="$item->media" :alt="$item->caption ?? 'Galeri Terraqua'" class="aspect-[4/3] w-full rounded-lg object-cover" />
+                                    <x-media-image :media="$item->media" :alt="$item->caption ?? 'Galeri Terraqua'" class="aspect-[4/3] w-full rounded object-cover" />
                                 @endif
                                 @if (filled($item->caption))
                                     <figcaption class="mt-3 text-sm text-ink-muted">{{ $item->caption }}</figcaption>
@@ -50,7 +50,7 @@
                     @endforeach
                 </ul>
             @else
-                <div class="rounded-lg border border-dashed border-line bg-surface-mist px-6 py-16 text-center">
+                <div class="rounded border border-dashed border-line bg-surface-mist px-6 py-16 text-center" data-reveal>
                     <div class="mx-auto max-w-md">
                         <svg class="mx-auto size-8 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -69,7 +69,7 @@
 
     <dialog
         data-lightbox-dialog
-        class="w-[min(94vw,70rem)] overflow-hidden rounded-lg border border-white/10 bg-brand-navy p-0 text-white backdrop:bg-brand-navy/85"
+        class="w-[min(94vw,70rem)] overflow-hidden rounded border border-white/10 bg-brand-navy p-0 text-white backdrop:bg-brand-navy/85"
         aria-label="Pratinjau foto"
     >
         <div class="relative">

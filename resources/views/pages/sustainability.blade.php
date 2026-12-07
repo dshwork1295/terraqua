@@ -16,9 +16,9 @@
     @if (($ipal['visible'] ?? true) && filled($ipal['body'] ?? null))
         <section class="section">
             <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-                <x-media-image :media="$ipalImage" alt="Kolam budidaya Terraqua dari udara" class="aspect-[16/9] w-full rounded-lg object-cover" />
+                <x-media-image :media="$ipalImage" alt="Kolam budidaya Terraqua dari udara" class="aspect-[16/9] w-full rounded object-cover" data-reveal />
 
-                <div>
+                <div data-reveal style="--reveal-delay: 90ms">
                     <p class="eyebrow">Pengelolaan air</p>
                     <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $ipal['heading'] ?? 'Pengelolaan air limbah' }}</h2>
                     <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $ipal['body'] }}</p>
@@ -55,7 +55,7 @@
 
                 <div class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
                     @foreach ($principles['items'] as $item)
-                        <article class="border-t border-brand-navy/20 pt-5">
+                        <article class="border-t border-brand-navy/20 pt-5" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms">
                             <h3 class="font-display text-lg font-semibold text-brand-navy">{{ $item['title'] ?? '' }}</h3>
                             <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $item['body'] ?? '' }}</p>
                         </article>

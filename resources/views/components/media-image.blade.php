@@ -1,8 +1,8 @@
 @props(['media' => null, 'alt' => '', 'class' => '', 'eager' => false, 'placeholder' => true])
 
-@if ($media?->url())
+@if ($media?->imageUrl())
     <img
-        src="{{ $media->url() }}"
+        src="{{ $media->imageUrl() }}"
         alt="{{ $alt ?: $media->alt }}"
         @if ($media->width && $media->height) width="{{ $media->width }}" height="{{ $media->height }}" @endif
         loading="{{ $eager ? 'eager' : 'lazy' }}"
@@ -12,7 +12,7 @@
     >
 @elseif ($placeholder && ! app()->environment('production'))
     <div
-        class="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-line bg-surface-mist px-6 py-10 text-center text-ink-muted {{ $class }}"
+        class="flex flex-col items-center justify-center gap-3 rounded border border-dashed border-line bg-surface-mist px-6 py-10 text-center text-ink-muted {{ $class }}"
         role="img"
         aria-label="{{ $alt ?: 'Foto asli belum tersedia' }}"
     >

@@ -1,5 +1,27 @@
 const siteHeader = document.querySelector('header');
 
+const revealItems = document.querySelectorAll('[data-reveal]');
+
+if (revealItems.length && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            });
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.1 },
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+}
+
 if (siteHeader) {
     let headerUpdateQueued = false;
 
