@@ -12,7 +12,7 @@
 
 set -uo pipefail
 
-APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+APP_DIR="${TERRAQUA_APP_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 PHP="${TERRAQUA_PHP:-/opt/alt/php84/usr/bin/php}"
 COMPOSER="$APP_DIR/storage/composer.phar"
 LOG="$APP_DIR/storage/logs/deploy.log"
