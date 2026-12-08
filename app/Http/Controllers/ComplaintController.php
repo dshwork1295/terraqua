@@ -24,7 +24,7 @@ class ComplaintController extends Controller
         return view('pages.complaints.create', [
             'settings' => SiteSetting::current(),
             'title' => __('site.complaints'),
-            'metaTitle' => __('site.complaints').' — '.SiteSetting::current()->site_name,
+            'metaTitle' => __('site.complaints_meta_title'),
             'metaDescription' => __('site.complaints_meta'),
             'categories' => ['lingkungan', 'operasional', 'sosial', 'lainnya'],
             'alternates' => [

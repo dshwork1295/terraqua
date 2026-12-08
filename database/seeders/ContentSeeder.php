@@ -701,7 +701,7 @@ Detail-oriented and a team player.',
             'about' => [
                 'title' => 'About Us',
                 'slug' => 'about',
-                'meta_title' => 'About Us — Terraqua',
+                'meta_title' => 'About PT Terraqua Alam Nusantara in Membalong — Terraqua',
                 'meta_description' => 'PT Terraqua Alam Nusantara was founded in 2022 and operates 42 hectares of shrimp ponds in Membalong, Belitung Island.',
                 'blocks' => [
                     'hero' => [
@@ -1011,7 +1011,7 @@ Detail-oriented and a team player.',
             'about' => [
                 'title' => 'Tentang Kami',
                 'slug' => 'about',
-                'meta_title' => 'Tentang Kami — Terraqua',
+                'meta_title' => 'Tentang PT Terraqua Alam Nusantara di Membalong — Terraqua',
                 'meta_description' => 'PT Terraqua Alam Nusantara berdiri pada 2022 dan mengelola tambak udang seluas 42 hektare di Membalong, Pulau Belitung.',
                 'blocks' => [
                     'hero' => [

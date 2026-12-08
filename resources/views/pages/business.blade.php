@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :title="__('profile.business')" :meta-description="__('profile.business_intro')" :alternates="$alternates">
+<x-layouts.app :settings="$settings" :title="__('profile.business')" :meta-title="__('profile.business_title').' — '.$settings->site_name" :meta-description="__('profile.business_intro')" :alternates="$alternates">
     <x-page-hero
         :title="__('profile.business_title')"
         :intro="__('profile.business_intro')"

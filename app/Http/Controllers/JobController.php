@@ -32,7 +32,7 @@ class JobController extends Controller
             'settings' => SiteSetting::current(),
             'vacancies' => $vacancies,
             'title' => __('site.careers'),
-            'metaTitle' => __('site.careers').' — '.SiteSetting::current()->site_name,
+            'metaTitle' => __('site.careers_meta_title'),
             'metaDescription' => __('site.careers_meta'),
             'alternates' => [
                 'id' => route('jobs.index', ['locale' => 'id']),

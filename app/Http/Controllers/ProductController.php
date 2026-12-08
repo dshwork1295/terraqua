@@ -29,7 +29,7 @@ class ProductController extends Controller
             'settings' => $settings,
             'products' => $products,
             'title' => $title,
-            'metaTitle' => $title.' — '.$settings->site_name,
+            'metaTitle' => __('site.products_meta_title'),
             'metaDescription' => $description,
             'isVannameiPage' => $isVannameiPage,
             'alternates' => [
