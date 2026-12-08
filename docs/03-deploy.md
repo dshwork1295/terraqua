@@ -65,7 +65,7 @@ MAIL_*=
 ```
 
 Jangan menaruh kredensial seed CMS di `.env` produksi. Buat akun melalui
-`php artisan tinker` atau panel, lalu aktifkan MFA saat login pertama.
+`php artisan tinker` atau panel. Pengguna dapat mengaktifkan MFA dari profil akun.
 
 ## 5. Migrasi dan cache
 
@@ -110,7 +110,7 @@ Hasil uji lokal (7 Desember 2026): dump 36 KB, restore menghasilkan
 
 - `/`, `/about`, `/operations`, `/technology`, `/sustainability`, `/gallery`,
   `/contact`, `/privacy` merespons 200.
-- `/admin` menolak pengunjung; login Admin/Publikasi meminta MFA.
+- `/admin` menolak pengunjung. Admin dan Publikasi dapat login dengan sandi. Akun yang mengaktifkan MFA juga harus memasukkan kode verifikasi.
 - Publikasi tidak dapat membuka Akun CMS dan Pengaturan Situs.
 - Publish/unpublish halaman langsung terlihat di situs dan `/sitemap.xml`.
 - Pratinjau bertanda tangan kedaluwarsa setelah 30 menit.

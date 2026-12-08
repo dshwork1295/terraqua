@@ -1,4 +1,4 @@
-@props(['settings', 'translation' => null, 'title' => null, 'preview' => false, 'alternates' => [], 'metaTitle' => null, 'metaDescription' => null])
+@props(['settings', 'translation' => null, 'title' => null, 'preview' => false, 'alternates' => [], 'metaTitle' => null, 'metaDescription' => null, 'preloadOgImage' => true])
 
 @php
     $metaTitle = $metaTitle ?? $title ?? $translation?->meta_title
@@ -6,7 +6,11 @@
     $metaDescription = $metaDescription ?? $translation?->meta_description
         ?? $settings->seoDefault('meta_description')
         ?? 'PT Terraqua Alam Nusantara — budidaya udang di Membalong, Pulau Belitung.';
-    $canonical = url()->current();
+    $canonical = match (request()->route()?->getName()) {
+        'operations' => route('business.operations'),
+        'technology' => route('business.technology'),
+        default => url()->current(),
+    };
     $ogImage = $translation?->ogMedia?->url();
     $address = $settings->contact('address');
 @endphp
@@ -15,7 +19,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101f48">
+    <meta name="theme-color" content="#092451">
     <script @if (isset($cspNonce)) nonce="{{ $cspNonce }}" @endif>document.documentElement.classList.add('js');</script>
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
@@ -26,7 +30,7 @@
     @isset($alternates['id'])
         <link rel="alternate" hreflang="x-default" href="{{ $alternates['id'] }}">
     @endisset
-    @if ($translation?->ogMedia?->webpUrl())
+    @if ($preloadOgImage && $translation?->ogMedia?->webpUrl())
         <link
             rel="preload"
             as="image"

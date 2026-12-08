@@ -25,6 +25,10 @@ Route::prefix('{locale}')
         Route::get('/about', [PageController::class, 'about'])->name('about');
         Route::get('/operations', [PageController::class, 'operations'])->name('operations');
         Route::get('/technology', [PageController::class, 'technology'])->name('technology');
+        Route::get('/our-business', [PageController::class, 'business'])->name('business');
+        Route::get('/our-business/operations', [PageController::class, 'operations'])->name('business.operations');
+        Route::get('/our-business/technology-quality', [PageController::class, 'technology'])->name('business.technology');
+        Route::get('/our-business/vannamei-shrimp', [ProductController::class, 'index'])->name('business.vannamei');
         Route::get('/sustainability', [PageController::class, 'sustainability'])->name('sustainability');
         Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
         Route::get('/contact', [PageController::class, 'contact'])->name('contact');

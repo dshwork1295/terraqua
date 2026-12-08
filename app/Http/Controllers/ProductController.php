@@ -12,6 +12,12 @@ class ProductController extends Controller
 {
     public function index(): View
     {
+        $isVannameiPage = request()->routeIs('business.vannamei');
+        $routeName = $isVannameiPage ? 'business.vannamei' : 'products.index';
+        $title = __($isVannameiPage ? 'profile.pillars.vannamei.title' : 'site.products');
+        $description = __($isVannameiPage ? 'profile.vannamei_intro' : 'site.products_intro');
+        $settings = SiteSetting::current();
+
         $products = Product::query()
             ->published()
             ->whereHas('translations', fn ($query) => $query->where('locale', app()->getLocale())->where('status', ContentStatus::Published))
@@ -20,14 +26,15 @@ class ProductController extends Controller
             ->get();
 
         return view('pages.products.index', [
-            'settings' => SiteSetting::current(),
+            'settings' => $settings,
             'products' => $products,
-            'title' => __('site.products'),
-            'metaTitle' => __('site.products').' — '.SiteSetting::current()->site_name,
-            'metaDescription' => __('site.products_intro'),
+            'title' => $title,
+            'metaTitle' => $title.' — '.$settings->site_name,
+            'metaDescription' => $description,
+            'isVannameiPage' => $isVannameiPage,
             'alternates' => [
-                'id' => route('products.index', ['locale' => 'id']),
-                'en' => route('products.index', ['locale' => 'en']),
+                'id' => route($routeName, ['locale' => 'id']),
+                'en' => route($routeName, ['locale' => 'en']),
             ],
         ]);
     }

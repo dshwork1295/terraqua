@@ -6,8 +6,7 @@
     $navigation = [
         ['route' => 'home', 'label' => $isEnglish ? 'Home' : 'Beranda'],
         ['route' => 'about', 'label' => $isEnglish ? 'About Us' : 'Tentang Kami'],
-        ['route' => 'operations', 'label' => $isEnglish ? 'Operations' : 'Operasional'],
-        ['route' => 'technology', 'label' => $isEnglish ? 'Technology & Quality' : 'Teknologi & Kualitas'],
+        ['route' => 'business', 'label' => __('profile.business')],
         ['route' => 'sustainability', 'label' => $isEnglish ? 'Sustainability' : 'Keberlanjutan'],
         ['route' => 'products.index', 'label' => $isEnglish ? 'Products' : 'Produk'],
         ['route' => 'news.index', 'label' => $isEnglish ? 'News' : 'Berita'],
@@ -25,11 +24,11 @@
     $socialLinks = collect($settings->social_links ?? [])->filter(fn ($link) => filled($link['url'] ?? null));
 @endphp
 
-<footer class="bg-brand-navy text-white">
-    <div class="container-page py-16 lg:py-20">
-        <div class="grid gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-5">
-                <span class="font-display text-xl font-extrabold tracking-[0.22em]">TERRAQUA</span>
+<footer class="corporate-footer text-white">
+    <div class="container-page relative py-10 lg:py-14">
+        <div class="grid gap-8 md:grid-cols-12">
+            <div class="md:col-span-4">
+                <x-terraqua-wordmark class="w-32 brightness-0 invert" />
                 <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
                     {{ $settings->footerText('note') ?? ($isEnglish ? 'PT Terraqua Alam Nusantara — shrimp farming in Membalong, Belitung Island.' : 'PT Terraqua Alam Nusantara — budidaya udang di Membalong, Pulau Belitung.') }}
                 </p>
@@ -51,9 +50,9 @@
                 @endif
             </div>
 
-            <nav aria-label="Navigasi footer" class="lg:col-span-3">
+            <nav aria-label="Navigasi footer" class="md:col-span-5">
                 <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">{{ __('site.navigation') }}</h2>
-                <ul class="mt-5 grid grid-cols-1 gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-1">
+                <ul class="mt-5 grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm">
                     @foreach ($navigation as $item)
                         <li>
                             <a href="{{ route($item['route']) }}" class="text-white/70 transition-colors hover:text-brand-cyan">
@@ -64,7 +63,7 @@
                 </ul>
             </nav>
 
-            <div class="lg:col-span-4">
+            <div class="md:col-span-3">
                 <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">{{ __('site.contact') }}</h2>
                 <ul class="mt-5 space-y-3 text-sm">
                     @if ($email)
@@ -81,7 +80,7 @@
                         </li>
                     @endif
                     @if (! $email && ! $phone && ! $whatsapp)
-                        <li class="text-white/65">{{ __('site.channels_pending_short') }}</li>
+                        <li><a href="{{ route('contact') }}#inquiry" class="text-white/85 hover:text-brand-cyan">{{ __('profile.inquiry') }}</a></li>
                     @endif
                     <li>
                         <a href="{{ route('privacy') }}" class="text-white/70 transition-colors hover:text-brand-cyan">{{ __('site.privacy') }}</a>
@@ -97,7 +96,7 @@
             </div>
         </div>
 
-        <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div class="mt-9 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ now()->year }} {{ $settings->site_name }}. {{ __('site.rights') }}</p>
             <p>PT Terraqua Alam Nusantara</p>
         </div>

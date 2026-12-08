@@ -1,18 +1,22 @@
-@props(['heading' => null, 'body' => null, 'label' => null, 'url' => null])
+@props(['heading' => null, 'body' => null, 'label' => null, 'url' => null, 'photo' => null])
 
 @if ($heading || $body)
-    <section class="bg-brand-primary text-white">
-        <div class="container-page flex flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
+    <section class="profile-cta {{ $photo ? 'photo-banner photo-banner-band' : '' }} text-white">
+        @if ($photo)
+            <img src="{{ asset('images/terraqua/'.$photo) }}" class="banner-photo" alt="" loading="lazy" decoding="async">
+        @endif
+        <div class="banner-ribbon" aria-hidden="true"></div>
+        <div class="container-page relative flex flex-col gap-5 py-8 sm:py-10 lg:flex-row lg:items-center lg:justify-between" data-reveal>
             <div class="max-w-2xl">
                 @if ($heading)
-                    <h2 class="font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">{{ $heading }}</h2>
+                    <h2 class="font-display text-2xl font-bold leading-[1.14] tracking-tight text-white sm:text-3xl">{{ $heading }}</h2>
                 @endif
                 @if ($body)
-                    <p class="mt-5 text-base leading-relaxed text-white/80 sm:text-lg">{{ $body }}</p>
+                    <p class="mt-2 text-sm leading-relaxed text-white/95 sm:text-base">{{ $body }}</p>
                 @endif
             </div>
             @if ($label && $url)
-                <a href="{{ $url }}" class="btn-primary shrink-0 bg-white text-brand-navy hover:bg-brand-cyan">
+                <a href="{{ $url }}" class="btn-primary self-start rounded-full bg-white text-brand-navy hover:bg-brand-cyan lg:self-auto">
                     {{ $label }}
                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />

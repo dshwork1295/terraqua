@@ -4,7 +4,10 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\UserRole;
+use Filament\Auth\Pages\Login;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class CmsAccessTest extends TestCase
@@ -27,13 +30,35 @@ class CmsAccessTest extends TestCase
         $this->assertTrue($publikasi->isPublikasi());
     }
 
-    public function test_accounts_without_mfa_are_forced_to_set_it_up(): void
+    #[TestWith([UserRole::Admin])]
+    #[TestWith([UserRole::Publikasi])]
+    public function test_accounts_without_mfa_can_sign_in_and_find_setup_in_their_profile(UserRole $role): void
+    {
+        $user = User::factory()->create(['role' => $role]);
+
+        Livewire::test(Login::class)
+            ->fillForm(['email' => $user->email, 'password' => 'password'])
+            ->call('authenticate')
+            ->assertRedirect('/admin');
+
+        $this->assertAuthenticatedAs($user);
+        $this->get('/admin')->assertOk();
+        $this->get('/admin/profile')
+            ->assertOk()
+            ->assertSee(__('filament-panels::auth/multi-factor/app/actions/set-up.label'));
+    }
+
+    public function test_accounts_with_mfa_enabled_are_asked_to_verify_at_login(): void
     {
         $user = User::factory()->admin()->create();
+        $user->saveAppAuthenticationSecret('JBSWY3DPEHPK3PXP');
 
-        $this->actingAs($user)
-            ->get('/admin')
-            ->assertRedirect('/admin/multi-factor-authentication/set-up');
+        Livewire::test(Login::class)
+            ->fillForm(['email' => $user->email, 'password' => 'password'])
+            ->call('authenticate')
+            ->assertSee(__('filament-panels::auth/pages/login.multi_factor.heading'));
+
+        $this->assertGuest();
     }
 
     public function test_accounts_with_mfa_enabled_can_reach_the_dashboard(): void

@@ -1,0 +1,33 @@
+<?php
+
+return [
+    'business' => 'Our Business',
+    'media' => 'Media & Insights',
+    'focus' => 'Vannamei Shrimp Farming',
+    'tagline_first' => 'Growing with Nature,',
+    'tagline_second' => 'Powered by Technology.',
+    'explore_business' => 'Explore Our Business',
+    'who' => 'Who We Are',
+    'overview' => 'Our Business Overview',
+    'business_title' => 'Integrated Aquaculture in Belitung',
+    'business_intro' => 'Explore the farm operations, aquaculture technology, and vannamei shrimp products of PT Terraqua Alam Nusantara.',
+    'overview_body' => 'Terraqua has farmed shrimp in Membalong, Belitung Island, since 2022. Reservoirs, grow-out ponds, a shrimp health laboratory, and wastewater treatment support operations on one site.',
+    'vannamei_intro' => 'Explore vannamei shrimp from Terraqua’s farm in Membalong, Belitung, and talk to us about your supply needs.',
+    'from_farm' => 'From Our Farm',
+    'learn_more' => 'Learn More',
+    'impact' => 'Our Impact',
+    'impact_title' => 'Growing Responsibly Together',
+    'impact_body' => 'We manage water, monitor shrimp health, and build partnerships that support farming over the long term.',
+    'impact_water' => 'Water Management',
+    'impact_biosecurity' => 'Farm Biosecurity',
+    'impact_partnership' => 'Long-Term Partnerships',
+    'partner_title' => 'Partner with Terraqua',
+    'partner_body' => 'Talk to us about shrimp supply and aquaculture partnerships.',
+    'partner_action' => 'Start a Partnership',
+    'inquiry' => 'Send an Inquiry',
+    'pillars' => [
+        'operations' => ['title' => 'Farm Operations', 'body' => 'Explore our facilities, farm management, and grow-out cycle in Membalong.'],
+        'technology' => ['title' => 'Technology & Quality', 'body' => 'See how water management, shrimp health monitoring, and biosecurity work together.'],
+        'vannamei' => ['title' => 'Vannamei Shrimp', 'body' => 'Explore Terraqua’s vannamei products and talk to us about your supply needs.'],
+    ],
+];

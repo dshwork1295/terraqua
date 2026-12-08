@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []">
+<x-layouts.app :settings="$settings" :translation="$translation" :preview="$preview ?? false" :alternates="$alternates ?? []" :preload-og-image="false">
     @php
         $hero = $blocks['hero'] ?? [];
         $facts = $blocks['facts'] ?? [];
@@ -11,104 +11,92 @@
         $heroImage = $media[$hero['image_id'] ?? ''] ?? null;
         $whoImage = $media[$who['image_id'] ?? ''] ?? null;
         $sustainabilityImage = $media[$sustainability['image_id'] ?? ''] ?? null;
-
+        $heroCmsUrl = $heroImage?->imageUrl();
+        $heroUrl = $heroCmsUrl ?: asset('images/terraqua/hero-tambak.webp');
+        $heroSrcset = $heroImage?->webpSrcset()
+            ?? (! $heroCmsUrl ? asset('images/terraqua/hero-tambak-900.webp').' 900w, '.$heroUrl.' 1362w' : null);
+        $hasPortraitHero = ! $heroCmsUrl || $heroImage?->storage_key === 'media/hero-tambak.jpg';
         $primaryUrl = \App\Support\Link::localized($hero['primary_cta_url'] ?? null);
-        $secondaryUrl = \App\Support\Link::localized($hero['secondary_cta_url'] ?? null);
+        $secondaryUrl = \App\Support\Link::localized($hero['secondary_cta_url'] ?? null, '/contact');
+        if (in_array($secondaryUrl, ['/id/contact', '/en/contact'], true)) {
+            $secondaryUrl .= '#inquiry';
+        }
         $whoUrl = \App\Support\Link::localized($who['cta_url'] ?? null);
         $sustainabilityUrl = \App\Support\Link::localized($sustainability['cta_url'] ?? null);
-        $ctaUrl = \App\Support\Link::localized($cta['button_url'] ?? null);
+        $ctaUrl = \App\Support\Link::localized($cta['button_url'] ?? null, '/partnership');
+        $usesDefaultPrimary = !$primaryUrl || in_array($primaryUrl, ['/id/operations', '/en/operations'], true);
     @endphp
 
-    <section class="relative overflow-hidden bg-brand-navy text-white">
-        @if ($heroImage?->imageUrl())
-            <div class="absolute inset-0" aria-hidden="true">
-                <img
-                    src="{{ $heroImage->imageUrl() }}"
-                    @if ($heroImage->webpSrcset()) srcset="{{ $heroImage->webpSrcset() }}" sizes="100vw" @endif
-                    alt=""
-                    width="{{ $heroImage->width ?? 1362 }}"
-                    height="{{ $heroImage->height ?? 588 }}"
-                    class="h-full w-full object-cover"
-                    fetchpriority="high"
-                >
-                <div class="absolute inset-0 bg-brand-navy/65"></div>
-            </div>
-        @endif
-
-        <div class="container-page relative py-20 sm:py-24 lg:py-28">
-            <p class="eyebrow eyebrow-light">PT Terraqua Alam Nusantara</p>
-
-            <h1 class="hero-in hero-in-1 mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.9rem]">
-                {{ $hero['title'] ?? 'Budidaya udang di Membalong, Belitung' }}
-            </h1>
-
-            @if (filled($hero['summary'] ?? null))
-                <p class="hero-in hero-in-2 mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{{ $hero['summary'] }}</p>
+    <section class="photo-banner photo-banner-home" aria-labelledby="home-title">
+        <picture>
+            @if ($hasPortraitHero)
+                <source media="(width < 40rem)" srcset="{{ asset('images/terraqua/hero-tambak-portrait.webp') }}" width="520" height="588">
             @endif
-
-            <div class="hero-in hero-in-3 mt-9 flex flex-wrap items-center gap-3">
-                @if ($primaryUrl && filled($hero['primary_cta_label'] ?? null))
-                    <a href="{{ $primaryUrl }}" class="btn-primary bg-white text-brand-navy hover:bg-brand-cyan">
-                        {{ $hero['primary_cta_label'] }}
-                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
-                        </svg>
-                    </a>
-                @endif
-                @if ($secondaryUrl && filled($hero['secondary_cta_label'] ?? null))
-                    <a href="{{ $secondaryUrl }}" class="btn-ghost-light">{{ $hero['secondary_cta_label'] }}</a>
-                @endif
+            <img class="banner-photo" src="{{ $heroUrl }}" @if ($heroSrcset) srcset="{{ $heroSrcset }}" sizes="100vw" @endif alt="" width="{{ $heroImage?->width ?? 1362 }}" height="{{ $heroImage?->height ?? 588 }}" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="banner-ribbon" aria-hidden="true"></div>
+        <div class="container-page relative py-10 sm:py-12 lg:py-16">
+            <p class="profile-label profile-label-light hero-in">{{ __('profile.focus') }}</p>
+            <h1 id="home-title" lang="en" class="masthead-title hero-in hero-in-1 mt-4 max-w-[16ch] text-white">
+                {{ __('profile.tagline_first') }}<br class="hidden sm:block"> {{ __('profile.tagline_second') }}
+            </h1>
+            @if (filled($hero['summary'] ?? null))
+                <p class="hero-in hero-in-2 mt-4 max-w-[46ch] text-sm leading-relaxed text-white/95 sm:text-base">{{ $hero['summary'] }}</p>
+            @endif
+            <div class="hero-in hero-in-3 mt-5 flex flex-wrap items-center gap-3">
+                <a href="{{ $usesDefaultPrimary ? route('business') : $primaryUrl }}" class="btn-primary rounded-full">
+                    {{ $usesDefaultPrimary ? __('profile.explore_business') : ($hero['primary_cta_label'] ?? __('profile.explore_business')) }}
+                    <span aria-hidden="true">→</span>
+                </a>
+                <a href="{{ $secondaryUrl }}" class="btn-ghost-light rounded-full">{{ $hero['secondary_cta_label'] ?? __('site.contact_us') }}</a>
             </div>
-
-            <div class="hero-in hero-in-4 mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 pt-6 text-xs uppercase tracking-[0.16em] text-white/65">
-                <span>{{ __('site.founded') }} <strong class="font-semibold text-white">2022</strong></span>
-                <span class="size-1 rounded-full bg-white/40" aria-hidden="true"></span>
-                <span>42 {{ __('site.hectares') }}</span>
-                <span class="size-1 rounded-full bg-white/40" aria-hidden="true"></span>
-                <span>{{ __('site.location_line') }}</span>
-            </div>
+            <p class="hero-in hero-in-4 mt-4 flex items-center gap-2 text-xs font-semibold text-white">
+                <x-profile-icon name="pin" class="size-4 shrink-0" /> {{ filled($hero['title'] ?? null) ? $hero['title'] : __('site.location_line') }}
+            </p>
         </div>
     </section>
 
     @if (($facts['visible'] ?? true) && ! empty($facts['items']))
-        <section class="border-b border-line bg-surface-white">
-            <div class="container-page py-10" data-reveal>
-                <h2 class="sr-only">{{ $facts['heading'] ?? 'Sekilas Terraqua' }}</h2>
-                <dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <section class="border-b border-line bg-white">
+            <div class="farm-facts container-page">
+                <div>
+                    <h2 class="text-sm font-bold">{{ $facts['heading'] ?? 'Sekilas Terraqua' }}</h2>
+                    @if (filled($facts['note'] ?? null))
+                        <p class="mt-1 text-xs leading-relaxed text-ink-muted">{{ $facts['note'] }}</p>
+                    @endif
+                </div>
+                <dl>
                     @foreach ($facts['items'] as $fact)
-                        <div @class(['lg:border-l lg:border-line lg:pl-8' => ! $loop->first])>
-                            <dd class="font-display text-3xl font-bold tracking-tight text-brand-primary">{{ $fact['value'] ?? '' }}</dd>
-                            <dt class="mt-1 text-sm text-ink-muted">{{ $fact['label'] ?? '' }}</dt>
+                        <div>
+                            <dt>{{ $fact['label'] ?? '' }}</dt>
+                            <dd>{{ $fact['value'] ?? '' }}</dd>
                         </div>
                     @endforeach
                 </dl>
-                @if (filled($facts['note'] ?? null))
-                    <p class="mt-6 text-xs text-ink-muted">{{ $facts['note'] }}</p>
-                @endif
             </div>
         </section>
     @endif
 
     @if (($who['visible'] ?? true) && filled($who['heading'] ?? null))
-        <section class="section">
-            <div class="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-                <div class="lg:col-span-7" data-reveal>
-                    <x-media-image :media="$whoImage" alt="Udang hasil budidaya Terraqua" class="aspect-[16/10] w-full rounded object-cover" />
-                </div>
-
-                <div class="lg:col-span-5">
-                    <p class="eyebrow">{{ __('site.about_terraqua') }}</p>
-                    <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl" data-reveal>{{ $who['heading'] }}</h2>
+        <section class="home-story">
+            <div class="container-page grid items-center gap-8 py-10 md:grid-cols-2 lg:gap-16 lg:py-14">
+                <div data-reveal>
+                    <p class="profile-label">{{ __('profile.who') }}</p>
+                    <h2 class="story-title mt-3">{{ $who['heading'] }}</h2>
                     @if (filled($who['body'] ?? null))
-                        <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg" data-reveal style="--reveal-delay: 80ms">{{ $who['body'] }}</p>
+                        <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $who['body'] }}</p>
                     @endif
                     @if ($whoUrl && filled($who['cta_label'] ?? null))
-                        <a href="{{ $whoUrl }}" class="link-arrow mt-7" data-reveal style="--reveal-delay: 140ms">
-                            {{ $who['cta_label'] }}
-                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
-                            </svg>
+                        <a href="{{ $whoUrl }}" class="btn-secondary mt-5 rounded-full">
+                            {{ $who['cta_label'] }} <span aria-hidden="true">→</span>
                         </a>
+                    @endif
+                </div>
+                <div class="story-image" data-reveal>
+                    @if ($whoImage?->imageUrl())
+                        <x-media-image :media="$whoImage" class="aspect-[16/9] w-full rounded-xl object-cover object-[50%_36%]" />
+                    @else
+                        <img src="{{ asset('images/terraqua/udang-closeup.webp') }}" alt="" width="832" height="1264" loading="lazy" decoding="async" class="aspect-[16/9] w-full rounded-xl object-cover object-[50%_36%]">
                     @endif
                 </div>
             </div>
@@ -116,61 +104,59 @@
     @endif
 
     @if (($business['visible'] ?? true) && filled($business['heading'] ?? null))
-        <section class="bg-brand-navy text-white">
-            <div class="container-page py-16 sm:py-20 lg:py-24">
-                <div class="flex flex-wrap items-end justify-between gap-6">
-                    <div class="max-w-2xl" data-reveal>
-                        <p class="eyebrow eyebrow-light">{{ __('site.how_we_work') }}</p>
-                        <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl">{{ $business['heading'] }}</h2>
-                        @if (filled($business['intro'] ?? null))
-                            <p class="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{{ $business['intro'] }}</p>
-                        @endif
-                    </div>
+        <section class="section">
+            <div class="container-page">
+                <div class="mb-6 flex flex-wrap items-end justify-between gap-4" data-reveal>
+                    <h2 class="story-title profile-rule">{{ __('profile.business') }}</h2>
+                    <a href="{{ route('business') }}" class="link-arrow">{{ __('profile.explore_business') }} <span aria-hidden="true">→</span></a>
                 </div>
-
-                <div class="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
-                    @foreach ($business['items'] ?? [] as $item)
-                        @php($itemUrl = \App\Support\Link::localized($item['url'] ?? null))
-                        <article class="border-t border-white/20 pt-5" data-reveal style="--reveal-delay: {{ $loop->index * 90 }}ms">
-                            <span class="font-display text-xs font-semibold tracking-[0.16em] text-brand-cyan">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                            <h3 class="mt-3 font-display text-xl font-semibold text-white">{{ $item['title'] ?? '' }}</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-white/65">{{ $item['body'] ?? '' }}</p>
-                            @if ($itemUrl)
-                                <a href="{{ $itemUrl }}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-cyan transition-colors hover:text-white">
-                                    {{ __('site.read_more') }}
-                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
-                                    </svg>
-                                </a>
-                            @endif
-                        </article>
-                    @endforeach
-                </div>
+                <x-business-cards :items="$business['items'] ?? []" />
             </div>
         </section>
     @endif
 
     @if (($sustainability['visible'] ?? true) && filled($sustainability['heading'] ?? null))
-        <section class="border-b border-line bg-surface-mist">
-            <div class="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:py-24">
-                <div data-reveal>
-                    <p class="eyebrow">{{ __('site.sustainability') }}</p>
-                    <h2 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-brand-navy sm:text-4xl">{{ $sustainability['heading'] }}</h2>
+        <section class="photo-banner photo-banner-band">
+            <img src="{{ $sustainabilityImage?->imageUrl() ?: asset('images/terraqua/kolam-reservoir.webp') }}" class="banner-photo" alt="" loading="lazy" decoding="async">
+            <div class="container-page relative py-10 sm:py-14">
+                <div class="max-w-xl" data-reveal>
+                    <p class="profile-label profile-label-light">{{ __('site.sustainability') }}</p>
+                    <h2 class="story-title mt-3 text-white">{{ $sustainability['heading'] }}</h2>
                     @if (filled($sustainability['body'] ?? null))
-                        <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{{ $sustainability['body'] }}</p>
+                        <p class="mt-3 text-sm leading-relaxed text-white/95 sm:text-base">{{ $sustainability['body'] }}</p>
                     @endif
                     @if ($sustainabilityUrl && filled($sustainability['cta_label'] ?? null))
-                        <a href="{{ $sustainabilityUrl }}" class="link-arrow mt-7">
-                            {{ $sustainability['cta_label'] }}
-                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
-                            </svg>
-                        </a>
+                        <a href="{{ $sustainabilityUrl }}" class="btn-ghost-light mt-5 rounded-full">{{ $sustainability['cta_label'] }} <span aria-hidden="true">→</span></a>
                     @endif
                 </div>
+            </div>
+        </section>
+    @endif
 
-                <div data-reveal style="--reveal-delay: 100ms">
-                    <x-media-image :media="$sustainabilityImage" alt="Kolam budidaya Terraqua dari udara" class="aspect-[4/3] w-full rounded object-cover" />
+    @if (($galleryTeaser['visible'] ?? true) && $galleryItems->isNotEmpty())
+        <section class="section">
+            <div class="container-page">
+                <div class="mb-6 flex flex-wrap items-end justify-between gap-4" data-reveal>
+                    <div>
+                        <h2 class="story-title profile-rule">{{ __('profile.from_farm') }}</h2>
+                        @if (filled($galleryTeaser['body'] ?? null))
+                            <p class="mt-3 text-sm leading-relaxed text-ink-muted">{{ $galleryTeaser['body'] }}</p>
+                        @endif
+                    </div>
+                    <a href="{{ route('gallery') }}" class="link-arrow">{{ __('site.view_all') }} <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-3">
+                    @foreach ($galleryItems as $item)
+                        <a href="{{ route('gallery') }}" class="profile-card group" data-reveal>
+                            <div class="overflow-hidden">
+                                <x-media-image :media="$item->media" :alt="$item->caption ? '' : ($item->media?->alt ?? __('site.gallery'))" class="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                            </div>
+                            @if (filled($item->caption))
+                                <span class="block px-4 py-3 text-sm font-medium text-brand-navy">{{ $item->caption }}</span>
+                            @endif
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </section>
@@ -178,22 +164,22 @@
 
     @if ($products->isNotEmpty())
         <section class="border-t border-line bg-surface-white">
-            <div class="container-page py-16 sm:py-20">
+            <div class="container-page py-10 sm:py-12">
                 <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
                     <div class="max-w-2xl">
-                        <p class="eyebrow">{{ __('site.products') }}</p>
-                        <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ __('site.products') }}</h2>
+
+                        <h2 class="story-title">{{ __('site.products') }}</h2>
                         <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ __('site.products_intro') }}</p>
                     </div>
                     <a href="{{ route('products.index') }}" class="link-arrow">{{ __('site.products_all') }}</a>
                 </div>
 
-                <div class="mt-10 grid gap-5 md:grid-cols-3">
+                <div class="mt-9 border-t border-line">
                     @foreach ($products as $product)
-                        <a href="{{ route('products.show', ['product' => $product->translation?->slug]) }}" class="rounded border border-line bg-white p-6 transition-colors hover:border-brand-teal/40" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                        <a href="{{ route('products.show', ['product' => $product->translation?->slug]) }}" class="group grid items-baseline gap-x-8 gap-y-2 border-b border-line py-5 transition-colors hover:text-brand-primary sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)]" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
                             <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal">{{ $product->translation?->size_note ?: __('site.products') }}</p>
-                            <h3 class="mt-2 font-display text-lg font-semibold text-brand-navy">{{ $product->translation?->name }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ \Illuminate\Support\Str::limit($product->translation?->description, 120) }}</p>
+                            <h3 class="font-display text-xl font-semibold text-brand-navy group-hover:text-brand-primary">{{ $product->translation?->name }}</h3>
+                            <p class="text-sm leading-relaxed text-ink-muted">{{ \Illuminate\Support\Str::limit($product->translation?->description, 120) }}</p>
                         </a>
                     @endforeach
                 </div>
@@ -202,12 +188,12 @@
     @endif
 
     @if ($latestNews->isNotEmpty())
-        <section class="border-t border-line bg-surface-mist">
-            <div class="container-page py-16 sm:py-20">
+        <section class="border-t border-line bg-white">
+            <div class="container-page py-10 sm:py-12">
                 <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
                     <div class="max-w-2xl">
-                        <p class="eyebrow">{{ __('site.news') }}</p>
-                        <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ __('site.news') }}</h2>
+
+                        <h2 class="story-title">{{ __('site.news') }}</h2>
                         <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ __('site.news_intro') }}</p>
                     </div>
                     <a href="{{ route('news.index') }}" class="link-arrow">{{ __('site.news_all') }}</a>
@@ -235,48 +221,12 @@
         </section>
     @endif
 
-    @if (($galleryTeaser['visible'] ?? true) && $galleryItems->isNotEmpty())
-        <section class="section">
-            <div class="container-page">
-                <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
-                    <div class="max-w-2xl">
-                        <p class="eyebrow">{{ __('site.documentation') }}</p>
-                        <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">{{ $galleryTeaser['heading'] ?? 'Galeri' }}</h2>
-                        @if (filled($galleryTeaser['body'] ?? null))
-                            <p class="mt-4 text-base leading-relaxed text-ink-muted">{{ $galleryTeaser['body'] }}</p>
-                        @endif
-                    </div>
-                    <a href="{{ route('gallery') }}" class="link-arrow">
-                        {{ __('site.view_all') }}
-                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
-                        </svg>
-                    </a>
-                </div>
-
-                <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                    @foreach ($galleryItems as $item)
-                        <a href="{{ route('gallery') }}" class="group relative block overflow-hidden rounded" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
-                            <x-media-image
-                                :media="$item->media"
-                                :alt="$item->caption ?: ($item->media?->alt ?? 'Galeri Terraqua')"
-                                class="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                            />
-                            <span class="absolute inset-0 bg-brand-navy/0 transition-colors duration-300 group-hover:bg-brand-navy/35" aria-hidden="true"></span>
-                            @if (filled($item->caption))
-                                <span class="absolute inset-x-4 bottom-4 text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">{{ $item->caption }}</span>
-                            @endif
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-        </section>
+    @if ($cta['visible'] ?? true)
+        <x-cta-banner
+            :heading="$cta['heading'] ?? __('site.cta_work_together')"
+            :body="$cta['body'] ?? null"
+            :label="in_array($ctaUrl, ['/id/partnership', '/en/partnership'], true) ? __('profile.partner_action') : ($cta['button_label'] ?? __('site.contact_us'))"
+            :url="$ctaUrl"
+        />
     @endif
-
-    <x-cta-banner
-        :heading="$cta['heading'] ?? null"
-        :body="$cta['body'] ?? null"
-        :label="$cta['button_label'] ?? null"
-        :url="$ctaUrl"
-    />
 </x-layouts.app>

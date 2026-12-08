@@ -1,23 +1,32 @@
-@props(['title', 'intro' => null, 'eyebrow' => null, 'current' => null])
+@props(['title', 'intro' => null, 'eyebrow' => null, 'current' => null, 'photo' => null, 'parent' => null])
 
-<section class="border-b border-line bg-surface-mist">
-    <div class="container-page py-12 sm:py-16 lg:py-20">
+<section class="{{ $photo ? 'photo-banner' : 'inner-masthead border-b border-line' }}">
+    @if ($photo)
+        <img src="{{ asset('images/terraqua/'.$photo) }}" class="banner-photo" alt="" fetchpriority="high" decoding="async">
+        <div class="banner-ribbon" aria-hidden="true"></div>
+    @endif
+
+    <div class="container-page relative py-10 sm:py-14 lg:py-16">
+        @if ($eyebrow && ($photo || $eyebrow !== $title))
+            <p class="profile-label {{ $photo ? 'profile-label-light' : '' }} hero-in">{{ $eyebrow }}</p>
+        @endif
+        <h1 class="masthead-title hero-in hero-in-1 mt-3 max-w-[24ch] {{ $photo ? 'text-white' : '' }}">{{ $title }}</h1>
+        @if ($intro)
+            <p class="hero-in hero-in-2 mt-4 max-w-[55ch] text-base leading-relaxed {{ $photo ? 'text-white/95' : 'text-ink-muted' }}">{{ $intro }}</p>
+        @endif
+
         @if ($current)
-            <nav aria-label="Breadcrumb" class="hero-in mb-8">
-                <ol class="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted">
-                    <li><a href="{{ route('home') }}" class="transition-colors hover:text-brand-primary">{{ __('site.home') }}</a></li>
-                    <li aria-hidden="true">/</li>
-                    <li><span class="text-brand-navy" aria-current="page">{{ $current }}</span></li>
+            <nav aria-label="{{ app()->getLocale() === 'en' ? 'Breadcrumb' : 'Jejak navigasi' }}" class="hero-in hero-in-3 mt-6">
+                <ol class="flex flex-wrap items-center gap-2 text-xs font-medium {{ $photo ? 'text-white' : 'text-ink-muted' }}">
+                    <li><a href="{{ route('home') }}" class="underline-offset-4 hover:underline">{{ __('site.home') }}</a></li>
+                    <li aria-hidden="true">›</li>
+                    @if ($parent === 'business')
+                        <li><a href="{{ route('business') }}" class="underline-offset-4 hover:underline">{{ __('profile.business') }}</a></li>
+                        <li aria-hidden="true">›</li>
+                    @endif
+                    <li aria-current="page">{{ $current }}</li>
                 </ol>
             </nav>
-        @endif
-
-        @if ($eyebrow)
-            <p class="eyebrow">{{ $eyebrow }}</p>
-        @endif
-        <h1 class="hero-in hero-in-1 mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-brand-navy sm:text-5xl lg:text-[3.5rem]">{{ $title }}</h1>
-        @if ($intro)
-            <p class="hero-in hero-in-2 mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">{{ $intro }}</p>
         @endif
     </div>
 </section>

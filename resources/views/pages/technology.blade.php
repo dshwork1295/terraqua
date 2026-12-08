@@ -7,6 +7,8 @@
     @endphp
 
     <x-page-hero
+        parent="business"
+        photo="udang-closeup.webp"
         :title="$hero['title'] ?? 'Teknologi & Kualitas'"
         :intro="$hero['intro'] ?? null"
         :eyebrow="__('site.technology_eyebrow')"

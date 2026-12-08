@@ -1,7 +1,9 @@
 <x-layouts.app :settings="$settings" :title="$title" :meta-title="$metaTitle" :meta-description="$metaDescription" :alternates="$alternates">
     <x-page-hero
         :title="$title"
-        :intro="__('site.products_intro')"
+        :intro="$metaDescription"
+        photo="udang-closeup.webp"
+        :parent="$isVannameiPage ? 'business' : null"
         :eyebrow="__('site.products')"
         :current="$title"
     />
@@ -12,7 +14,7 @@
                 <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($products as $product)
                         @php($translation = $product->translation)
-                        <article class="flex h-full flex-col rounded border border-line bg-white p-6" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                        <article class="profile-card p-6" data-reveal style="--reveal-delay: {{ $loop->index * 70 }}ms">
                             <div class="flex items-center justify-between gap-3">
                                 <span class="eyebrow">{{ $translation?->size_note ?: __('site.products') }}</span>
                                 @if ($product->origin)

@@ -69,9 +69,9 @@ php artisan serve
 
 ## Login CMS dan MFA
 
-MFA (aplikasi authenticator/TOTP) **wajib** untuk kedua peran. Saat akun pertama kali
-login, Filament meminta pemindaian QR dan menampilkan recovery code satu kali.
-Simpan recovery code di tempat aman; kode tidak dapat ditampilkan ulang.
+MFA (aplikasi authenticator/TOTP) opsional untuk Admin dan Publikasi. Pengguna
+dapat mengaktifkannya dari profil akun di panel. Setelah aktif, Filament meminta
+kode verifikasi saat login dan menyediakan kode pemulihan saat pengaturan MFA.
 
 Peran akun:
 

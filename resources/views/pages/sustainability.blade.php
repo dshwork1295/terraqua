@@ -7,6 +7,7 @@
     @endphp
 
     <x-page-hero
+        photo="kolam-hijau.webp"
         :title="$hero['title'] ?? __('site.sustainability')"
         :intro="$hero['intro'] ?? null"
         :eyebrow="__('site.environment')"
@@ -16,7 +17,7 @@
     @if (($ipal['visible'] ?? true) && filled($ipal['body'] ?? null))
         <section class="section">
             <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-                <x-media-image :media="$ipalImage" alt="Kolam budidaya Terraqua dari udara" class="aspect-[16/9] w-full rounded object-cover" data-reveal />
+                <x-media-image :media="$ipalImage" alt="Kolam budidaya Terraqua dari udara" class="aspect-[16/9] w-full rounded-xl object-cover md:order-last" data-reveal />
 
                 <div data-reveal style="--reveal-delay: 90ms">
                     <p class="eyebrow">{{ __('site.water_management') }}</p>

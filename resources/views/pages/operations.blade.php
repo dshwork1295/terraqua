@@ -10,6 +10,8 @@
     @endphp
 
     <x-page-hero
+        parent="business"
+        photo="hero-tambak.webp"
         :title="$hero['title'] ?? 'Operasional'"
         :intro="$hero['intro'] ?? null"
         :eyebrow="__('site.pond_membalong')"

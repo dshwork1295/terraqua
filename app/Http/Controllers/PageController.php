@@ -25,7 +25,7 @@ class PageController extends Controller
 {
     public function home(): View
     {
-        return $this->renderPage('home', galleryLimit: 4);
+        return $this->renderPage('home', galleryLimit: 3);
     }
 
     public function about(): View
@@ -36,6 +36,16 @@ class PageController extends Controller
     public function operations(): View
     {
         return $this->renderPage('operations');
+    }
+
+    public function business(): View
+    {
+        return view('pages.business', [
+            'settings' => SiteSetting::current(),
+            'alternates' => collect(array_keys(config('terraqua.locales')))
+                ->mapWithKeys(fn (string $locale): array => [$locale => route('business', ['locale' => $locale])])
+                ->all(),
+        ]);
     }
 
     public function technology(): View
@@ -211,12 +221,17 @@ class PageController extends Controller
      */
     private function alternates(PageTranslation $translation, string $key): array
     {
+        $routeName = match ($key) {
+            'operations', 'technology' => 'business.'.$key,
+            default => $key,
+        };
+
         return PageTranslation::query()
             ->where('page_id', $translation->page_id)
             ->where('status', ContentStatus::Published)
             ->get()
             ->mapWithKeys(fn (PageTranslation $alternate): array => [
-                $alternate->locale => route($key, ['locale' => $alternate->locale]),
+                $alternate->locale => route($routeName, ['locale' => $alternate->locale]),
             ])
             ->all();
     }

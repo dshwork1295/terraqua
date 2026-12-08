@@ -1,0 +1,33 @@
+<?php
+
+return [
+    'business' => 'Bisnis Kami',
+    'media' => 'Media & Wawasan',
+    'focus' => 'Budidaya Udang Vannamei',
+    'tagline_first' => 'Growing with Nature,',
+    'tagline_second' => 'Powered by Technology.',
+    'explore_business' => 'Jelajahi Bisnis Kami',
+    'who' => 'Tentang Terraqua',
+    'overview' => 'Gambaran Bisnis Kami',
+    'business_title' => 'Budidaya Udang Terpadu di Belitung',
+    'business_intro' => 'Operasional tambak, teknologi budidaya, dan produk vannamei PT Terraqua Alam Nusantara.',
+    'overview_body' => 'Sejak 2022, Terraqua membudidayakan udang di Membalong, Pulau Belitung. Reservoir, kolam budidaya, laboratorium kesehatan udang, dan instalasi pengolahan air limbah mendukung kegiatan budidaya di satu kawasan.',
+    'vannamei_intro' => 'Kenali produk udang vannamei dari tambak Terraqua di Membalong, Belitung, dan sampaikan kebutuhan Anda kepada tim kami.',
+    'from_farm' => 'Dari Tambak Kami',
+    'learn_more' => 'Pelajari Lebih Lanjut',
+    'impact' => 'Dampak yang Kami Upayakan',
+    'impact_title' => 'Tumbuh dengan Tanggung Jawab',
+    'impact_body' => 'Kami mengelola air, menjaga kesehatan udang, dan menjalin kemitraan untuk mendukung kegiatan budidaya dalam jangka panjang.',
+    'impact_water' => 'Pengelolaan Air',
+    'impact_biosecurity' => 'Biosekuriti Tambak',
+    'impact_partnership' => 'Kemitraan Jangka Panjang',
+    'partner_title' => 'Bermitra dengan Terraqua',
+    'partner_body' => 'Diskusikan peluang pasokan udang dan kerja sama budidaya bersama kami.',
+    'partner_action' => 'Mulai Kemitraan',
+    'inquiry' => 'Kirim Pertanyaan',
+    'pillars' => [
+        'operations' => ['title' => 'Operasional Tambak', 'body' => 'Kenali fasilitas, pengelolaan tambak, dan siklus budidaya di Membalong.'],
+        'technology' => ['title' => 'Teknologi & Kualitas', 'body' => 'Pengelolaan air, pemantauan kesehatan udang, dan biosekuriti dalam satu sistem budidaya.'],
+        'vannamei' => ['title' => 'Udang Vannamei', 'body' => 'Kenali produk vannamei Terraqua dan sampaikan kebutuhan pasokan Anda.'],
+    ],
+];

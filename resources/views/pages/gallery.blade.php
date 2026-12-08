@@ -5,6 +5,7 @@
     @endphp
 
     <x-page-hero
+        photo="hero-tambak.webp"
         :title="$hero['title'] ?? 'Galeri'"
         :intro="$hero['intro'] ?? null"
         :eyebrow="__('site.documentation')"
@@ -31,7 +32,7 @@
             @endif
 
             @if ($galleryItems->isNotEmpty())
-                <ul class="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                <ul class="gallery-spread">
                     @foreach ($galleryItems as $item)
                         @php($imageUrl = $item->media?->url())
                         <li data-reveal style="--reveal-delay: {{ $loop->index * 60 }}ms">
@@ -42,7 +43,7 @@
                                         data-lightbox
                                         data-lightbox-src="{{ $imageUrl }}"
                                         data-lightbox-caption="{{ $item->caption ?: ($item->media?->alt ?? '') }}"
-                                        class="relative block overflow-hidden rounded"
+                                        class="relative block overflow-hidden"
                                         aria-label="{{ __('site.enlarge_photo') }}: {{ $item->caption ?: ($item->media?->alt ?? 'Galeri Terraqua') }}"
                                     >
                                         <x-media-image
@@ -100,7 +101,7 @@
                     <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
                 </svg>
             </button>
-            <img data-lightbox-image src="" alt="" class="max-h-[78vh] w-full object-contain">
+            <img data-lightbox-image alt="" class="max-h-[78vh] w-full object-contain">
             <p data-lightbox-caption class="px-6 py-4 text-sm text-white/70"></p>
         </div>
     </dialog>

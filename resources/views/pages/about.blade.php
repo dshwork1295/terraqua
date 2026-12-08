@@ -10,6 +10,7 @@
     @endphp
 
     <x-page-hero
+        photo="membalong-panorama.webp"
         :title="$hero['title'] ?? 'Tentang Kami'"
         :intro="$hero['intro'] ?? null"
         :eyebrow="__('site.profile_company')"
@@ -18,7 +19,7 @@
 
     <section class="section">
         <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <x-media-image :media="$storyImage" alt="Udang hasil budidaya Terraqua" class="aspect-[4/3] w-full rounded object-cover" data-reveal />
+            <x-media-image :media="$storyImage" alt="Udang hasil budidaya Terraqua" class="aspect-[4/3] w-full rounded-xl object-cover md:order-last" data-reveal />
 
             <div data-reveal style="--reveal-delay: 90ms">
                 <p class="eyebrow">{{ __('site.since_2022') }}</p>

@@ -1,6 +1,7 @@
 <x-layouts.app :settings="$settings" :title="$title" :meta-title="$metaTitle" :meta-description="$metaDescription" :alternates="$alternates">
     <x-page-hero
-        :title="$title"
+        photo="hero-tambak.webp"
+        :title="__('profile.media')"
         :intro="__('site.news_intro')"
         :eyebrow="__('site.news')"
         :current="$title"
@@ -8,6 +9,10 @@
 
     <section class="section">
         <div class="container-page">
+            <nav class="mb-5 flex flex-wrap gap-3" aria-label="{{ __('profile.media') }}">
+                <a href="{{ route('news.index') }}" class="btn-primary rounded-full" aria-current="page">{{ __('site.news') }}</a>
+                <a href="{{ route('gallery') }}" class="btn-secondary rounded-full">{{ __('site.gallery') }}</a>
+            </nav>
             <form method="GET" action="{{ route('news.index') }}" class="flex flex-col gap-3 rounded border border-line bg-white p-4 sm:flex-row sm:items-center">
                 <label for="news-search" class="sr-only">{{ __('site.search') }}</label>
                 <input

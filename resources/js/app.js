@@ -155,3 +155,30 @@ if (lightbox) {
         }
     });
 }
+
+const navigationDropdowns = Array.from(document.querySelectorAll('.site-dropdown'));
+
+if (navigationDropdowns.length) {
+    document.addEventListener('click', (event) => {
+        navigationDropdowns.forEach((dropdown) => {
+            if (dropdown.open && !dropdown.contains(event.target)) {
+                dropdown.open = false;
+            }
+        });
+    });
+
+    navigationDropdowns.forEach((dropdown) => {
+        dropdown.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && dropdown.open) {
+                dropdown.open = false;
+                dropdown.querySelector('summary').focus();
+            }
+        });
+
+        dropdown.addEventListener('focusout', (event) => {
+            if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) {
+                dropdown.open = false;
+            }
+        });
+    });
+}

@@ -16,8 +16,8 @@ class SitemapController extends Controller
     private const ROUTES = [
         'home' => 'home',
         'about' => 'about',
-        'operations' => 'operations',
-        'technology' => 'technology',
+        'operations' => 'business.operations',
+        'technology' => 'business.technology',
         'sustainability' => 'sustainability',
         'gallery' => 'gallery',
         'contact' => 'contact',
@@ -41,6 +41,10 @@ class SitemapController extends Controller
         ])->values()->all();
 
         foreach (array_keys(config('terraqua.locales')) as $locale) {
+            foreach (['business', 'business.vannamei'] as $routeName) {
+                $urls[] = ['loc' => route($routeName, ['locale' => $locale]), 'lastmod' => null];
+            }
+
             $urls[] = [
                 'loc' => route('privacy', ['locale' => $locale]),
                 'lastmod' => now()->toAtomString(),

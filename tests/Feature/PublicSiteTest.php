@@ -43,6 +43,21 @@ class PublicSiteTest extends TestCase
             ->assertDontSee('2.000.000');
     }
 
+    public function test_business_overview_links_to_localized_pillar_pages(): void
+    {
+        foreach (['id' => 'en', 'en' => 'id'] as $locale => $alternate) {
+            $overview = $this->get("/{$locale}/our-business")->assertOk();
+
+            foreach (['operations', 'technology-quality', 'vannamei-shrimp'] as $pillar) {
+                $overview->assertSee('href="'.url("/{$locale}/our-business/{$pillar}").'"', false);
+
+                $this->get("/{$locale}/our-business/{$pillar}")
+                    ->assertOk()
+                    ->assertSee('hreflang="'.$alternate.'" href="'.url("/{$alternate}/our-business/{$pillar}").'"', false);
+            }
+        }
+    }
+
     public function test_draft_pages_are_not_reachable(): void
     {
         PageTranslation::query()
@@ -63,6 +78,7 @@ class PublicSiteTest extends TestCase
     {
         $this->get('/id/contact')
             ->assertOk()
+            ->assertSee('action="'.url('/id/partnership').'"', false)
             ->assertSee('Kanal kontak resmi belum tersedia')
             ->assertDontSee('wa.me');
 
