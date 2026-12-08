@@ -21,8 +21,8 @@ class AdminBrandingTest extends TestCase
     {
         $this->get('/admin/login')
             ->assertOk()
-            ->assertSee('images/terraqua/wordmark.png', false)
-            ->assertSee('images/terraqua/wordmark-white.png', false)
+            ->assertSee('images/terraqua/wordmark-900.png', false)
+            ->assertSee('images/terraqua/wordmark-white-900.png', false)
             ->assertSee('Masuk ke Panel Terraqua')
             ->assertSee('Kembali ke situs Terraqua');
     }
@@ -35,6 +35,6 @@ class AdminBrandingTest extends TestCase
             ->get('/admin')
             ->assertOk()
             ->assertSee('Dashboard Terraqua')
-            ->assertSee('images/terraqua/wordmark.png', false);
+            ->assertSee('images/terraqua/wordmark-900.png', false);
     }
 }
