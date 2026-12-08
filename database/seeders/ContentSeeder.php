@@ -27,11 +27,11 @@ use Illuminate\Support\Facades\Storage;
 class ContentSeeder extends Seeder
 {
     /**
-     * Seed the seven pages with content that is safe to show in local/staging.
+     * Seed the seven pages with content that is safe to show in production.
      *
-     * Every editorial sentence that is not yet approved by the company is
-     * marked "[Contoh — menunggu persetujuan]" so it cannot silently reach
-     * production. Figures that PRD §1.3 asks to withhold are not seeded.
+     * Editorial sections without approved copy stay hidden instead of being
+     * published as drafts. Figures that PRD §1.3 asks to withhold are not
+     * seeded.
      */
     public function run(): void
     {
@@ -42,7 +42,7 @@ class ContentSeeder extends Seeder
             'contacts' => [
                 'address' => null,
                 'office_hours' => null,
-                'email' => null,
+                'email' => 'info@terraqua.id',
                 'phone' => null,
                 'whatsapp' => null,
                 'map_url' => null,
@@ -153,12 +153,11 @@ class ContentSeeder extends Seeder
                 'size' => 'Size 50',
                 'name_id' => 'Udang Budidaya — Size 50',
                 'name_en' => 'Farmed Shrimp — Size 50',
-                'description_id' => 'Udang budidaya dari tambak Membalong dengan ukuran panen 50. Spesifikasi dan ketersediaan menunggu konfirmasi tim operasional. [Contoh — menunggu persetujuan]',
-                'description_en' => 'Farmed shrimp from the Membalong ponds at harvest size 50. Specifications and availability await confirmation from the operations team. [Sample — pending approval]',
+                'description_id' => 'Udang budidaya dari tambak Membalong dengan ukuran panen 50.',
+                'description_en' => 'Farmed shrimp from the Membalong ponds at harvest size 50.',
                 'specs' => [
                     ['label' => 'Size', 'value' => '50'],
                     ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
-                    ['label' => 'Pengemasan', 'value' => 'Menunggu konfirmasi'],
                 ],
             ],
             [
@@ -168,8 +167,8 @@ class ContentSeeder extends Seeder
                 'size' => 'Size 30',
                 'name_id' => 'Udang Budidaya — Size 30',
                 'name_en' => 'Farmed Shrimp — Size 30',
-                'description_id' => 'Hasil panen raya dengan ukuran 30. Volume dan jadwal pasokan menunggu konfirmasi. [Contoh — menunggu persetujuan]',
-                'description_en' => 'Main harvest at size 30. Volume and supply schedule await confirmation. [Sample — pending approval]',
+                'description_id' => 'Hasil panen raya dengan ukuran 30.',
+                'description_en' => 'Main harvest at size 30.',
                 'specs' => [
                     ['label' => 'Size', 'value' => '30'],
                     ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
@@ -182,8 +181,8 @@ class ContentSeeder extends Seeder
                 'size' => 'Size 20',
                 'name_id' => 'Udang Budidaya — Size 20',
                 'name_en' => 'Farmed Shrimp — Size 20',
-                'description_id' => 'Ukuran panen 20 untuk kebutuhan pengolahan. Ketersediaan mengikuti siklus budidaya. [Contoh — menunggu persetujuan]',
-                'description_en' => 'Harvest size 20 for processing requirements. Availability follows the farming cycle. [Sample — pending approval]',
+                'description_id' => 'Ukuran panen 20 untuk kebutuhan pengolahan. Ketersediaan mengikuti siklus budidaya.',
+                'description_en' => 'Harvest size 20 for processing requirements. Availability follows the farming cycle.',
                 'specs' => [
                     ['label' => 'Size', 'value' => '20'],
                     ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
@@ -531,14 +530,14 @@ class ContentSeeder extends Seeder
                 'employment_type' => 'Full-time',
                 'open_at' => now()->subDays(3)->toDateString(),
                 'close_at' => now()->addDays(27)->toDateString(),
-                'status' => 'published',
+                'status' => 'draft',
             ],
         );
 
         $vacancy->translations()->updateOrCreate(['locale' => 'id'], [
             'slug' => 'staff-operasional-tambak',
             'title' => 'Staff Operasional Tambak',
-            'summary' => 'Mendukung operasional harian tambak di Membalong. [Contoh — menunggu persetujuan HRD]',
+            'summary' => 'Mendukung operasional harian tambak di Membalong.',
             'responsibilities' => 'Memantau kondisi kolam dan fasilitas.
 Membantu pencatatan operasional harian.
 Menjalankan prosedur biosekuriti.',
@@ -547,13 +546,13 @@ Bersedia ditempatkan di Membalong.
 Teliti dan mampu bekerja dalam tim.',
             'instructions' => 'Kirim CV melalui formulir lamaran di halaman ini.',
             'meta_title' => 'Staff Operasional Tambak — Terraqua',
-            'status' => 'published',
+            'status' => 'draft',
         ]);
 
         $vacancy->translations()->updateOrCreate(['locale' => 'en'], [
             'slug' => 'pond-operations-staff',
             'title' => 'Pond Operations Staff',
-            'summary' => 'Support daily pond operations in Membalong. [Sample — pending HR approval]',
+            'summary' => 'Support daily pond operations in Membalong.',
             'responsibilities' => 'Monitor pond and facility conditions.
 Support daily operations records.
 Follow biosecurity procedures.',
@@ -562,7 +561,7 @@ Willing to be based in Membalong.
 Detail-oriented and a team player.',
             'instructions' => 'Submit your CV through the application form on this page.',
             'meta_title' => 'Pond Operations Staff — Terraqua',
-            'status' => 'published',
+            'status' => 'draft',
         ]);
     }
 
@@ -643,7 +642,7 @@ Detail-oriented and a team player.',
                     'who_we_are' => [
                         'visible' => true,
                         'heading' => 'Shrimp farming with measured management',
-                        'body' => 'We operate shrimp ponds in Membalong with attention to water quality, shrimp health, and environmental stewardship. [Sample — pending approval]',
+                        'body' => 'PT Terraqua Alam Nusantara has managed shrimp ponds on Belitung Island since 2022, with water management and supporting facilities in the pond area.',
                         'image_id' => null,
                         'cta_label' => 'About Us',
                         'cta_url' => '/about',
@@ -695,13 +694,13 @@ Detail-oriented and a team player.',
                     'story' => [
                         'visible' => true,
                         'heading' => 'It started with a pond in Membalong',
-                        'body' => 'Since 2022, Terraqua has managed 42 hectares of ponds in Membalong, Belitung Island. The 2026 company profile records 65 production ponds operating when the profile was compiled, with a target of 100 ponds in 2026. [Sample — pending approval]',
+                        'body' => 'Since 2022, Terraqua has managed 42 hectares of ponds in Membalong, Belitung Island. The 2026 company profile records 65 production ponds operating when the profile was compiled, with a target of 100 ponds in 2026.',
                         'image_id' => null,
                     ],
                     'values' => [
-                        'visible' => true,
+                        'visible' => false,
                         'heading' => 'Values we hold',
-                        'intro' => '[Sample — pending approval]',
+                        'intro' => null,
                         'items' => [
                             ['title' => 'Integrity', 'body' => 'Operating according to procedures and keeping information clear.'],
                             ['title' => 'Sustainability', 'body' => 'Managing water and the environment as part of daily operations.'],
@@ -711,7 +710,7 @@ Detail-oriented and a team player.',
                     'expansion' => [
                         'visible' => false,
                         'heading' => 'Expansion plans',
-                        'body' => 'The company profile mentions acquisitions, new ponds, a hatchery, and long-term cold storage and processing plans. [Sample — pending approval]',
+                        'body' => 'The company profile mentions acquisitions, new ponds, a hatchery, and long-term cold storage and processing plans.',
                         'note' => 'Dated plan; status and realisation await management confirmation.',
                     ],
                     'download' => [
@@ -894,7 +893,7 @@ Detail-oriented and a team player.',
                     'channels_note' => [
                         'visible' => true,
                         'heading' => 'Official channels',
-                        'body' => 'Official email, phone, and WhatsApp are being confirmed. Channels that are not approved are not shown on this site.',
+                        'body' => 'Phone, WhatsApp, and office address are being confirmed. The official email is available on this page.',
                     ],
                 ],
             ],
@@ -953,7 +952,7 @@ Detail-oriented and a team player.',
                     'who_we_are' => [
                         'visible' => true,
                         'heading' => 'Budidaya udang dengan pengelolaan yang terukur',
-                        'body' => 'Kami menjalankan budidaya udang di Membalong dengan perhatian pada kualitas air, kesehatan udang, dan keberlanjutan lingkungan. [Contoh — menunggu persetujuan]',
+                        'body' => 'PT Terraqua Alam Nusantara mengelola tambak udang di Pulau Belitung sejak 2022, dengan pengelolaan air dan fasilitas pendukung di kawasan tambak.',
                         'image_id' => null,
                         'cta_label' => 'Tentang Kami',
                         'cta_url' => '/about',
@@ -1003,13 +1002,13 @@ Detail-oriented and a team player.',
                     'story' => [
                         'visible' => true,
                         'heading' => 'Berawal dari tambak di Membalong',
-                        'body' => 'Sejak 2022, Terraqua mengelola lahan tambak seluas 42 hektare di Membalong, Pulau Belitung. Profil perusahaan 2026 mencatat 65 kolam produksi yang beroperasi saat profil disusun, dengan target 100 kolam pada 2026. [Contoh — menunggu persetujuan]',
+                        'body' => 'Sejak 2022, Terraqua mengelola lahan tambak seluas 42 hektare di Membalong, Pulau Belitung. Profil perusahaan 2026 mencatat 65 kolam produksi yang beroperasi saat profil disusun, dengan target 100 kolam pada 2026.',
                         'image_id' => null,
                     ],
                     'values' => [
-                        'visible' => true,
+                        'visible' => false,
                         'heading' => 'Nilai yang kami pegang',
-                        'intro' => '[Contoh — menunggu persetujuan]',
+                        'intro' => null,
                         'items' => [
                             ['title' => 'Integritas', 'body' => 'Menjalankan operasional sesuai prosedur dan menjaga kejelasan informasi.'],
                             ['title' => 'Keberlanjutan', 'body' => 'Mengelola air dan lingkungan sebagai bagian dari operasi sehari-hari.'],
@@ -1019,7 +1018,7 @@ Detail-oriented and a team player.',
                     'expansion' => [
                         'visible' => false,
                         'heading' => 'Rencana pengembangan',
-                        'body' => 'Profil perusahaan menyebut rencana akuisisi, pembukaan tambak, pembangunan hatchery, serta cold storage dan pengolahan dalam jangka panjang. [Contoh — menunggu persetujuan]',
+                        'body' => 'Profil perusahaan menyebut rencana akuisisi, pembukaan tambak, pembangunan hatchery, serta cold storage dan pengolahan dalam jangka panjang.',
                         'note' => 'Rencana bertanggal; status dan realisasi menunggu konfirmasi manajemen.',
                     ],
                     'download' => [
@@ -1192,7 +1191,7 @@ Detail-oriented and a team player.',
                     'channels_note' => [
                         'visible' => true,
                         'heading' => 'Kanal resmi',
-                        'body' => 'Email, telepon, dan WhatsApp resmi sedang dikonfirmasi. Kanal yang belum disahkan tidak ditampilkan di situs.',
+                        'body' => 'Telepon, WhatsApp, dan alamat kantor sedang dikonfirmasi. Email resmi tersedia di halaman ini.',
                     ],
                 ],
             ],

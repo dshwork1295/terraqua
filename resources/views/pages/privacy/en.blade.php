@@ -38,9 +38,9 @@
                     <section id="scope">
                         <h2>1. Scope</h2>
                         <p class="mt-2">
-                            This policy applies to the Terraqua company profile website. In the base package the site
-                            does not yet provide business, complaint, or job-application forms; the available channels
-                            are the official contacts shown.
+                            This policy applies to the Terraqua company profile website and its forms: partnership/product
+                            inquiries, complaints, and job applications. Data submitted through the forms is processed
+                            to respond to those requests.
                         </p>
                     </section>
 
@@ -48,7 +48,8 @@
                         <h2>2. Data we process</h2>
                         <ul class="mt-2 list-disc space-y-1 pl-5">
                             <li>Technical server data such as IP address and access time, used for security and maintenance.</li>
-                            <li>Information you send voluntarily through official email or WhatsApp.</li>
+                            <li>Identity and contact data you submit through the forms, such as name, company, email, phone, and message.</li>
+                            <li>Job application data, including the CV and supporting documents you upload.</li>
                             <li>Technical preferences required for the site to function properly.</li>
                         </ul>
                     </section>

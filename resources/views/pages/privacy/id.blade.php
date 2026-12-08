@@ -38,9 +38,9 @@
                     <section id="ruang-lingkup">
                         <h2>1. Ruang lingkup</h2>
                         <p class="mt-2">
-                            Kebijakan ini berlaku untuk situs company profile Terraqua. Pada paket dasar, situs belum
-                            menyediakan formulir bisnis, pengaduan, atau lamaran; kanal yang tersedia hanya kontak resmi
-                            yang ditampilkan.
+                            Kebijakan ini berlaku untuk situs company profile Terraqua dan formulir yang tersedia:
+                            pertanyaan kemitraan/produk, pengaduan, dan lamaran kerja. Data yang dikirim melalui
+                            formulir diproses untuk menanggapi permintaan tersebut.
                         </p>
                     </section>
 
@@ -48,7 +48,8 @@
                         <h2>2. Data yang diproses</h2>
                         <ul class="mt-2 list-disc space-y-1 pl-5">
                             <li>Data teknis dari server, seperti alamat IP dan waktu akses, untuk keamanan dan pemeliharaan.</li>
-                            <li>Data yang Anda kirim secara sukarela melalui email atau WhatsApp resmi.</li>
+                            <li>Data identitas dan kontak yang Anda kirim melalui formulir, seperti nama, perusahaan, email, telepon, dan isi pesan.</li>
+                            <li>Data lamaran kerja, termasuk CV dan dokumen pendukung yang Anda unggah.</li>
                             <li>Preferensi teknis yang diperlukan agar situs berfungsi dengan baik.</li>
                         </ul>
                     </section>
