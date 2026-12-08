@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Login;
+use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\ContentOverview;
 use App\Filament\Widgets\OperationsOverview;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
@@ -9,10 +11,10 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -29,13 +31,25 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             ->profile()
             ->passwordReset()
             ->brandName('Terraqua')
+            ->brandLogo(asset('images/terraqua/wordmark.png'))
+            ->brandLogoHeight('2rem')
+            ->darkModeBrandLogo(asset('images/terraqua/wordmark-white.png'))
+            ->favicon(asset('favicon.ico'))
             ->colors([
                 'primary' => Color::hex('#173394'),
             ])
+            ->renderHook(
+                PanelsRenderHook::SIMPLE_LAYOUT_START,
+                fn () => view('filament.auth.login-background'),
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn () => view('filament.auth.login-footer'),
+            )
             ->multiFactorAuthentication([
                 AppAuthentication::make()
                     ->recoverable()

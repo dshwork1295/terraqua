@@ -1,0 +1,40 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class AdminBrandingTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed();
+    }
+
+    public function test_login_page_uses_the_terraqua_logo_and_copy(): void
+    {
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('images/terraqua/wordmark.png', false)
+            ->assertSee('images/terraqua/wordmark-white.png', false)
+            ->assertSee('Masuk ke Panel Terraqua')
+            ->assertSee('Kembali ke situs Terraqua');
+    }
+
+    public function test_dashboard_uses_the_terraqua_logo_and_heading(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Dashboard Terraqua')
+            ->assertSee('images/terraqua/wordmark.png', false);
+    }
+}
