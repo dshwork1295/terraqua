@@ -634,7 +634,7 @@ Detail-oriented and a team player.',
                 'title' => 'Home',
                 'slug' => 'home',
                 'meta_title' => 'Terraqua — Shrimp Farming in Membalong, Belitung',
-                'meta_description' => 'PT Terraqua Alam Nusantara operates shrimp ponds in Membalong, Belitung Island, since 2022.',
+                'meta_description' => 'PT Terraqua Alam Nusantara has operated shrimp ponds in Membalong, Belitung Island since 2022, with 42 hectares and 65 production ponds.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,

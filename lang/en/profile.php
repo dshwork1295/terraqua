@@ -11,6 +11,7 @@ return [
     'overview' => 'Our Business Overview',
     'business_title' => 'Integrated Aquaculture in Belitung',
     'business_intro' => 'Explore the farm operations, aquaculture technology, and vannamei shrimp products of PT Terraqua Alam Nusantara.',
+    'business_meta' => 'Farm operations, aquaculture technology, and vannamei shrimp products from PT Terraqua Alam Nusantara in Membalong, Belitung.',
     'overview_body' => 'Terraqua has farmed shrimp in Membalong, Belitung Island, since 2022. Reservoirs, grow-out ponds, a shrimp health laboratory, and wastewater treatment support operations on one site.',
     'vannamei_intro' => 'Explore vannamei shrimp from Terraqua’s farm in Membalong, Belitung, and talk to us about your supply needs.',
     'from_farm' => 'From Our Farm',

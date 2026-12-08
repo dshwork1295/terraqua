@@ -48,8 +48,8 @@ class PartnershipController extends Controller
             'types' => PartnershipType::cases(),
             'idempotencyKey' => (string) Str::uuid(),
             'title' => __('site.partnership'),
-            'metaTitle' => __('site.partnership').' — '.SiteSetting::current()->site_name,
-            'metaDescription' => __('site.partnership_intro'),
+            'metaTitle' => __('site.partnership_meta_title'),
+            'metaDescription' => __('site.partnership_meta'),
             'alternates' => [
                 'id' => route('partnership', ['locale' => 'id']),
                 'en' => route('partnership', ['locale' => 'en']),

@@ -11,6 +11,7 @@ return [
     'overview' => 'Gambaran Bisnis Kami',
     'business_title' => 'Budidaya Udang Terpadu di Belitung',
     'business_intro' => 'Operasional tambak, teknologi budidaya, dan produk vannamei PT Terraqua Alam Nusantara.',
+    'business_meta' => 'Operasional tambak, teknologi budidaya, dan produk udang vannamei PT Terraqua Alam Nusantara di Membalong, Belitung.',
     'overview_body' => 'Sejak 2022, Terraqua membudidayakan udang di Membalong, Pulau Belitung. Reservoir, kolam budidaya, laboratorium kesehatan udang, dan instalasi pengolahan air limbah mendukung kegiatan budidaya di satu kawasan.',
     'vannamei_intro' => 'Kenali produk udang vannamei dari tambak Terraqua di Membalong, Belitung, dan sampaikan kebutuhan Anda kepada tim kami.',
     'from_farm' => 'Dari Tambak Kami',
