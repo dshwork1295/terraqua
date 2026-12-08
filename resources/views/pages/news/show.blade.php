@@ -1,3 +1,24 @@
+@push('head')
+    <script type="application/ld+json" @if (isset($cspNonce)) nonce="{{ $cspNonce }}" @endif>
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'NewsArticle',
+            '@id' => url()->current().'#article',
+            'headline' => $translation->title,
+            'description' => $translation->excerpt,
+            'image' => [$article->cover?->url() ?? asset('images/terraqua/og-default.jpg')],
+            'datePublished' => $article->published_at?->toAtomString(),
+            'dateModified' => $translation->updated_at?->toAtomString(),
+            'author' => ['@type' => 'Organization', 'name' => 'Terraqua', '@id' => url('/').'/#organization'],
+            'publisher' => ['@id' => url('/').'/#organization'],
+            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => url()->current()],
+            'articleSection' => $article->category?->nameFor(app()->getLocale()),
+            'keywords' => $article->tags->map(fn ($tag): string => $tag->nameFor(app()->getLocale()))->implode(', '),
+            'inLanguage' => app()->getLocale(),
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
+
 <x-layouts.app :settings="$settings" :title="$title" :meta-title="$metaTitle" :meta-description="$metaDescription" :alternates="$alternates">
     <x-page-hero
         :title="$translation->title"

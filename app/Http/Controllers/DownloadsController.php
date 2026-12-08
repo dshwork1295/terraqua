@@ -26,7 +26,7 @@ class DownloadsController extends Controller
             'documents' => $documents,
             'title' => __('site.downloads'),
             'metaTitle' => __('site.downloads').' — '.SiteSetting::current()->site_name,
-            'metaDescription' => __('site.downloads_intro'),
+            'metaDescription' => __('site.downloads_meta'),
             'alternates' => [
                 'id' => route('downloads.index', ['locale' => 'id']),
                 'en' => route('downloads.index', ['locale' => 'en']),

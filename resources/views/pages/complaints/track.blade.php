@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :title="$title" :alternates="$alternates">
+<x-layouts.app :settings="$settings" :title="$title" :meta-robots="'noindex, follow'" :alternates="$alternates">
     <x-page-hero
         :title="__('site.track_complaint')"
         :intro="__('site.track_hint')"

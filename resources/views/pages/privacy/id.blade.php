@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :alternates="$alternates" title="{{ __('site.privacy') }} — {{ $settings->site_name }}">
+<x-layouts.app :settings="$settings" :alternates="$alternates" title="{{ __('site.privacy') }} — {{ $settings->site_name }}" :meta-description="__('site.privacy_meta')">
     <x-page-hero
         :title="__('site.privacy')"
         :intro="__('site.privacy_intro')"

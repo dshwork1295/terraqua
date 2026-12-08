@@ -28,7 +28,7 @@
             @if ($logo?->url())
                 <img src="{{ $logo->url() }}" alt="{{ $logo->alt ?: $settings->site_name }}" class="h-8 w-auto" width="{{ $logo->width ?? 160 }}" height="{{ $logo->height ?? 32 }}">
             @else
-                <x-terraqua-wordmark alt="" class="w-[6.5rem] xl:w-28" />
+                <x-terraqua-wordmark class="w-[6.5rem] xl:w-28" />
                 <span class="hidden border-l border-line pl-3 text-[.63rem] font-semibold uppercase tracking-wide text-brand-primary min-[1440px]:block">PT Terraqua Alam Nusantara</span>
             @endif
         </a>

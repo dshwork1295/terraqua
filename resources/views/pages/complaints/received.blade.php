@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :title="$title" :alternates="$alternates">
+<x-layouts.app :settings="$settings" :title="$title" :meta-robots="'noindex, follow'" :alternates="$alternates">
     <section class="section">
         <div class="container-page">
             <div class="mx-auto max-w-2xl rounded border border-line bg-white p-8 shadow-card sm:p-12">

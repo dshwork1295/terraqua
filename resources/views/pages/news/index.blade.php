@@ -1,4 +1,4 @@
-<x-layouts.app :settings="$settings" :title="$title" :meta-title="$metaTitle" :meta-description="$metaDescription" :alternates="$alternates">
+<x-layouts.app :settings="$settings" :title="$title" :meta-title="$metaTitle" :meta-description="$metaDescription" :meta-robots="$metaRobots ?? null" :alternates="$alternates">
     <x-page-hero
         photo="hero-tambak.webp"
         :title="__('profile.media')"

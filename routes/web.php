@@ -15,7 +15,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/'.config('terraqua.default_locale'));
+Route::redirect('/', '/'.config('terraqua.default_locale'), 301);
 
 Route::prefix('{locale}')
     ->whereIn('locale', array_keys(config('terraqua.locales')))

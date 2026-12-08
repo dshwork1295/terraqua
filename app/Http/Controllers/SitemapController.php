@@ -3,10 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\ContentStatus;
+use App\Models\Document;
+use App\Models\NewsArticle;
 use App\Models\NewsTranslation;
 use App\Models\PageTranslation;
+use App\Models\Product;
 use App\Models\ProductTranslation;
+use App\Models\Vacancy;
+use App\Models\VacancyTranslation;
+use App\VacancyStatus;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 
 class SitemapController extends Controller
 {
@@ -25,6 +32,12 @@ class SitemapController extends Controller
 
     public function __invoke(): Response
     {
+        $pageUpdated = $this->updatedAt(PageTranslation::query()->max('updated_at'));
+        $productUpdated = $this->updatedAt(Product::query()->max('updated_at'));
+        $newsUpdated = $this->updatedAt(NewsArticle::query()->max('updated_at'));
+        $vacancyUpdated = $this->updatedAt(Vacancy::query()->max('updated_at'));
+        $documentUpdated = $this->updatedAt(Document::query()->max('updated_at'));
+
         $translations = PageTranslation::query()
             ->published()
             ->whereHas('page', function ($query): void {
@@ -41,13 +54,21 @@ class SitemapController extends Controller
         ])->values()->all();
 
         foreach (array_keys(config('terraqua.locales')) as $locale) {
-            foreach (['business', 'business.vannamei'] as $routeName) {
-                $urls[] = ['loc' => route($routeName, ['locale' => $locale]), 'lastmod' => null];
+            foreach ([
+                'business' => $productUpdated,
+                'business.vannamei' => $productUpdated,
+                'products.index' => $productUpdated,
+                'news.index' => $newsUpdated,
+                'jobs.index' => $vacancyUpdated,
+                'downloads.index' => $documentUpdated,
+                'partnership' => $pageUpdated,
+            ] as $routeName => $lastmod) {
+                $urls[] = ['loc' => route($routeName, ['locale' => $locale]), 'lastmod' => $lastmod];
             }
 
             $urls[] = [
                 'loc' => route('privacy', ['locale' => $locale]),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => $pageUpdated,
             ];
         }
 
@@ -75,8 +96,29 @@ class SitemapController extends Controller
             ];
         }
 
+        $vacancies = VacancyTranslation::query()
+            ->where('status', ContentStatus::Published)
+            ->whereHas('vacancy', fn ($query) => $query
+                ->where('status', VacancyStatus::Published)
+                ->where(fn ($inner) => $inner->whereNull('close_at')->orWhere('close_at', '>=', now())))
+            ->get();
+
+        foreach ($vacancies as $vacancy) {
+            $urls[] = [
+                'loc' => route('jobs.show', ['locale' => $vacancy->locale, 'slug' => $vacancy->slug]),
+                'lastmod' => $vacancy->updated_at?->toAtomString(),
+            ];
+        }
+
         return response()
             ->view('sitemap', ['urls' => $urls])
             ->header('Content-Type', 'application/xml; charset=UTF-8');
+    }
+
+    private function updatedAt(?string $value): string
+    {
+        return $value
+            ? Carbon::parse($value)->toAtomString()
+            : now()->toAtomString();
     }
 }

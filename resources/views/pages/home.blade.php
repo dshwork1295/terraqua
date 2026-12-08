@@ -32,13 +32,13 @@
             @if ($hasPortraitHero)
                 <source media="(width < 40rem)" srcset="{{ asset('images/terraqua/hero-tambak-portrait.webp') }}" width="520" height="588">
             @endif
-            <img class="banner-photo" src="{{ $heroUrl }}" @if ($heroSrcset) srcset="{{ $heroSrcset }}" sizes="100vw" @endif alt="" width="{{ $heroImage?->width ?? 1362 }}" height="{{ $heroImage?->height ?? 588 }}" fetchpriority="high" decoding="async">
+            <img class="banner-photo" src="{{ $heroUrl }}" @if ($heroSrcset) srcset="{{ $heroSrcset }}" sizes="100vw" @endif alt="{{ $heroImage?->alt ?: __('site.hero_image_alt') }}" width="{{ $heroImage?->width ?? 1362 }}" height="{{ $heroImage?->height ?? 588 }}" fetchpriority="high" decoding="async">
         </picture>
         <div class="banner-ribbon" aria-hidden="true"></div>
         <div class="container-page relative py-10 sm:py-12 lg:py-16">
-            <p class="profile-label profile-label-light hero-in">{{ __('profile.focus') }}</p>
-            <h1 id="home-title" lang="en" class="masthead-title hero-in hero-in-1 mt-4 max-w-[16ch] text-white">
-                {{ __('profile.tagline_first') }}<br class="hidden sm:block"> {{ __('profile.tagline_second') }}
+            <p class="profile-label profile-label-light hero-in" lang="en">{{ __('profile.tagline_first') }} {{ __('profile.tagline_second') }}</p>
+            <h1 id="home-title" class="masthead-title hero-in hero-in-1 mt-4 max-w-[22ch] text-white">
+                {{ filled($hero['title'] ?? null) ? $hero['title'] : __('site.location_line') }}
             </h1>
             @if (filled($hero['summary'] ?? null))
                 <p class="hero-in hero-in-2 mt-4 max-w-[46ch] text-sm leading-relaxed text-white/95 sm:text-base">{{ $hero['summary'] }}</p>
@@ -51,7 +51,7 @@
                 <a href="{{ $secondaryUrl }}" class="btn-ghost-light rounded-full">{{ $hero['secondary_cta_label'] ?? __('site.contact_us') }}</a>
             </div>
             <p class="hero-in hero-in-4 mt-4 flex items-center gap-2 text-xs font-semibold text-white">
-                <x-profile-icon name="pin" class="size-4 shrink-0" /> {{ filled($hero['title'] ?? null) ? $hero['title'] : __('site.location_line') }}
+                <x-profile-icon name="pin" class="size-4 shrink-0" /> {{ __('site.location_line') }}
             </p>
         </div>
     </section>
@@ -96,7 +96,7 @@
                     @if ($whoImage?->imageUrl())
                         <x-media-image :media="$whoImage" class="aspect-[16/9] w-full rounded-xl object-cover object-[50%_36%]" />
                     @else
-                        <img src="{{ asset('images/terraqua/udang-closeup.webp') }}" alt="" width="832" height="1264" loading="lazy" decoding="async" class="aspect-[16/9] w-full rounded-xl object-cover object-[50%_36%]">
+                        <img src="{{ asset('images/terraqua/udang-closeup.webp') }}" alt="{{ __('site.shrimp_image_alt') }}" width="832" height="1264" loading="lazy" decoding="async" class="aspect-[16/9] w-full rounded-xl object-cover object-[50%_36%]">
                     @endif
                 </div>
             </div>
@@ -117,7 +117,7 @@
 
     @if (($sustainability['visible'] ?? true) && filled($sustainability['heading'] ?? null))
         <section class="photo-banner photo-banner-band">
-            <img src="{{ $sustainabilityImage?->imageUrl() ?: asset('images/terraqua/kolam-reservoir.webp') }}" class="banner-photo" alt="" loading="lazy" decoding="async">
+            <img src="{{ $sustainabilityImage?->imageUrl() ?: asset('images/terraqua/kolam-reservoir.webp') }}" class="banner-photo" alt="{{ $sustainabilityImage?->alt ?: __('site.pond_image_alt') }}" loading="lazy" decoding="async">
             <div class="container-page relative py-10 sm:py-14">
                 <div class="max-w-xl" data-reveal>
                     <p class="profile-label profile-label-light">{{ __('site.sustainability') }}</p>

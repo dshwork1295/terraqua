@@ -15,7 +15,7 @@ class ProductController extends Controller
         $isVannameiPage = request()->routeIs('business.vannamei');
         $routeName = $isVannameiPage ? 'business.vannamei' : 'products.index';
         $title = __($isVannameiPage ? 'profile.pillars.vannamei.title' : 'site.products');
-        $description = __($isVannameiPage ? 'profile.vannamei_intro' : 'site.products_intro');
+        $description = __($isVannameiPage ? 'profile.vannamei_intro' : 'site.products_meta');
         $settings = SiteSetting::current();
 
         $products = Product::query()

@@ -1,3 +1,26 @@
+@push('head')
+    <script type="application/ld+json" @if (isset($cspNonce)) nonce="{{ $cspNonce }}" @endif>
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            '@id' => url()->current().'#product',
+            'name' => $translation->name,
+            'description' => $translation->description,
+            'image' => [asset('images/terraqua/udang-closeup.webp')],
+            'url' => url()->current(),
+            'brand' => ['@type' => 'Brand', 'name' => 'Terraqua'],
+            'manufacturer' => ['@id' => url('/').'/#organization'],
+            'category' => 'Frozen shrimp',
+            'countryOfOrigin' => ['@type' => 'Country', 'name' => 'Indonesia'],
+            'additionalProperty' => collect($translation->specifications ?? [])->map(fn (array $spec): array => [
+                '@type' => 'PropertyValue',
+                'name' => $spec['label'] ?? '',
+                'value' => $spec['value'] ?? '',
+            ])->all(),
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
+
 <x-layouts.app :settings="$settings" :title="$title" :meta-title="$metaTitle" :meta-description="$metaDescription" :alternates="$alternates">
     <x-page-hero
         :title="$translation->name"

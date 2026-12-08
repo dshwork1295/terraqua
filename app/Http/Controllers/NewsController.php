@@ -69,7 +69,8 @@ class NewsController extends Controller
             'selectedYear' => $year,
             'title' => __('site.news'),
             'metaTitle' => __('site.news').' — '.SiteSetting::current()->site_name,
-            'metaDescription' => __('site.news_intro'),
+            'metaDescription' => __('site.news_meta'),
+            'metaRobots' => ($search !== '' || $category !== '' || $year > 0) ? 'noindex, follow' : null,
             'alternates' => [
                 'id' => route('news.index', ['locale' => 'id']),
                 'en' => route('news.index', ['locale' => 'en']),

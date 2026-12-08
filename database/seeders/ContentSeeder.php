@@ -155,6 +155,10 @@ class ContentSeeder extends Seeder
                 'name_en' => 'Farmed Shrimp — Size 50',
                 'description_id' => 'Udang budidaya dari tambak Membalong dengan ukuran panen 50.',
                 'description_en' => 'Farmed shrimp from the Membalong ponds at harvest size 50.',
+                'meta_title_id' => 'Udang Vannamei Size 50 — Terraqua',
+                'meta_title_en' => 'Vannamei Shrimp Size 50 — Terraqua',
+                'meta_description_id' => 'Udang vannamei ukuran 50 dari tambak Terraqua di Membalong, Belitung. Spesifikasi dan ketersediaan dikonfirmasi saat permintaan.',
+                'meta_description_en' => 'Vannamei shrimp size 50 from Terraqua ponds in Membalong, Belitung. Specifications and availability are confirmed on request.',
                 'specs' => [
                     ['label' => 'Size', 'value' => '50'],
                     ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
@@ -169,6 +173,10 @@ class ContentSeeder extends Seeder
                 'name_en' => 'Farmed Shrimp — Size 30',
                 'description_id' => 'Hasil panen raya dengan ukuran 30.',
                 'description_en' => 'Main harvest at size 30.',
+                'meta_title_id' => 'Udang Vannamei Size 30 — Terraqua',
+                'meta_title_en' => 'Vannamei Shrimp Size 30 — Terraqua',
+                'meta_description_id' => 'Udang vannamei ukuran 30 dari panen raya tambak Terraqua di Membalong, Belitung. Hubungi tim kami untuk ketersediaan.',
+                'meta_description_en' => 'Vannamei shrimp size 30 from the main harvest at Terraqua ponds in Membalong, Belitung. Contact our team for availability.',
                 'specs' => [
                     ['label' => 'Size', 'value' => '30'],
                     ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
@@ -183,6 +191,10 @@ class ContentSeeder extends Seeder
                 'name_en' => 'Farmed Shrimp — Size 20',
                 'description_id' => 'Ukuran panen 20 untuk kebutuhan pengolahan. Ketersediaan mengikuti siklus budidaya.',
                 'description_en' => 'Harvest size 20 for processing requirements. Availability follows the farming cycle.',
+                'meta_title_id' => 'Udang Vannamei Size 20 — Terraqua',
+                'meta_title_en' => 'Vannamei Shrimp Size 20 — Terraqua',
+                'meta_description_id' => 'Udang vannamei ukuran 20 untuk kebutuhan pengolahan dari tambak Terraqua di Membalong, Belitung. Ketersediaan mengikuti siklus budidaya.',
+                'meta_description_en' => 'Vannamei shrimp size 20 for processing from Terraqua ponds in Membalong, Belitung. Availability follows the farming cycle.',
                 'specs' => [
                     ['label' => 'Size', 'value' => '20'],
                     ['label' => 'Asal', 'value' => 'Membalong, Pulau Belitung'],
@@ -210,6 +222,8 @@ class ContentSeeder extends Seeder
                 'description' => $item['description_id'],
                 'specifications' => $item['specs'],
                 'size_note' => $item['size'],
+                'meta_title' => $item['meta_title_id'],
+                'meta_description' => $item['meta_description_id'],
                 'status' => ContentStatus::Published,
             ]);
 
@@ -219,6 +233,8 @@ class ContentSeeder extends Seeder
                 'description' => $item['description_en'],
                 'specifications' => $item['specs'],
                 'size_note' => $item['size'],
+                'meta_title' => $item['meta_title_en'],
+                'meta_description' => $item['meta_description_en'],
                 'status' => ContentStatus::Published,
             ]);
         }
@@ -686,7 +702,7 @@ Detail-oriented and a team player.',
                 'title' => 'About Us',
                 'slug' => 'about',
                 'meta_title' => 'About Us — Terraqua',
-                'meta_description' => 'PT Terraqua Alam Nusantara was founded in 2022 and operates shrimp ponds in Membalong, Belitung Island.',
+                'meta_description' => 'PT Terraqua Alam Nusantara was founded in 2022 and operates 42 hectares of shrimp ponds in Membalong, Belitung Island.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -729,7 +745,7 @@ Detail-oriented and a team player.',
                 'title' => 'Operations',
                 'slug' => 'operations',
                 'meta_title' => 'Operations — Terraqua',
-                'meta_description' => 'Pond operations in Membalong, Belitung: blocks, facilities, farming cycle, and sales flow.',
+                'meta_description' => 'Pond operations in Membalong, Belitung: 65 production ponds, blocks, facilities, farming cycle, and the sales flow through traders.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -795,7 +811,7 @@ Detail-oriented and a team player.',
                 'title' => 'Technology & Quality',
                 'slug' => 'technology',
                 'meta_title' => 'Technology & Quality — Terraqua',
-                'meta_description' => 'Water management, reservoir filtration, biosecurity, and shrimp-health monitoring.',
+                'meta_description' => 'Water management, central reservoir filtration, biosecurity, and shrimp-health monitoring at the Terraqua farm in Membalong, Belitung.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -831,7 +847,7 @@ Detail-oriented and a team player.',
                 'title' => 'Sustainability',
                 'slug' => 'sustainability',
                 'meta_title' => 'Sustainability — Terraqua',
-                'meta_description' => 'Water and environmental management, including wastewater treatment at Terraqua.',
+                'meta_description' => 'Water and environmental management at Terraqua, including wastewater treatment through the WWTP and responsible pond operations in Belitung.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -861,7 +877,7 @@ Detail-oriented and a team player.',
                 'title' => 'Gallery',
                 'slug' => 'gallery',
                 'meta_title' => 'Gallery — Terraqua',
-                'meta_description' => 'Photos of Terraqua ponds, facilities, and harvests.',
+                'meta_description' => 'Photos of Terraqua ponds, facilities, and harvests at the shrimp farm in Membalong, Belitung Island.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -879,7 +895,7 @@ Detail-oriented and a team player.',
                 'title' => 'Contact',
                 'slug' => 'contact',
                 'meta_title' => 'Contact — Terraqua',
-                'meta_description' => 'Contact PT Terraqua Alam Nusantara through official channels.',
+                'meta_description' => 'Contact PT Terraqua Alam Nusantara in Membalong, Belitung for inquiries, partnerships, or complaints through the official channels.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -928,7 +944,7 @@ Detail-oriented and a team player.',
                 'title' => 'Beranda',
                 'slug' => 'beranda',
                 'meta_title' => 'Terraqua — Budidaya Udang di Membalong, Belitung',
-                'meta_description' => 'PT Terraqua Alam Nusantara: tambak udang di Membalong, Pulau Belitung, berdiri 2022.',
+                'meta_description' => 'PT Terraqua Alam Nusantara mengelola tambak udang di Membalong, Pulau Belitung sejak 2022, dengan 42 hektare lahan dan 65 kolam produksi.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -995,6 +1011,8 @@ Detail-oriented and a team player.',
             'about' => [
                 'title' => 'Tentang Kami',
                 'slug' => 'about',
+                'meta_title' => 'Tentang Kami — Terraqua',
+                'meta_description' => 'PT Terraqua Alam Nusantara berdiri pada 2022 dan mengelola tambak udang seluas 42 hektare di Membalong, Pulau Belitung.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -1036,6 +1054,8 @@ Detail-oriented and a team player.',
             'operations' => [
                 'title' => 'Operasional',
                 'slug' => 'operations',
+                'meta_title' => 'Operasional Tambak Udang — Terraqua',
+                'meta_description' => 'Tambak udang Terraqua di Membalong, Belitung: 65 kolam operasi, fasilitas tandon, reservoir, IPAL, laboratorium, dan siklus budidaya.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -1100,6 +1120,8 @@ Detail-oriented and a team player.',
             'technology' => [
                 'title' => 'Teknologi & Kualitas',
                 'slug' => 'technology',
+                'meta_title' => 'Teknologi & Kualitas Budidaya Udang — Terraqua',
+                'meta_description' => 'Reservoir terpusat, pemantauan kualitas air, biosekuriti, dan laboratorium kesehatan udang di tambak Terraqua, Membalong.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -1134,6 +1156,8 @@ Detail-oriented and a team player.',
             'sustainability' => [
                 'title' => 'Keberlanjutan',
                 'slug' => 'sustainability',
+                'meta_title' => 'Keberlanjutan & Pengelolaan Air Tambak — Terraqua',
+                'meta_description' => 'Pengelolaan air dan limbah tambak melalui reservoir dan IPAL, serta prinsip operasional berkelanjutan Terraqua di Belitung.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -1162,6 +1186,8 @@ Detail-oriented and a team player.',
             'gallery' => [
                 'title' => 'Galeri',
                 'slug' => 'gallery',
+                'meta_title' => 'Galeri Tambak Udang Membalong — Terraqua',
+                'meta_description' => 'Dokumentasi tambak udang, fasilitas, dan hasil panen PT Terraqua Alam Nusantara di Membalong, Pulau Belitung.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
@@ -1178,6 +1204,8 @@ Detail-oriented and a team player.',
             'contact' => [
                 'title' => 'Kontak',
                 'slug' => 'contact',
+                'meta_title' => 'Hubungi PT Terraqua Alam Nusantara — Terraqua',
+                'meta_description' => 'Hubungi PT Terraqua Alam Nusantara di Membalong, Belitung. Kirim pertanyaan, kemitraan, atau pengaduan melalui kanal resmi.',
                 'blocks' => [
                     'hero' => [
                         'visible' => true,
