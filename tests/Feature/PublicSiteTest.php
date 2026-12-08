@@ -76,6 +76,14 @@ class PublicSiteTest extends TestCase
 
     public function test_contact_hides_channels_until_they_are_approved(): void
     {
+        SiteSetting::current()->update([
+            'contacts' => [
+                'email' => null,
+                'phone' => null,
+                'whatsapp' => null,
+            ],
+        ]);
+
         $this->get('/id/contact')
             ->assertOk()
             ->assertSee('action="'.url('/id/partnership').'"', false)

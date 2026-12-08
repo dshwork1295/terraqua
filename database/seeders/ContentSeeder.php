@@ -524,13 +524,15 @@ class ContentSeeder extends Seeder
             );
         }
 
+        $vacancyStatus = app()->environment('production') ? 'draft' : 'published';
+
         $vacancy = Vacancy::updateOrCreate(
             ['department' => 'Operasional', 'location' => 'Membalong, Pulau Belitung'],
             [
                 'employment_type' => 'Full-time',
                 'open_at' => now()->subDays(3)->toDateString(),
                 'close_at' => now()->addDays(27)->toDateString(),
-                'status' => 'draft',
+                'status' => $vacancyStatus,
             ],
         );
 
@@ -546,7 +548,7 @@ Bersedia ditempatkan di Membalong.
 Teliti dan mampu bekerja dalam tim.',
             'instructions' => 'Kirim CV melalui formulir lamaran di halaman ini.',
             'meta_title' => 'Staff Operasional Tambak — Terraqua',
-            'status' => 'draft',
+            'status' => $vacancyStatus,
         ]);
 
         $vacancy->translations()->updateOrCreate(['locale' => 'en'], [
@@ -561,7 +563,7 @@ Willing to be based in Membalong.
 Detail-oriented and a team player.',
             'instructions' => 'Submit your CV through the application form on this page.',
             'meta_title' => 'Pond Operations Staff — Terraqua',
-            'status' => 'draft',
+            'status' => $vacancyStatus,
         ]);
     }
 
