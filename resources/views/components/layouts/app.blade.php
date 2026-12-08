@@ -92,6 +92,14 @@
         'name' => $siteName,
         'inLanguage' => $locale,
         'publisher' => ['@id' => $organizationId],
+        'potentialAction' => [
+            '@type' => 'SearchAction',
+            'target' => [
+                '@type' => 'EntryPoint',
+                'urlTemplate' => route('news.index', ['locale' => $locale]).'?q={search_term_string}',
+            ],
+            'query-input' => 'required name=search_term_string',
+        ],
     ];
 
     $webPage = array_filter([

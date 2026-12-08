@@ -30,6 +30,7 @@ class SeoTest extends TestCase
             ->assertSee('"@type":"Organization"', false)
             ->assertSee('"@type":"WebSite"', false)
             ->assertSee('"@type":"WebPage"', false)
+            ->assertSee('"@type":"SearchAction"', false)
             ->assertSee('<h1', false)
             ->assertSee('Budidaya udang di Membalong, Belitung');
     }
