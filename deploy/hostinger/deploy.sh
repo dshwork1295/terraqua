@@ -42,9 +42,11 @@ exec >> "$LOG" 2>&1
 
 echo "=== $(date -u '+%Y-%m-%dT%H:%M:%SZ') deploy start ==="
 
-# Hostinger injects DB_HOST (srvNNNN.hstgr.io) and the original DB_PASSWORD
-# into the PHP environment. The app must use .env instead.
+# Hostinger injects DB_* and MAIL_* variables into the PHP environment. They
+# override .env, so remove them before Laravel reads the configuration.
 unset DB_HOST DB_PASSWORD
+unset MAIL_MAILER MAIL_HOST MAIL_PORT MAIL_USERNAME MAIL_PASSWORD MAIL_SCHEME
+unset MAIL_FROM_ADDRESS MAIL_FROM_NAME MAIL_URL MAIL_EHLO_DOMAIN MAIL_SENDMAIL_PATH MAIL_LOG_CHANNEL
 
 if ! git fetch --quiet origin main; then
     echo "git fetch failed"
