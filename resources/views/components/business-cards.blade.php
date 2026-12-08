@@ -14,7 +14,7 @@
         @php($title = $item['title'] ?? __("profile.pillars.{$key}.title"))
         <a href="{{ route('business.'.$key) }}" class="profile-card group" data-reveal>
             <div class="overflow-hidden">
-                <img src="{{ asset('images/terraqua/'.$pillar['image']) }}" alt="" loading="lazy" decoding="async" width="{{ $pillar['width'] }}" height="{{ $pillar['height'] }}" class="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
+                <img src="{{ asset('images/terraqua/'.$pillar['image']) }}" alt="{{ $title }}" loading="lazy" decoding="async" width="{{ $pillar['width'] }}" height="{{ $pillar['height'] }}" class="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
             </div>
             <div class="relative flex flex-1 flex-col items-start px-5 pt-5 pb-6 sm:px-6">
                 @if ($showIcons)

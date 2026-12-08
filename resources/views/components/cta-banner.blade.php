@@ -1,9 +1,9 @@
-@props(['heading' => null, 'body' => null, 'label' => null, 'url' => null, 'photo' => null])
+@props(['heading' => null, 'body' => null, 'label' => null, 'url' => null, 'photo' => null, 'alt' => null])
 
 @if ($heading || $body)
     <section class="profile-cta {{ $photo ? 'photo-banner photo-banner-band' : '' }} text-white">
         @if ($photo)
-            <img src="{{ asset('images/terraqua/'.$photo) }}" class="banner-photo" alt="" loading="lazy" decoding="async">
+            <img src="{{ asset('images/terraqua/'.$photo) }}" class="banner-photo" alt="{{ $alt ?? __('site.pond_image_alt') }}" loading="lazy" decoding="async">
         @endif
         <div class="banner-ribbon" aria-hidden="true"></div>
         <div class="container-page relative flex flex-col gap-5 py-8 sm:py-10 lg:flex-row lg:items-center lg:justify-between" data-reveal>

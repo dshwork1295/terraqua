@@ -3,7 +3,7 @@
 @if ($media?->imageUrl())
     <img
         src="{{ $media->imageUrl() }}"
-        alt="{{ $alt ?: $media->alt }}"
+        alt="{{ $alt ?: ($media->alt ?: ($media->caption ?: '')) }}"
         @if ($media->width && $media->height) width="{{ $media->width }}" height="{{ $media->height }}" @endif
         loading="{{ $eager ? 'eager' : 'lazy' }}"
         decoding="async"

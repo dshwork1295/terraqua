@@ -1,8 +1,8 @@
-@props(['title', 'intro' => null, 'eyebrow' => null, 'current' => null, 'photo' => null, 'parent' => null])
+@props(['title', 'intro' => null, 'eyebrow' => null, 'current' => null, 'photo' => null, 'alt' => null, 'parent' => null])
 
 <section class="{{ $photo ? 'photo-banner' : 'inner-masthead border-b border-line' }}">
     @if ($photo)
-        <img src="{{ asset('images/terraqua/'.$photo) }}" class="banner-photo" alt="" fetchpriority="high" decoding="async">
+        <img src="{{ asset('images/terraqua/'.$photo) }}" class="banner-photo" alt="{{ $alt ?? $title }}" fetchpriority="high" decoding="async">
         <div class="banner-ribbon" aria-hidden="true"></div>
     @endif
 

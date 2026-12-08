@@ -18,7 +18,7 @@
                     </a>
                 </div>
                 <div class="story-image" data-reveal>
-                    <img src="{{ asset('images/terraqua/udang-closeup.webp') }}" alt="" width="832" height="1264" loading="lazy" decoding="async" class="aspect-[16/9] w-full rounded-xl object-cover object-[50%_39%]">
+                    <img src="{{ asset('images/terraqua/udang-closeup.webp') }}" alt="{{ __('site.shrimp_image_alt') }}" width="832" height="1264" loading="lazy" decoding="async" class="aspect-[16/9] w-full rounded-xl object-cover object-[50%_39%]">
                 </div>
             </div>
             <div class="mt-10 sm:mt-14">
