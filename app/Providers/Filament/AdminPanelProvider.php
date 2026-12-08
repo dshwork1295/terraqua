@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->brandName('Terraqua')
             ->brandLogo(asset('images/terraqua/wordmark-900.png'))
-            ->brandLogoHeight('2rem')
+            ->brandLogoHeight('1.5rem')
             ->darkModeBrandLogo(asset('images/terraqua/wordmark-white-900.png'))
             ->favicon(asset('favicon.ico'))
             ->colors([

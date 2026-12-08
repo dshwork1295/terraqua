@@ -24,7 +24,8 @@ class AdminBrandingTest extends TestCase
             ->assertSee('images/terraqua/wordmark-900.png', false)
             ->assertSee('images/terraqua/wordmark-white-900.png', false)
             ->assertSee('Masuk ke Panel Terraqua')
-            ->assertSee('Kembali ke situs Terraqua');
+            ->assertSee('Kembali ke situs Terraqua')
+            ->assertSee('height: 1.75rem', false);
     }
 
     public function test_dashboard_uses_the_terraqua_logo_and_heading(): void
@@ -35,6 +36,7 @@ class AdminBrandingTest extends TestCase
             ->get('/admin')
             ->assertOk()
             ->assertSee('Dashboard Terraqua')
-            ->assertSee('images/terraqua/wordmark-900.png', false);
+            ->assertSee('images/terraqua/wordmark-900.png', false)
+            ->assertSee('height: 1.5rem', false);
     }
 }

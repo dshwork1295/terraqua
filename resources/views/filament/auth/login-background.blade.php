@@ -14,7 +14,7 @@
     }
 
     .fi-simple-header .fi-logo {
-        height: 2.75rem !important;
+        height: 1.75rem !important;
         width: auto;
     }
 </style>
