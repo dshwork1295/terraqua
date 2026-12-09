@@ -62,13 +62,15 @@ class Vacancy extends Model
      */
     public function scopeOpen(Builder $query): void
     {
+        $today = now()->setTimezone(config('app.display_timezone'))->toDateString();
+
         $query->where('status', VacancyStatus::Published)
-            ->where(fn (Builder $inner) => $inner->whereNull('close_at')->orWhereDate('close_at', '>=', today()));
+            ->where(fn (Builder $inner) => $inner->whereNull('close_at')->orWhereDate('close_at', '>=', $today));
     }
 
     public function isOpen(): bool
     {
         return $this->status === VacancyStatus::Published
-            && ($this->close_at === null || $this->close_at->gte(today()));
+            && ($this->close_at === null || $this->close_at->toDateString() >= now()->setTimezone(config('app.display_timezone'))->toDateString());
     }
 }

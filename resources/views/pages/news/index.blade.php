@@ -56,7 +56,7 @@
                                 @if ($article->category)
                                     <span class="font-semibold text-brand-teal">{{ $article->category->nameFor(app()->getLocale()) }}</span>
                                 @endif
-                                <time datetime="{{ $article->published_at?->toAtomString() }}">{{ $article->published_at?->translatedFormat('d M Y') }}</time>
+                                <time datetime="{{ $article->published_at?->setTimezone(config('app.display_timezone'))->toAtomString() }}">{{ $article->published_at?->setTimezone(config('app.display_timezone'))->translatedFormat('d M Y') }}</time>
                                 @if ($article->is_official)
                                     <span class="rounded bg-brand-primary/10 px-2 py-0.5 font-semibold text-brand-primary">{{ __('site.official') }}</span>
                                 @endif

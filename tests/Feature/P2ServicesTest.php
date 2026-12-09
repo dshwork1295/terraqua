@@ -27,6 +27,7 @@ use App\RevisionStatus;
 use App\Services\PrivateUploadService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -123,6 +124,57 @@ class P2ServicesTest extends TestCase
             ->assertOk()
             ->assertSee('Laporan sedang diperiksa tim lapangan.')
             ->assertDontSee('CATATAN INTERNAL RAHASIA');
+    }
+
+    public function test_tracking_displays_event_time_in_jakarta_timezone(): void
+    {
+        $complaint = Complaint::create([
+            'ticket_number' => 'TQ-CMP-TZ-001',
+            'access_token_hash' => hash('sha256', 'kode-zona-waktu'),
+            'category' => 'lingkungan',
+            'location' => 'Blok D',
+            'description' => 'Deskripsi laporan untuk pengujian zona waktu.',
+            'anonymous' => true,
+            'status' => ComplaintStatus::InProgress,
+            'privacy_version' => 'v1',
+            'consent_at' => now(),
+        ]);
+
+        $event = ComplaintEvent::create([
+            'complaint_id' => $complaint->id,
+            'from_status' => ComplaintStatus::New->value,
+            'to_status' => ComplaintStatus::InProgress->value,
+            'public_response' => 'Laporan sedang diperiksa tim lapangan.',
+            'response_approved_at' => now(),
+        ]);
+
+        $event->forceFill(['created_at' => Carbon::parse('2026-12-09 12:00:00', 'UTC')])->save();
+
+        $this->post('/id/contact/complaints/track', [
+            'ticket' => $complaint->ticket_number,
+            'code' => 'kode-zona-waktu',
+        ])
+            ->assertOk()
+            ->assertSee('09 Des 2026 19:00');
+    }
+
+    public function test_audit_log_displays_timestamps_in_jakarta_timezone(): void
+    {
+        $admin = $this->admin();
+
+        $auditLog = AuditLog::create([
+            'actor_id' => $admin->getKey(),
+            'action' => 'test.jakarta_timezone',
+            'summary' => 'Pengujian zona waktu tampilan.',
+            'request_id' => (string) Str::uuid(),
+        ]);
+
+        $auditLog->forceFill(['created_at' => Carbon::parse('2026-12-09 12:00:00', 'UTC')])->save();
+
+        $this->actingAs($admin)
+            ->get('/admin/audit-logs')
+            ->assertOk()
+            ->assertSee('09 Des 2026 19:00:00');
     }
 
     public function test_publikasi_cannot_access_private_service_data(): void

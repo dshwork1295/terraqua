@@ -116,7 +116,7 @@ class PartnershipController extends Controller
     private function reference(): string
     {
         do {
-            $reference = 'TQ-INQ-'.now()->format('Y').'-'.strtoupper(Str::random(5));
+            $reference = 'TQ-INQ-'.now()->setTimezone(config('app.display_timezone'))->format('Y').'-'.strtoupper(Str::random(5));
         } while (Inquiry::query()->where('reference', $reference)->exists());
 
         return $reference;

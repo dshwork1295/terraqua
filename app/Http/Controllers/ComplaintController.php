@@ -177,7 +177,7 @@ class ComplaintController extends Controller
     private function ticketNumber(): string
     {
         do {
-            $ticket = 'TQ-CMP-'.now()->format('Y').'-'.strtoupper(Str::random(5));
+            $ticket = 'TQ-CMP-'.now()->setTimezone(config('app.display_timezone'))->format('Y').'-'.strtoupper(Str::random(5));
         } while (Complaint::query()->where('ticket_number', $ticket)->exists());
 
         return $ticket;

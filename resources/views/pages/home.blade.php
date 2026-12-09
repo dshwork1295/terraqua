@@ -209,7 +209,7 @@
                                 @if ($item->article?->category)
                                     <span class="font-semibold text-brand-teal">{{ $item->article->category->nameFor(app()->getLocale()) }}</span>
                                 @endif
-                                <time datetime="{{ $item->article?->published_at?->toAtomString() }}">{{ $item->article?->published_at?->translatedFormat('d M Y') }}</time>
+                                <time datetime="{{ $item->article?->published_at?->setTimezone(config('app.display_timezone'))->toAtomString() }}">{{ $item->article?->published_at?->setTimezone(config('app.display_timezone'))->translatedFormat('d M Y') }}</time>
                             </div>
                             <h3 class="mt-1 font-display text-lg font-semibold leading-snug text-brand-navy">
                                 <a href="{{ route('news.show', ['article' => $item->slug]) }}" class="transition-colors hover:text-brand-primary">{{ $item->title }}</a>

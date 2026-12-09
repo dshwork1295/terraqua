@@ -97,7 +97,7 @@
         </div>
 
         <div class="mt-9 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ now()->year }} {{ $settings->site_name }}. {{ __('site.rights') }}</p>
+            <p>&copy; {{ now()->setTimezone(config('app.display_timezone'))->year }} {{ $settings->site_name }}. {{ __('site.rights') }}</p>
             <p>PT Terraqua Alam Nusantara</p>
         </div>
     </div>

@@ -34,7 +34,7 @@
                     @if ($article->category)
                         <a href="{{ route('news.index', ['category' => $article->category->slug]) }}" class="font-semibold text-brand-teal hover:text-brand-primary">{{ $article->category->nameFor(app()->getLocale()) }}</a>
                     @endif
-                    <time datetime="{{ $article->published_at?->toAtomString() }}">{{ $article->published_at?->translatedFormat('d M Y') }}</time>
+                    <time datetime="{{ $article->published_at?->setTimezone(config('app.display_timezone'))->toAtomString() }}">{{ $article->published_at?->setTimezone(config('app.display_timezone'))->translatedFormat('d M Y') }}</time>
                     @if ($article->is_official)
                         <span class="rounded bg-brand-primary/10 px-2 py-0.5 font-semibold text-brand-primary">{{ __('site.official') }}</span>
                     @endif
@@ -69,7 +69,7 @@
                             <a href="{{ route('news.show', ['article' => $item->slug]) }}" class="block overflow-hidden rounded">
                                 <x-media-image :media="$item->article?->cover" :alt="$item->title" class="aspect-[16/10] w-full object-cover" />
                             </a>
-                            <p class="mt-3 text-xs text-ink-muted">{{ $item->article?->published_at?->translatedFormat('d M Y') }}</p>
+                            <p class="mt-3 text-xs text-ink-muted">{{ $item->article?->published_at?->setTimezone(config('app.display_timezone'))->translatedFormat('d M Y') }}</p>
                             <h3 class="mt-1 font-display text-base font-semibold text-brand-navy">
                                 <a href="{{ route('news.show', ['article' => $item->slug]) }}" class="transition-colors hover:text-brand-primary">{{ $item->title }}</a>
                             </h3>

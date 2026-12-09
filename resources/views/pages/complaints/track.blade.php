@@ -37,7 +37,7 @@
                     <div class="mt-6 space-y-4">
                         @forelse ($events as $event)
                             <div class="rounded border border-line bg-surface-mist p-4">
-                                <p class="text-xs text-ink-muted">{{ $event->created_at->translatedFormat('d M Y H:i') }}</p>
+                                <p class="text-xs text-ink-muted">{{ $event->created_at->setTimezone(config('app.display_timezone'))->translatedFormat('d M Y H:i') }}</p>
                                 <p class="mt-2 text-sm leading-relaxed text-ink">{{ $event->public_response }}</p>
                             </div>
                         @empty

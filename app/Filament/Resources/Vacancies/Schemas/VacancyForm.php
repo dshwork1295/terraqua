@@ -24,7 +24,7 @@ class VacancyForm
                         TextInput::make('department')->label('Departemen')->required()->maxLength(100),
                         TextInput::make('location')->label('Lokasi')->required()->maxLength(100)->default('Membalong, Pulau Belitung'),
                         TextInput::make('employment_type')->label('Jenis kerja')->required()->maxLength(60)->default('Full-time'),
-                        DatePicker::make('open_at')->label('Dibuka')->required()->default(now()),
+                        DatePicker::make('open_at')->label('Dibuka')->required()->default(fn (): string => now()->setTimezone(config('app.display_timezone'))->toDateString()),
                         DatePicker::make('close_at')->label('Ditutup'),
                         Select::make('status')
                             ->label('Status')

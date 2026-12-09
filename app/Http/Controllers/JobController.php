@@ -162,7 +162,7 @@ class JobController extends Controller
     private function reference(): string
     {
         do {
-            $reference = 'TQ-JOB-'.now()->format('Y').'-'.strtoupper(Str::random(5));
+            $reference = 'TQ-JOB-'.now()->setTimezone(config('app.display_timezone'))->format('Y').'-'.strtoupper(Str::random(5));
         } while (Application::query()->where('reference', $reference)->exists());
 
         return $reference;

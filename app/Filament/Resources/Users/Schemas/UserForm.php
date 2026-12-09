@@ -9,6 +9,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rules\Password;
 
 class UserForm
@@ -51,6 +52,9 @@ class UserForm
                             ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false),
                         TextInput::make('last_login_at')
                             ->label('Login terakhir')
+                            ->formatStateUsing(fn (mixed $state): ?string => filled($state)
+                                ? Carbon::parse($state)->setTimezone(config('app.display_timezone'))->translatedFormat('d M Y H:i')
+                                : null)
                             ->disabled()
                             ->dehydrated(false)
                             ->visible(fn (string $operation): bool => $operation === 'edit'),

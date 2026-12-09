@@ -34,7 +34,7 @@
                     </div>
                     <div>
                         <label for="occurred_on" class="mb-1 block text-sm font-medium text-ink">{{ __('site.complaint_date') }}</label>
-                        <input id="occurred_on" name="occurred_on" type="date" max="{{ now()->toDateString() }}" value="{{ old('occurred_on') }}" class="min-h-11 w-full rounded border border-line px-3 text-sm">
+                        <input id="occurred_on" name="occurred_on" type="date" max="{{ now()->setTimezone(config('app.display_timezone'))->toDateString() }}" value="{{ old('occurred_on') }}" class="min-h-11 w-full rounded border border-line px-3 text-sm">
                     </div>
                 </div>
 
